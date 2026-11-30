@@ -364,7 +364,17 @@ export default function BlogPostDetail({ page }) {
             <span style={{ opacity: 0.6 }}>Details</span>
           </div>
           <span className="blog-badge-category">{page.category}</span>
-          <h1 className="blog-hero-title">{page.title}</h1>
+          <h1 className="blog-hero-title">
+            {page.title && page.title.includes('from Adhiparasakthi') ? (
+              <>
+                {page.title.split('from Adhiparasakthi')[0].trim()}
+                <br className="blog-desktop-break" />
+                {' from Adhiparasakthi' + page.title.split('from Adhiparasakthi')[1]}
+              </>
+            ) : (
+              page.title
+            )}
+          </h1>
           {page.subtitle && <p className="blog-hero-subtitle">{page.subtitle}</p>}
           
           <div className="blog-hero-meta">

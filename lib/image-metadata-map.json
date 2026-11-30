@@ -7096,5 +7096,17 @@
     "aspectRatio": 1.333,
     "sizeKB": 183.9,
     "ext": ".jpg"
+  },
+  "/image/blog/adhiparasakthi-engineering-college-faculty-hr-evangeline-christy.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspect": "4:3",
+    "size": 380159
+  },
+  "image/blog/adhiparasakthi-engineering-college-faculty-hr-evangeline-christy.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspect": "4:3",
+    "size": 380159
   }
 }

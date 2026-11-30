@@ -133,7 +133,7 @@
 .blog-hero-container {
   position: relative;
   z-index: 3;
-  max-width: 900px;
+  max-width: 1260px;
   margin: 0 auto;
   text-align: center;
 }
@@ -181,11 +181,24 @@
 
 .blog-hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(38px, 5.5vw, 64px);
-  line-height: 1.15;
+  font-size: clamp(24px, 2.1vw, 34px);
+  line-height: 1.35;
   font-weight: 800;
   letter-spacing: -0.02em;
   margin-bottom: 20px;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.blog-desktop-break {
+  display: inline;
+}
+
+@media (max-width: 768px) {
+  .blog-desktop-break {
+    display: none;
+  }
 }
 
 .blog-hero-subtitle {
