@@ -7108,5 +7108,61 @@
     "height": 768,
     "aspect": "4:3",
     "size": 380159
+  },
+  "/image/blog/wpt-dr-dharmambal-polytechnic-first-semester-industry-exam-banner.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "size": 263831,
+    "ext": ".jpg"
+  },
+  "image/blog/wpt-dr-dharmambal-polytechnic-first-semester-industry-exam-banner.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "size": 263831,
+    "ext": ".jpg"
+  },
+  "/image/blog/wpt-dr-dharmambal-polytechnic-industry-exam-gallery-1.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "size": 263831,
+    "ext": ".jpg"
+  },
+  "image/blog/wpt-dr-dharmambal-polytechnic-industry-exam-gallery-1.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "size": 263831,
+    "ext": ".jpg"
+  },
+  "/image/blog/wpt-dr-dharmambal-polytechnic-industry-exam-gallery-2.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "size": 238294,
+    "ext": ".jpg"
+  },
+  "image/blog/wpt-dr-dharmambal-polytechnic-industry-exam-gallery-2.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "size": 238294,
+    "ext": ".jpg"
+  },
+  "/image/blog/wpt-dr-dharmambal-polytechnic-industry-exam-gallery-3.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "size": 240779,
+    "ext": ".jpg"
+  },
+  "image/blog/wpt-dr-dharmambal-polytechnic-industry-exam-gallery-3.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "size": 240779,
+    "ext": ".jpg"
   }
 }

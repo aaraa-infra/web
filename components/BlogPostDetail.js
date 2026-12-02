@@ -46,6 +46,7 @@ const Icons = {
 
 // Hardcoded premium related stories data
 const RELATED_POSTS = [
+  { id: 'blog/wpt-dr-dharmambal-polytechnic-first-semester-industry-examination', title: 'First-Semester Industry Exam: WPT Dr. Dharmambal Polytechnic', category: 'Industrial Training & Academic Collaboration', image: '/image/blog/wpt-dr-dharmambal-polytechnic-first-semester-industry-exam-banner.jpg', date: '01 December 2026' },
   { id: 'blog/adhiparasakthi-engineering-college-civil-engineering-internship-selection', title: 'Adhiparasakthi College Second Batch Interns', category: 'Internships & Training', image: '/image/blog/adhiparasakthi-engineering-college-internship-selection-banner.jpg', date: 'July 03, 2026' },
   { id: 'blog/snake-bite-emergency-mock-drill-hulikunta-solar-plant', title: 'Snake Bite Emergency Mock Drill at Solar Plant', category: 'Health, Safety & Environment (HSE)', image: '/image/blog/snake-bite-emergency-mock-drill/05-safety-officer-emergency-medical-team-activation.jpg', date: 'November 18, 2026' },
   { id: 'blog/solar-infrastructure-project-hulikunte-karnataka', title: 'Solar Infrastructure Project Hulikunte', category: 'Renewable Energy', image: '/image/blog/solar-infrastructure-project-hulikunte-karnataka.jpg', date: 'September 2, 2026' },
@@ -487,7 +488,9 @@ export default function BlogPostDetail({ page }) {
             <div className="blog-featured-gallery blog-reveal">
               <div className="blog-gallery-header-wrapper" style={{ marginBottom: '16px' }}>
                 <h3 className="blog-gallery-title">
-                  {page.category === 'Corporate & Culture' || (page.title && (page.title.includes('Onam') || page.title.includes('Celebration'))) ? 'Celebration Photo & Video Gallery' : 'Project Site Gallery'}
+                  {page.category === 'Corporate & Culture' || (page.title && (page.title.includes('Onam') || page.title.includes('Celebration')))
+                    ? 'Celebration Photo & Video Gallery'
+                    : (page.title && page.title.includes('Examination') ? 'Examination Photo Gallery' : 'Project Site Gallery')}
                 </h3>
               </div>
 
