@@ -1,5 +1,6 @@
 import './globals.css';
 import BrandMarquee from '@/components/BrandMarquee';
+import SeasonalSnowfall from '@/components/SeasonalSnowfall';
 import AdSenseScript from '@/components/AdSenseScript';
 import Script from 'next/script';
 
@@ -266,6 +267,7 @@ export default function RootLayout({children}){
         </Script>
 
         {children}
+        <SeasonalSnowfall />
         <BrandMarquee/>
       </body>
     </html>
