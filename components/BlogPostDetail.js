@@ -46,6 +46,7 @@ const Icons = {
 
 // Hardcoded premium related stories data
 const RELATED_POSTS = [
+  { id: 'blog/adhiparasakthi-polytechnic-college-six-month-civil-engineering-internship', title: 'Adhiparasakthi Polytechnic College 6-Month Civil Engineering Internship', category: 'Internships & Training', image: '/image/blog/adhiparasakthi-polytechnic-college-internship-banner.jpg', date: '05 December 2026' },
   { id: 'blog/wpt-dr-dharmambal-polytechnic-first-semester-industry-examination', title: 'First-Semester Industry Exam: WPT Dr. Dharmambal Polytechnic', category: 'Industrial Training & Academic Collaboration', image: '/image/blog/wpt-dr-dharmambal-polytechnic-first-semester-industry-exam-banner.jpg', date: '01 December 2026' },
   { id: 'blog/adhiparasakthi-engineering-college-civil-engineering-internship-selection', title: 'Adhiparasakthi College Second Batch Interns', category: 'Internships & Training', image: '/image/blog/adhiparasakthi-engineering-college-internship-selection-banner.jpg', date: 'July 03, 2026' },
   { id: 'blog/snake-bite-emergency-mock-drill-hulikunta-solar-plant', title: 'Snake Bite Emergency Mock Drill at Solar Plant', category: 'Health, Safety & Environment (HSE)', image: '/image/blog/snake-bite-emergency-mock-drill/05-safety-officer-emergency-medical-team-activation.jpg', date: 'November 18, 2026' },
@@ -490,7 +491,11 @@ export default function BlogPostDetail({ page }) {
                 <h3 className="blog-gallery-title">
                   {page.category === 'Corporate & Culture' || (page.title && (page.title.includes('Onam') || page.title.includes('Celebration')))
                     ? 'Celebration Photo & Video Gallery'
-                    : (page.title && page.title.includes('Examination') ? 'Examination Photo Gallery' : 'Project Site Gallery')}
+                    : (page.title && page.title.includes('Examination')
+                      ? 'Examination Photo Gallery'
+                      : (page.category === 'Internships & Training' || (page.title && page.title.includes('Internship'))
+                        ? 'Internship Photo Gallery'
+                        : 'Project Site Gallery'))}
                 </h3>
               </div>
 

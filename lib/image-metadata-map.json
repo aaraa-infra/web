@@ -7164,5 +7164,47 @@
     "aspectRatio": 1.333,
     "size": 240779,
     "ext": ".jpg"
+  },
+  "/image/blog/adhiparasakthi-polytechnic-college-internship-banner.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "sizeKB": 363.0,
+    "ext": ".jpg"
+  },
+  "image/blog/adhiparasakthi-polytechnic-college-internship-banner.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "sizeKB": 363.0,
+    "ext": ".jpg"
+  },
+  "/image/blog/adhiparasakthi-polytechnic-college-civil-engineering-interns-group.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "sizeKB": 485.1,
+    "ext": ".jpg"
+  },
+  "image/blog/adhiparasakthi-polytechnic-college-civil-engineering-interns-group.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "sizeKB": 485.1,
+    "ext": ".jpg"
+  },
+  "/image/blog/adhiparasakthi-polytechnic-college-boardroom-briefing.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "sizeKB": 363.0,
+    "ext": ".jpg"
+  },
+  "image/blog/adhiparasakthi-polytechnic-college-boardroom-briefing.jpg": {
+    "width": 1024,
+    "height": 768,
+    "aspectRatio": 1.333,
+    "sizeKB": 363.0,
+    "ext": ".jpg"
   }
 }
