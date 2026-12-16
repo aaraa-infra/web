@@ -418,26 +418,18 @@ export default function ConventionCentreView() {
           </div>
         </section>
 
-        <section className="ip-section ip-section--alt">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <div className="ip-section-head">
-              <span className="ip-eyebrow">EXPLORE RELATED SERVICES</span>
-              <h2>Related Institutional &amp; Large-Span Construction Services</h2>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-            <div className="ip-links-grid">
-              <Link href="/academic-block-auditorium-construction-chennai/" className="ip-link-pill">
-                Academic Block &amp; Auditorium Construction
-              </Link>
-              <Link href="/institutional-epc-contractors-chennai/" className="ip-link-pill">
-                Institutional EPC Contractors in Chennai
-              </Link>
-              <Link href="/administrative-building-construction-chennai/" className="ip-link-pill">
-                Administrative Building Construction
-              </Link>
-              <Link href="/projects/" className="ip-link-pill">
-                Completed Projects
-              </Link>
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

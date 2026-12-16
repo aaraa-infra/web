@@ -308,23 +308,18 @@ export default function InstitutionalProjectContractorsView() {
           </div>
         </section>
 
-        <section className="ip-section ip-section--alt">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">INSTITUTIONAL PROJECT CATEGORIES</p>
-              <h2>Contractors for Different Institutional Building Requirements</h2>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-            <div className="ip-grid-2">
-              {PROJECT_CATEGORIES.map((cat) => (
-                <div key={cat.title} className="ip-card">
-                  <h3>{cat.title}</h3>
-                  <p>{cat.description}</p>
-                  <Link href={cat.href} className="ip-link-pill">
-                    {cat.linkLabel}
-                  </Link>
-                </div>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 
@@ -346,34 +341,18 @@ export default function InstitutionalProjectContractorsView() {
           </div>
         </section>
 
-        <section className="ip-section ip-section--alt">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">INSTITUTIONAL PROJECT CONTRACTORS IN CHENNAI AND TAMIL NADU</p>
-                <h2>Service Areas Across Chennai &amp; Tamil Nadu</h2>
-                <p>
-                  <strong>Chennai project enquiry areas:</strong> Guindy, Ambattur, Porur, Tambaram, OMR,
-                  Sholinganallur, Perungudi, Poonamallee, Sriperumbudur, Oragadam, Maraimalai Nagar, Kelambakkam.
-                </p>
-                <p style={{ marginBottom: 0 }}>
-                  <strong>Other Tamil Nadu locations:</strong> Coimbatore, Madurai, Tiruchirappalli, Salem, Hosur,
-                  Vellore, Tirunelveli.
-                </p>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">EXPLORE RELATED INSTITUTIONAL CONSTRUCTION SERVICES</p>
-                <h2>Related AARAA Construction Services</h2>
-                <div className="ip-links-grid" style={{ marginTop: '0.75rem' }}>
-                  {RELATED_SERVICES.map((service) => (
-                    <Link key={service.href} href={service.href} className="ip-link-pill">
-                      {service.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

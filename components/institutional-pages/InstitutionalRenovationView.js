@@ -317,23 +317,18 @@ export default function InstitutionalRenovationView() {
           </div>
         </section>
 
-        <section className="ip-section ip-section--alt">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">INSTITUTIONAL FACILITIES WE RENOVATE</p>
-              <h2>Renovation Solutions Across Institutional Building Types</h2>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-            <div className="ip-grid-2">
-              {FACILITIES.map((fac) => (
-                <div key={fac.title} className="ip-card">
-                  <h3>{fac.title}</h3>
-                  <p>{fac.description}</p>
-                  <Link href={fac.href} className="ip-link-pill">
-                    {fac.linkLabel}
-                  </Link>
-                </div>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 
@@ -355,52 +350,18 @@ export default function InstitutionalRenovationView() {
           </div>
         </section>
 
-        <section className="ip-section ip-section--alt">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">RENOVATION IN OCCUPIED INSTITUTIONAL BUILDINGS</p>
-                <h2>Plan Construction Around Institutional Operations</h2>
-                <ul className="ip-list">
-                  <li>
-                    <strong>Phased Work Execution:</strong> Divide renovation activities into defined work zones and
-                    stages.
-                  </li>
-                  <li>
-                    <strong>Access and Circulation Planning:</strong> Coordinate contractor access, material movement
-                    and safe circulation around occupied areas.
-                  </li>
-                  <li>
-                    <strong>Service Continuity Coordination:</strong> Plan electrical, plumbing and other service
-                    interruptions with the institution&apos;s facility team.
-                  </li>
-                  <li>
-                    <strong>Academic Calendar Coordination:</strong> Consider examination periods, holidays and
-                    academic schedules when planning educational building refurbishment.
-                  </li>
-                  <li>
-                    <strong>Healthcare Facility Coordination:</strong> Plan work around patient movement, operational
-                    areas, hygiene and specialist service requirements.
-                  </li>
-                  <li>
-                    <strong>Site Safety and Housekeeping:</strong> Maintain agreed site segregation, housekeeping and
-                    construction safety arrangements.
-                  </li>
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">EXPLORE RELATED RENOVATION AND CONSTRUCTION SERVICES</p>
-                <h2>Related Institutional Services</h2>
-                <div className="ip-links-grid" style={{ marginTop: '0.75rem' }}>
-                  {RELATED_SERVICES.map((service) => (
-                    <Link key={service.href} href={service.href} className="ip-link-pill">
-                      {service.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

@@ -454,20 +454,18 @@ export default function InstitutionalEpcView() {
           </div>
         </section>
 
-        <section className="ip-section ip-section--alt">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <div className="ip-section-head">
-              <span className="ip-eyebrow">EXPLORE OUR INSTITUTIONAL CONSTRUCTION SERVICES</span>
-              <h2>Looking for a specialised institutional construction partner?</h2>
-              <p>Explore our related services:</p>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-            <div className="ip-links-grid">
-              {RELATED_SERVICES.map((service) => (
-                <Link key={service.href} href={service.href} className="ip-link-pill">
-                  {service.label}
-                </Link>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

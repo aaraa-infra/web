@@ -471,26 +471,18 @@ export default function GovInstitutionalEpcView() {
           </div>
         </section>
 
-        <section className="ip-section ip-section--alt">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RELATED INSTITUTIONAL AND GOVERNMENT CONSTRUCTION PAGES</p>
-              <h2>Explore Dedicated Government &amp; Institutional Pages</h2>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-            <div className="ip-grid-3">
-              {RELATED_GROUPS.map((group) => (
-                <div key={group.heading} className="ip-card">
-                  <h3>{group.heading}</h3>
-                  <div className="ip-links-grid" style={{ marginTop: '0.75rem' }}>
-                    {group.links.map((link) => (
-                      <Link key={link.href} href={link.href} className="ip-link-pill">
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 
