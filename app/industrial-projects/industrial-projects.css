@@ -570,7 +570,8 @@
   color: #ffffff;
 }
 
-.ip-conversion-grid {
+.ip-conversion-grid,
+.ip-enquiry-grid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 40px;
@@ -764,6 +765,7 @@
   .ip-hero-grid,
   .ip-two-col,
   .ip-conversion-grid,
+  .ip-enquiry-grid,
   .ip-footer-grid {
     grid-template-columns: 1fr;
   }

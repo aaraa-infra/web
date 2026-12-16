@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import IndustrialEnquiryForm from '@/components/industrial-projects/IndustrialEnquiryForm';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
 
 export function buildInstitutionalMetadata(page) {
@@ -45,6 +47,7 @@ export function buildInstitutionalMetadata(page) {
 
 export default function InstitutionalPageView({ page }) {
   const canonicalUrl = page.canonical || `${SITE_URL}/${page.slug}/`;
+  const relatedStories = getEducationalStories();
 
   const schemas = [
     {
@@ -202,7 +205,10 @@ export default function InstitutionalPageView({ page }) {
 
               <div className="ip-media-frame ip-media-frame--hero">
                 <img
-                  src="/image/blog/srm_green_pearl.webp"
+                  src={
+                    page.heroImage ||
+                    '/image/blog/AARAA_Institutional_Images_16x9/academic-block-auditorium-construction-chennai.webp'
+                  }
                   alt={`${page.h1} - AARAA Infrastructure`}
                   width="1200"
                   height="675"
@@ -300,25 +306,21 @@ export default function InstitutionalPageView({ page }) {
           </section>
         )}
 
-        {page.relatedServices?.length > 0 && (
-          <section className="ip-section">
-            <div className="ip-wrap">
-              <div className="ip-sec-header">
-                <p className="ip-eyebrow">Related Services</p>
-                <h2>Explore related services</h2>
-              </div>
-
-              <div className="ip-grid-2">
-                {page.relatedServices.map((rel) => (
-                  <Link key={rel.href} href={rel.href} className="ip-card">
-                    <span className="ip-link-card-kicker">Service Page →</span>
-                    <h3>{rel.label}</h3>
-                  </Link>
-                ))}
-              </div>
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-          </section>
-        )}
+
+            <RelatedStoriesCarousel stories={relatedStories} />
+          </div>
+        </section>
 
         {page.faqs?.length > 0 && (
           <section className="ip-section ip-section--soft">

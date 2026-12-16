@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNG to WebP Converter</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--line:#30333b;--muted:#a5a9b3;--accent:#ed2f39}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#292027 0,transparent 35%),var(--bg);color:#f6f6f7;font:15px/1.5 Arial,sans-serif;padding:32px 16px}
+main{max-width:850px;margin:auto}.top{margin-bottom:26px}.eyebrow{color:#ff777e;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);margin:7px 0}.sub{color:var(--muted);margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 15px 45px #0003}
+.drop{border:2px dashed #555a66;border-radius:14px;padding:42px 18px;text-align:center;cursor:pointer;transition:.2s}
+.drop.over{border-color:var(--accent);background:#ed2f3914}.drop strong{display:block;font-size:18px;margin:8px 0}.drop p{color:var(--muted);margin:4px}
+button,.filebtn{border:0;border-radius:10px;background:var(--accent);color:white;padding:11px 17px;font-weight:700;cursor:pointer;font-size:14px}
+button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#30333b}.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.quality{flex:1;min-width:210px}.quality label{display:flex;justify-content:space-between;color:#ddd;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.hint{color:var(--muted);font-size:12px}.list{display:grid;gap:10px;margin-top:16px}
+.item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:10px}
+.thumb{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:7px}.details{min-width:0;flex:1}.filename{overflow-wrap:anywhere;font-weight:600}.meta{font-size:12px;color:var(--muted)}
+.status{font-size:12px;color:#9ee6b0}.item button{padding:8px 11px}
+#message{color:var(--muted);font-size:13px;margin-top:12px}
+footer{color:#777d88;text-align:center;font-size:12px;margin:22px}
+@media(max-width:560px){body{padding:22px 12px}.panel{padding:15px}.drop{padding:30px 12px}.item{gap:8px}.item button{padding:8px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="eyebrow">A simple browser tool</div>
+    <h1>PNG → WebP Converter</h1>
+    <p class="sub">Convert one or multiple PNG images to WebP. Your images stay on your device.</p>
+  </header>
+  <section class="panel">
+    <div class="drop" id="drop">
+      <div style="font-size:34px">⇧</div>
+      <strong>Drop PNG images here</strong>
+      <p>or choose files from your computer</p>
+      <div style="margin-top:16px"><button type="button" id="choose">Choose PNG files</button></div>
+      <input id="files" type="file" accept="image/png,.png" multiple hidden>
+    </div>
+    <div class="controls">
+      <div class="quality">
+        <label for="quality"><span>WebP quality</span><strong id="qval">50%</strong></label>
+        <input id="quality" type="range" min="10" max="100" value="50">
+        <div class="hint">Higher quality usually means a larger file.</div>
+      </div>
+      <button id="convert" disabled>Convert images</button>
+      <button id="clear" class="secondary" disabled>Clear list</button>
+    </div>
+    <div id="message" aria-live="polite">No images selected yet.</div>
+    <div class="list" id="list"></div>
+  </section>
+  <footer>Runs locally in your browser · No upload · No server required</footer>
+</main>
+<script>
+(() => {
+  const picker = document.getElementById('files');
+  const drop = document.getElementById('drop');
+  const list = document.getElementById('list');
+  const convertBtn = document.getElementById('convert');
+  const clearBtn = document.getElementById('clear');
+  const quality = document.getElementById('quality');
+  const qval = document.getElementById('qval');
+  const message = document.getElementById('message');
+  let images = [];
+
+  document.getElementById('choose').addEventListener('click', () => picker.click());
+  quality.addEventListener('input', () => qval.textContent = quality.value + '%');
+  picker.addEventListener('change', e => addFiles(e.target.files));
+  ['dragenter','dragover'].forEach(type => drop.addEventListener(type, e => {
+    e.preventDefault(); drop.classList.add('over');
+  }));
+  ['dragleave','drop'].forEach(type => drop.addEventListener(type, e => {
+    e.preventDefault(); drop.classList.remove('over');
+  }));
+  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+  clearBtn.addEventListener('click', () => {
+    images.forEach(x => { if (x.preview) URL.revokeObjectURL(x.preview); });
+    images = []; render(); message.textContent = 'List cleared.';
+  });
+  convertBtn.addEventListener('click', convertAll);
+
+  function addFiles(fileList) {
+    const incoming = [...fileList].filter(f => f.type === 'image/png' || /\.png$/i.test(f.name));
+    if (!incoming.length) {
+      message.textContent = 'Please select PNG image files.';
+      return;
+    }
+    incoming.forEach(file => images.push({file, result:null, preview:URL.createObjectURL(file)}));
+    message.textContent = `${incoming.length} PNG file(s) added.`;
+    picker.value = '';
+    render();
+  }
+
+  function render() {
+    list.innerHTML = '';
+    images.forEach((item, index) => {
+      const row = document.createElement('div');
+      row.className = 'item';
+      const img = document.createElement('img');
+      img.className = 'thumb'; img.src = item.result ? item.result.url : item.preview;
+      const details = document.createElement('div'); details.className = 'details';
+      const name = document.createElement('div'); name.className = 'filename';
+      name.textContent = item.file.name.replace(/\.png$/i, '.webp');
+      const meta = document.createElement('div'); meta.className = 'meta';
+      meta.textContent = item.result
+        ? `${formatBytes(item.file.size)} → ${formatBytes(item.result.blob.size)} (${saving(item.file.size,item.result.blob.size)})`
+        : `${formatBytes(item.file.size)} · Waiting to convert`;
+      details.append(name, meta);
+      row.append(img, details);
+      if (item.result) {
+        const status = document.createElement('span'); status.className='status'; status.textContent='Ready';
+        const btn = document.createElement('button'); btn.textContent='Download';
+        btn.addEventListener('click', () => download(item.result.blob, item.result.name));
+        row.append(status, btn);
+      }
+      list.append(row);
+    });
+    convertBtn.disabled = images.length === 0;
+    clearBtn.disabled = images.length === 0;
+  }
+
+  async function convertAll() {
+    if (!images.length) return;
+    convertBtn.disabled = true;
+    const q = Number(quality.value) / 100;
+    let done = 0;
+    for (const item of images) {
+      try {
+        const bitmap = await createImageBitmap(item.file);
+        const canvas = document.createElement('canvas');
+        canvas.width = bitmap.width; canvas.height = bitmap.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(bitmap, 0, 0); bitmap.close();
+        const blob = await new Promise((resolve, reject) => canvas.toBlob(
+          b => b ? resolve(b) : reject(new Error('WebP conversion is not supported by this browser')),
+          'image/webp', q
+        ));
+        if (item.result) URL.revokeObjectURL(item.result.url);
+        item.result = {
+          blob,
+          url: URL.createObjectURL(blob),
+          name: item.file.name.replace(/\.png$/i, '') + '.webp'
+        };
+      } catch (err) {
+        message.textContent = `Could not convert ${item.file.name}: ${err.message}`;
+      }
+      done++; message.textContent = `Converting… ${done} of ${images.length}`;
+      render();
+    }
+    message.textContent = `Finished. ${images.filter(x => x.result).length} of ${images.length} image(s) converted.`;
+    convertBtn.disabled = false;
+  }
+
+  function download(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/1048576).toFixed(2) + ' MB';
+  }
+  function saving(before, after) {
+    const diff = (1 - after/before) * 100;
+    return diff >= 0 ? `${diff.toFixed(1)}% smaller` : `${Math.abs(diff).toFixed(1)}% larger`;
+  }
+})();
+</script>
+</body>
+</html>
