@@ -289,7 +289,7 @@
 </div>
 <div class="rb-actions">
 <a aria-label="Open Enquiry Form" class="rb-btn rb-btn--primary" data-aaraa-enquiry="" href="javascript:void(0);">Enquiry</a>
-<a aria-label="Open Vendor Registration" class="rb-btn rb-btn--ghost" data-aaraa-vendor="" href="javascript:void(0);">Become a Vendor</a>
+<a aria-label="Vendor Registration" class="rb-btn rb-btn--ghost" href="/vendor-registration">Become a Vendor</a>
 </div>
 <!-- AARAA Enquiry Form Overlay -->
 <div class="aaraa-popup-overlay" id="aaraaEnquiryOverlay">
@@ -2033,11 +2033,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('[data-aaraa-vendor]').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            const popup = document.getElementById('aaraaVendorOverlay');
-            if (popup) {
-                popup.style.display = 'flex';
-                setTimeout(() => popup.classList.add('active'), 10);
-            }
+            window.location.href = '/vendor-registration';
         });
     });
 
