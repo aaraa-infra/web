@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import InstitutionalRenovationForm from '@/components/institutional-pages/InstitutionalRenovationForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -243,97 +245,18 @@ export default function InstitutionalRenovationView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Institutional Renovation Contractors in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">INSTITUTIONAL RENOVATION | REPAIR | REFURBISHMENT | MEP UPGRADES</p>
-            <h1>Institutional Renovation Contractors in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Renovating institutional buildings. Improving existing facilities. Extending the useful life of your
-              infrastructure.
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure provides institutional renovation and refurbishment contracting services in Chennai
-              for schools, colleges, universities, hospitals, hostels, administrative buildings and other institutional
-              facilities. From civil repairs and waterproofing to interior refurbishment, structural repair
-              coordination and MEP modernisation, we undertake project-specific renovation packages designed around the
-              building&apos;s existing condition and operational requirements.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Request a Renovation Assessment
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                Chat with AARAA Infrastructure
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/institutional-renovation-contractors-chennai.webp"
-                  alt="institutional-renovation-contractors-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">INSTITUTIONAL RENOVATION SERVICES</p>
-              <h2>Complete Refurbishment and Modernisation Work Packages</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.number} className="ip-card">
-                  <h3>
-                    {service.number}. {service.title}
-                  </h3>
-                  <ul className="ip-list">
-                    {service.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">INSTITUTIONAL FACILITIES WE RENOVATE</p>
-              <h2>Renovation Solutions Across Institutional Building Types</h2>
-            </div>
-            <div className="ip-grid-2">
-              {FACILITIES.map((fac) => (
-                <div key={fac.title} className="ip-card">
-                  <h3>{fac.title}</h3>
-                  <p>{fac.description}</p>
-                  <Link href={fac.href} className="ip-link-pill">
-                    {fac.linkLabel}
-                  </Link>
-                </div>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

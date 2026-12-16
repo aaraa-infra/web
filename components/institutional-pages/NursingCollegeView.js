@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import NursingCollegeForm from '@/components/institutional-pages/NursingCollegeForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -244,180 +246,18 @@ export default function NursingCollegeView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Nursing College Construction Company in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">NURSING EDUCATION INFRASTRUCTURE</p>
-            <h1>Nursing College Construction Company in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Building Modern Nursing Education Campuses with Integrated Civil, Interior &amp; MEP Execution
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure undertakes construction and infrastructure execution packages for nursing colleges,
-              nursing education institutions, academic blocks, practical training laboratories, skill development
-              facilities and student accommodation. From classroom construction and laboratory fit-outs to electrical,
-              plumbing, HVAC, interiors and campus infrastructure, we provide coordinated construction solutions for
-              nursing education projects in Chennai and across Tamil Nadu.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Discuss Your Nursing College Project
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                Request a Construction Quotation
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/nursing-college-construction-chennai.webp"
-                  alt="nursing-college-construction-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">TYPES OF NURSING EDUCATION PROJECTS</p>
-              <h2>Construction Solutions for Nursing Colleges and Training Institutions</h2>
-            </div>
-            <div className="ip-grid-2">
-              {PROJECT_TYPES.map((item) => (
-                <div key={item.number} className="ip-card">
-                  <h3>
-                    {item.number}. {item.title}
-                  </h3>
-                  <p style={{ marginBottom: 0 }}>{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR NURSING COLLEGE CONSTRUCTION SERVICES</p>
-              <h2>Complete Building and Infrastructure Execution Packages</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.code} className="ip-card">
-                  <h3>
-                    {service.code}. {service.title}
-                  </h3>
-                  <ul className="ip-list">
-                    {service.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR PROJECT EXECUTION PROCESS</p>
-              <h2>From Initial Planning to Construction Handover</h2>
-            </div>
-            <div className="ip-grid-3">
-              {PROCESS_STEPS.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">NURSING EDUCATION INFRASTRUCTURE IN CHENNAI</p>
-                <h2>Target Project Locations</h2>
-                <p>
-                  AARAA welcomes project enquiries from nursing college managements, educational trusts, healthcare
-                  institutions, developers, architects and project consultants across:
-                </p>
-                <ul className="ip-list">
-                  <li>Guindy and Velachery</li>
-                  <li>Tambaram and Chromepet</li>
-                  <li>OMR and Sholinganallur</li>
-                  <li>Kelambakkam and Semmenchery</li>
-                  <li>Poonamallee and Vanagaram</li>
-                  <li>Red Hills and North Chennai</li>
-                  <li>Chengalpattu and surrounding growth corridors</li>
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">WHY CHOOSE AARAA INFRASTRUCTURE?</p>
-                <h2>Integrated Partner for Nursing Education Institutions</h2>
-                <ul className="ip-list">
-                  <li>
-                    <strong>Integrated contracting capabilities:</strong> Civil, interiors and MEP execution
-                    coordinated within the agreed scope.
-                  </li>
-                  <li>
-                    <strong>Education infrastructure understanding:</strong> Construction planning around academic
-                    spaces, laboratories, administration and student facilities.
-                  </li>
-                  <li>
-                    <strong>Project-specific execution:</strong> Work packages developed around approved drawings, BOQs
-                    and technical specifications.
-                  </li>
-                  <li>
-                    <strong>Coordinated site management:</strong> Planning for manpower, materials, procurement,
-                    engineering interfaces and construction sequencing.
-                  </li>
-                  <li>
-                    <strong>Renovation and expansion:</strong> Support for existing nursing college upgrades and
-                    additional infrastructure.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RELATED CONSTRUCTION SERVICES</p>
-              <h2>Explore AARAA&apos;s Educational and Healthcare Capabilities</h2>
-            </div>
-            <div className="ip-links-grid">
-              {RELATED_SERVICES.map((service) => (
-                <Link key={service.href} href={service.href} className="ip-link-pill">
-                  {service.label}
-                </Link>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

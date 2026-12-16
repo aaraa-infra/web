@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import DiningHallForm from '@/components/institutional-pages/DiningHallForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -172,184 +174,18 @@ export default function DiningHallView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Institutional Dining Hall Construction Contractors in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">INSTITUTIONAL DINING &amp; CAFETERIA INFRASTRUCTURE</p>
-            <h1>Institutional Dining Hall Construction Contractors in Chennai</h1>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure delivers institutional dining hall construction and turnkey dining facility
-              development for educational institutions, universities, hostels, hospitals and corporate campuses across
-              Chennai and Tamil Nadu.
-            </p>
-            <p className="ip-hero-lead">
-              From structural and civil construction to kitchen infrastructure, dining interiors, electrical, plumbing,
-              ventilation and MEP coordination, we support the development of functional, hygienic and efficiently
-              planned institutional dining environments.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Request a Project Consultation
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                Contact Us on WhatsApp
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/institutional-dining-hall-construction-chennai.webp"
-                  alt="institutional-dining-hall-construction-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">INSTITUTIONAL DINING HALL CONSTRUCTION SERVICES</p>
-              <h2>Civil, Interior and MEP Packages for Dining Facilities</h2>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
               <p>
-                Institutional dining facilities require careful planning to accommodate food preparation, serving
-                operations, dining circulation, hygiene requirements and daily occupant movement.
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
               </p>
             </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.number} className="ip-card">
-                  <h3>
-                    {service.number}. {service.title}
-                  </h3>
-                  <p style={{ marginBottom: 0 }}>{service.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">OUR CONSTRUCTION AND EXECUTION SCOPE</p>
-                <h2>Integrated Dining &amp; Kitchen Infrastructure</h2>
-                <ul className="ip-list">
-                  {SCOPE_ITEMS.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-                  Specialist kitchen equipment, fire protection, food-service systems and statutory compliance
-                  requirements are coordinated with the relevant consultants, vendors and approved project
-                  specifications.
-                </p>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">KEY PLANNING CONSIDERATIONS</p>
-                <h2>Designing for Operational Efficiency &amp; Hygiene</h2>
-                <p>An institutional dining hall must support efficient operations as well as comfortable dining.</p>
-                <ul className="ip-list">
-                  {PLANNING_CONSIDERATIONS.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-                  The final design and construction scope should be based on the institution&apos;s operational
-                  requirements, applicable regulations and approved consultant drawings.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR PROJECT EXECUTION APPROACH</p>
-              <h2>From Requirement Assessment to Handover</h2>
-            </div>
-            <div className="ip-grid-3">
-              {APPROACH_STEPS.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">WHY CHOOSE AARAA INFRASTRUCTURE?</p>
-                <h2>Chennai-Based EPC Partner</h2>
-                <p>
-                  AARAA Infrastructure is a Chennai-based EPC contractor delivering civil, interior and MEP
-                  construction solutions for institutional and commercial developments.
-                </p>
-                <ul className="ip-list">
-                  <li>Civil, interior and MEP execution capabilities</li>
-                  <li>Institutional and commercial construction focus</li>
-                  <li>Coordinated project execution</li>
-                  <li>Renovation and expansion capabilities</li>
-                  <li>Chennai-based project coordination</li>
-                  <li>Project-specific planning and execution</li>
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">INSTITUTIONAL CONSTRUCTION COVERAGE</p>
-                <h2>Serving Chennai &amp; Surrounding Corridors</h2>
-                <p>We support institutional construction enquiries across Chennai and surrounding development corridors:</p>
-                <ul className="ip-list">
-                  <li>Guindy and Chennai city</li>
-                  <li>Tambaram and Chromepet</li>
-                  <li>OMR and Sholinganallur</li>
-                  <li>Perungudi and Thoraipakkam</li>
-                  <li>Ambattur and Avadi</li>
-                  <li>Sriperumbudur and Oragadam</li>
-                  <li>Chengalpattu and nearby educational corridors</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RELATED INSTITUTIONAL CONSTRUCTION PAGES</p>
-              <h2>Explore Related Institutional Services</h2>
-            </div>
-            <div className="ip-links-grid">
-              {RELATED_SERVICES.map((service) => (
-                <Link key={service.href} href={service.href} className="ip-link-pill">
-                  {service.label}
-                </Link>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

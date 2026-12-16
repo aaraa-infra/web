@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import HealthcareInfraForm from '@/components/institutional-pages/HealthcareInfraForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -274,184 +276,18 @@ export default function HealthcareInfraView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Healthcare Infrastructure Contractors in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">HEALTHCARE &amp; MEDICAL INFRASTRUCTURE | CIVIL | INTERIORS | MEP</p>
-            <h1>Healthcare Infrastructure Contractors in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Building dependable healthcare infrastructure through integrated civil, structural, interior and MEP
-              construction solutions.
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure delivers construction and project execution solutions for hospitals, medical
-              colleges, healthcare campuses, diagnostic facilities and supporting healthcare infrastructure in Chennai
-              and across Tamil Nadu. From hospital building construction and medical institution infrastructure to
-              utility buildings, service facilities, renovation and expansion, we coordinate construction packages
-              around approved designs, project specifications and operational requirements.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Discuss Your Healthcare Project
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                WhatsApp Our Team
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/healthcare-infrastructure-contractors-chennai.webp"
-                  alt="healthcare-infrastructure-contractors-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">TYPES OF HEALTHCARE INFRASTRUCTURE PROJECTS</p>
-              <h2>Hospital, Medical College &amp; Healthcare Support Facilities</h2>
-            </div>
-            <div className="ip-grid-2">
-              {PROJECT_TYPES.map((item) => (
-                <div key={item.code} className="ip-card">
-                  <h3>
-                    {item.code}. {item.title}
-                  </h3>
-                  <p style={{ marginBottom: 0 }}>{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR HEALTHCARE INFRASTRUCTURE CONSTRUCTION SERVICES</p>
-              <h2>Civil, Interior, MEP, Utility &amp; Turnkey EPC Packages</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.code} className="ip-card">
-                  <h3>
-                    {service.code} {service.title}
-                  </h3>
-                  <ul className="ip-list">
-                    {service.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">HEALTHCARE INFRASTRUCTURE PROJECT EXECUTION PROCESS</p>
-              <h2>Structured Delivery from Enquiry to Handover</h2>
-            </div>
-            <div className="ip-grid-3">
-              {PROCESS_STEPS.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">KEY CONSIDERATIONS</p>
-                <h2>Key Considerations in Healthcare Infrastructure Development</h2>
-                <ul className="ip-list">
-                  {CONSIDERATIONS.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}:</strong> {item.description}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">HEALTHCARE DEVELOPMENT IN CHENNAI &amp; TAMIL NADU</p>
-                <h2>Regional Healthcare &amp; Medical Education Corridors</h2>
-                <p>
-                  Chennai is one of Tamil Nadu&apos;s major healthcare and medical education centres. Relevant
-                  development locations include:
-                </p>
-                <ul className="ip-list">
-                  <li>
-                    <strong>Guindy and Adyar:</strong> Medical, research and institutional facilities.
-                  </li>
-                  <li>
-                    <strong>Kilpauk:</strong> Government medical education and hospital infrastructure.
-                  </li>
-                  <li>
-                    <strong>Stanley and Royapuram:</strong> Tertiary healthcare and hospital development.
-                  </li>
-                  <li>
-                    <strong>Tondiarpet and Perambur:</strong> Government hospital infrastructure and healthcare expansion.
-                  </li>
-                  <li>
-                    <strong>Porur:</strong> Private healthcare and medical institutional developments.
-                  </li>
-                  <li>
-                    <strong>OMR and Perungudi:</strong> Private healthcare and institutional facilities.
-                  </li>
-                  <li>
-                    <strong>Chengalpattu:</strong> Medical college and hospital infrastructure.
-                  </li>
-                  <li>
-                    <strong>Sriperumbudur and Oragadam:</strong> Industrial-region healthcare and employee support
-                    infrastructure.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RELATED HEALTHCARE CONSTRUCTION SERVICES</p>
-              <h2>Explore AARAA&apos;s Healthcare-Specific Capabilities</h2>
-            </div>
-            <div className="ip-links-grid">
-              {RELATED_SERVICES.map((service) => (
-                <Link key={service.href} href={service.href} className="ip-link-pill">
-                  {service.label}
-                </Link>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

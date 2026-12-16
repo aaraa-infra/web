@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import InstitutionalBuildingForm from '@/components/institutional-pages/InstitutionalBuildingForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -266,164 +268,18 @@ export default function InstitutionalBuildingView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Institutional Building Contractors in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">INSTITUTIONAL CONSTRUCTION | CIVIL | INTERIORS | MEP</p>
-            <h1>Institutional Building Contractors in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Building Functional, Durable and Future-Ready Institutional Infrastructure
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure undertakes institutional building construction and contracting packages for
-              educational institutions, healthcare organisations, public facilities, training centres and large
-              institutional developments. From structural and civil construction to interior finishing, MEP services,
-              renovation and campus infrastructure, we coordinate project execution around approved drawings, BOQs,
-              technical specifications and client requirements.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Discuss Your Institutional Project
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                WhatsApp Our Team
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/institutional-building-contractors-chennai.webp"
-                  alt="institutional-building-contractors-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">TYPES OF INSTITUTIONAL BUILDINGS</p>
-              <h2>Institutional Building Construction Across Multiple Sectors</h2>
-            </div>
-            <div className="ip-grid-2">
-              {BUILDING_TYPES.map((item) => (
-                <div key={item.number} className="ip-card">
-                  <h3>
-                    {item.number}. {item.title}
-                  </h3>
-                  <p style={{ marginBottom: 0 }}>{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR INSTITUTIONAL CONSTRUCTION SERVICES</p>
-              <h2>Integrated Civil, Structural, Interior and MEP Contracting</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.code} className="ip-card">
-                  <h3>
-                    {service.code}. {service.title}
-                  </h3>
-                  <ul className="ip-list">
-                    {service.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">INSTITUTIONAL PROJECT EXECUTION</p>
-              <h2>A Structured Approach to Institutional Building Construction</h2>
-            </div>
-            <div className="ip-grid-3">
-              {EXECUTION_STEPS.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">WHAT INSTITUTIONAL OWNERS SHOULD CONSIDER</p>
-                <h2>Key Factors in Selecting an Institutional Building Contractor</h2>
-                <ul className="ip-list">
-                  {KEY_FACTORS.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}:</strong> {item.description}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">INSTITUTIONAL CONSTRUCTION IN CHENNAI</p>
-                <h2>Serving Institutional Development Across Chennai</h2>
-                <p>AARAA welcomes enquiries for institutional construction across:</p>
-                <ul className="ip-list">
-                  <li>Guindy and Taramani</li>
-                  <li>Adyar and Perungudi</li>
-                  <li>Anna Nagar and Mogappair</li>
-                  <li>Kilpauk and Egmore</li>
-                  <li>Porur and Poonamallee</li>
-                  <li>Tambaram and Chromepet</li>
-                  <li>OMR and Sholinganallur</li>
-                  <li>Chengalpattu and Sriperumbudur</li>
-                  <li>Other project locations across Tamil Nadu</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RELATED INSTITUTIONAL CONSTRUCTION SERVICES</p>
-              <h2>Explore AARAA&apos;s Institutional Building Capabilities</h2>
-            </div>
-            <div className="ip-links-grid">
-              {RELATED_SERVICES.map((service) => (
-                <Link key={service.href} href={service.href} className="ip-link-pill">
-                  {service.label}
-                </Link>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import ResearchCentreForm from '@/components/institutional-pages/ResearchCentreForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -240,194 +242,18 @@ export default function ResearchCentreView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Research Centre Construction Company in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">R&amp;D CENTRES | INNOVATION HUBS | TURNKEY EPC</p>
-            <h1>Research Centre Construction Company in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Building advanced infrastructure for research, innovation and technological development.
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure delivers integrated civil construction, structural works, interior fit-outs and MEP
-              solutions for research centres, R&amp;D facilities, technology development centres and institutional
-              research infrastructure.
-            </p>
-            <p className="ip-hero-lead">
-              From dedicated research buildings to specialised technical facilities, we coordinate construction
-              activities around project requirements, equipment layouts, building services and operational needs.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Request a Project Consultation
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                Discuss Your Research Facility
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/research-centre-construction-chennai.webp"
-                  alt="research-centre-construction-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RESEARCH CENTRE CONSTRUCTION &amp; INFRASTRUCTURE</p>
-              <h2>Purpose-Built Infrastructure for R&amp;D &amp; Technical Facilities</h2>
-            </div>
-            <div className="ip-card">
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
               <p>
-                Research centres require more than conventional institutional buildings. Their infrastructure must support
-                specialised equipment, controlled environments, technical operations, research teams and future
-                expansion. AARAA Infrastructure undertakes construction and fit-out packages for organisations planning
-                research and innovation facilities in Chennai and across Tamil Nadu.
-              </p>
-              <ul className="ip-list">
-                <li>Functional space planning and building layouts.</li>
-                <li>Structural design coordination and civil execution.</li>
-                <li>Laboratory and technical-area infrastructure.</li>
-                <li>Electrical distribution and backup-power coordination.</li>
-                <li>HVAC, ventilation and plumbing systems.</li>
-                <li>Fire and life-safety system coordination.</li>
-                <li>Equipment installation interfaces.</li>
-                <li>Internal roads, utility areas and external development.</li>
-                <li>Interior fit-outs and building services integration.</li>
-              </ul>
-              <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-                Specialist laboratory systems, cleanrooms, research equipment and environmental controls are coordinated
-                with the relevant consultants, equipment vendors and approved technical specifications.
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
               </p>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">TYPES OF RESEARCH CENTRES WE SUPPORT</p>
-              <h2>Research &amp; Innovation Facilities Across Sectors</h2>
-            </div>
-            <div className="ip-grid-2">
-              {CENTRE_TYPES.map((item) => (
-                <div key={item.title} className="ip-card">
-                  <h3>{item.title}</h3>
-                  <p style={{ marginBottom: 0 }}>{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR RESEARCH CENTRE CONSTRUCTION SERVICES</p>
-              <h2>Integrated Civil, Interior, MEP &amp; Turnkey Packages</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.title} className="ip-card">
-                  <h3>{service.title}</h3>
-                  <ul className="ip-list">
-                    {service.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR PROJECT EXECUTION APPROACH</p>
-              <h2>From Initial Consultation to Handover</h2>
-            </div>
-            <div className="ip-grid-3">
-              {APPROACH_STEPS.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">IMPORTANT CONSIDERATIONS</p>
-                <h2>Important Considerations in Research Centre Construction</h2>
-                <ul className="ip-list">
-                  {CONSIDERATIONS.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}:</strong> {item.description}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">RESEARCH &amp; INNOVATION IN CHENNAI</p>
-                <h2>Regional Research &amp; Technology Corridors</h2>
-                <p>
-                  Chennai and its surrounding districts have an expanding research and technology ecosystem, supported
-                  by academic institutions, engineering companies, manufacturing industries and technology investments:
-                </p>
-                <ul className="ip-list">
-                  <li>Guindy and the IIT Madras research ecosystem.</li>
-                  <li>Taramani and the academic and technology corridor.</li>
-                  <li>Thaiyur and the IIT Madras Discovery campus.</li>
-                  <li>Sriperumbudur and Oragadam manufacturing corridors.</li>
-                  <li>Mahindra World City and surrounding industrial areas.</li>
-                  <li>Chengalpattu and the expanding institutional development belt.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RELATED CONSTRUCTION SERVICES</p>
-              <h2>Explore Related Institutional &amp; R&amp;D Services</h2>
-            </div>
-            <div className="ip-links-grid">
-              {RELATED_SERVICES.map((service) => (
-                <Link key={service.href} href={service.href} className="ip-link-pill">
-                  {service.label}
-                </Link>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import TrainingCentreForm from '@/components/institutional-pages/TrainingCentreForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -216,212 +218,18 @@ export default function TrainingCentreView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Training Centre Construction Company in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">TRAINING &amp; SKILL DEVELOPMENT INFRASTRUCTURE</p>
-            <h1>Training Centre Construction Company in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Building modern training facilities for technical education, industrial skill development and professional
-              learning.
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure delivers civil construction, structural works, interiors and integrated MEP solutions
-              for training centres across Chennai and Tamil Nadu. From industrial skill development centres and
-              vocational training institutes to corporate learning facilities and technical training campuses, we
-              coordinate construction requirements to create functional, safe and well-planned learning environments.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Request a Project Consultation
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                Discuss Your Training Centre Project on WhatsApp
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/training-centre-construction-chennai.webp"
-                  alt="training-centre-construction-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">ABOUT TRAINING CENTRE CONSTRUCTION</p>
-              <h2>Construction Solutions for Modern Training and Skill Development Facilities</h2>
-            </div>
-            <div className="ip-card">
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
               <p>
-                Training centres require a combination of learning spaces, practical training areas, laboratories,
-                workshops and supporting infrastructure. Their construction must accommodate the operational needs of
-                trainers, trainees, administrators and technical teams.
-              </p>
-              <p>
-                Chennai&apos;s educational ecosystem and manufacturing corridors create demand for facilities
-                supporting technical education, workforce development, vocational learning and industrial training.
-                AARAA Infrastructure provides construction and turnkey project execution support for:
-              </p>
-              <ul className="ip-list">
-                <li>Industrial skill development centres</li>
-                <li>Vocational training institutes</li>
-                <li>Corporate training facilities</li>
-                <li>Technical and engineering training centres</li>
-                <li>Manufacturing and production training facilities</li>
-                <li>IT and professional learning centres</li>
-                <li>Government and institutional training buildings</li>
-                <li>Training campuses with administrative and accommodation facilities</li>
-              </ul>
-              <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-                Our scope can cover civil and structural works, building services, interior fit-outs, workshop
-                infrastructure and project coordination.
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
               </p>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">TRAINING CENTRE CONSTRUCTION SERVICES</p>
-              <h2>Complete Construction and Fit-Out Solutions</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.number} className="ip-card">
-                  <h3>
-                    {service.number}. {service.title}
-                  </h3>
-                  <p style={{ marginBottom: 0 }}>{service.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">KEY FACILITIES WE BUILD</p>
-                <h2>Purpose-Built Spaces for Learning and Practical Training</h2>
-                <p>A training centre may include a combination of:</p>
-                <ul className="ip-list">
-                  {KEY_FACILITIES.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-                  Facility planning and construction scope are finalised according to the training programme, equipment
-                  requirements, occupancy and approved architectural and engineering drawings.
-                </p>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">CONSTRUCTION CONSIDERATIONS</p>
-                <h2>What Makes a Training Centre Functional?</h2>
-                <ul className="ip-list">
-                  {CONSIDERATIONS.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}:</strong> {item.description}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR PROJECT EXECUTION APPROACH</p>
-              <h2>From Initial Planning to Project Handover</h2>
-            </div>
-            <div className="ip-grid-3">
-              {APPROACH_STEPS.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">SERVICE LOCATIONS</p>
-                <h2>Training Centre Construction Across Chennai and Tamil Nadu</h2>
-                <p>
-                  AARAA Infrastructure is based in Chennai and can evaluate training centre construction requirements
-                  across Chennai and other project locations in Tamil Nadu:
-                </p>
-                <ul className="ip-list">
-                  <li>Guindy and Chennai industrial areas</li>
-                  <li>Ambattur Industrial Estate</li>
-                  <li>Sriperumbudur manufacturing corridor</li>
-                  <li>Oragadam industrial belt</li>
-                  <li>Maraimalai Nagar and surrounding industrial locations</li>
-                  <li>SIPCOT industrial locations across Tamil Nadu</li>
-                  <li>Educational and institutional development locations</li>
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">WHY CHOOSE AARAA INFRASTRUCTURE?</p>
-                <h2>One Construction Partner for Coordinated Execution</h2>
-                <ul className="ip-list">
-                  <li>Established construction and EPC contractor since 2012.</li>
-                  <li>Civil, structural, interior and MEP execution capabilities.</li>
-                  <li>Turnkey project coordination based on defined scope.</li>
-                  <li>Experience across industrial and institutional construction environments.</li>
-                  <li>Project planning, procurement and site execution coordination.</li>
-                  <li>Construction and renovation support for different facility requirements.</li>
-                  <li>Chennai-based operations with project reach across multiple Indian states.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RELATED SERVICE PAGES</p>
-              <h2>Explore Related AARAA Landing Pages</h2>
-            </div>
-            <div className="ip-links-grid">
-              {RELATED_SERVICES.map((service) => (
-                <Link key={service.href} href={service.href} className="ip-link-pill">
-                  {service.label}
-                </Link>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

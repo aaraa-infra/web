@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import ConventionCentreForm from '@/components/institutional-pages/ConventionCentreForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -211,233 +213,18 @@ export default function ConventionCentreView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Convention Centre Construction Contractors in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">CONVENTION CENTRES | BANQUET HALLS | LARGE-SPAN EPC</p>
-            <h1>Convention Centre Construction Contractors in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Engineering and Constructing Modern Convention and Event Facilities
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure provides turnkey civil construction, structural works, interior fit-outs and MEP
-              solutions for convention centres, banquet halls, marriage halls and multipurpose event facilities in
-              Chennai and across Tamil Nadu.
-            </p>
-            <p className="ip-hero-lead">
-              A convention centre requires more than a large hall. It needs carefully coordinated structural systems,
-              spacious audience areas, functional circulation, high-capacity electrical infrastructure, HVAC, fire and
-              life-safety provisions, acoustics and supporting facilities. From large-span event halls and banquet
-              facilities to complete convention centre developments, AARAA supports project execution through
-              integrated construction capabilities.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Discuss Your Convention Centre Project
-              </a>
-              <a href="#enquiry" className="ip-btn ip-btn--secondary">
-                Request a Project Consultation
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/convention-centre-construction-chennai.webp"
-                  alt="convention-centre-construction-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">CONVENTION CENTRE CONSTRUCTION SERVICES</p>
-              <h2>Complete Construction Solutions for Event &amp; Convention Venues</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.number} className="ip-card">
-                  <h3>
-                    {service.number}. {service.title}
-                  </h3>
-                  <ul className="ip-list">
-                    {service.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <span className="ip-eyebrow">AARAA PROJECT EXPERIENCE</span>
-              <h2>KM Palace Royal Marriage Hall &amp; Convention Centre</h2>
-              <p>Turnkey Convention Facility Construction at Kundrathur, Chennai</p>
-            </div>
-            <div className="ip-card">
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
               <p>
-                AARAA Infrastructure successfully executed the turnkey civil and structural construction of KM Palace
-                Royal Marriage Hall &amp; Convention Centre at Kundrathur, Chennai.
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
               </p>
-              <div className="ip-grid-3" style={{ margin: '1.25rem 0' }}>
-                <div>
-                  <strong>Project:</strong> KM Palace Royal Marriage Hall &amp; Convention Centre
-                </div>
-                <div>
-                  <strong>Location:</strong> Kundrathur, Chennai, Tamil Nadu
-                </div>
-                <div>
-                  <strong>Completed turnkey contract value:</strong> ₹7.74 Crore
-                </div>
-                <div>
-                  <strong>Built-up area:</strong> Approximately 12,000 sq. ft.
-                </div>
-                <div>
-                  <strong>Client:</strong> Sonder Group / KM Palace
-                </div>
-              </div>
-              <p style={{ fontWeight: 600, marginBottom: '0.5rem' }}>Documented project scope included:</p>
-              <ul className="ip-list">
-                <li>Turnkey civil engineering and construction</li>
-                <li>Post-tensioned structural slab works</li>
-                <li>PEB roofing</li>
-                <li>Integrated MEP infrastructure</li>
-                <li>Large-capacity pillarless AC mandapam facility</li>
-              </ul>
-              <p style={{ marginTop: '1rem' }}>
-                The project demonstrates AARAA&apos;s experience in coordinating structural engineering, civil
-                construction, roofing systems and building services for large event facilities.
-              </p>
-              <Link href="/projects/" className="ip-btn ip-btn--primary">
-                View KM Palace Project
-              </Link>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <span className="ip-eyebrow">OUR CONVENTION CENTRE CONSTRUCTION APPROACH</span>
-              <h2>Structured Execution from Assessment to Handover</h2>
-            </div>
-            <div className="ip-grid-3">
-              {APPROACH_STEPS.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <span className="ip-eyebrow">ENGINEERING CONSIDERATIONS</span>
-                <h2>Engineering Considerations for Convention Centre Projects</h2>
-                <p>
-                  Convention facilities have distinct operational and technical requirements. Project planning should
-                  consider:
-                </p>
-                <ul className="ip-list">
-                  {ENGINEERING_CONSIDERATIONS.map((item) => (
-                    <li key={item.label}>
-                      <strong>{item.label}:</strong> {item.detail}
-                    </li>
-                  ))}
-                </ul>
-                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-                  All design and construction provisions must be developed against the project&apos;s approved drawings,
-                  applicable regulations and specialist engineering requirements.
-                </p>
-              </div>
-
-              <div className="ip-card">
-                <span className="ip-eyebrow">WHY CHOOSE AARAA INFRASTRUCTURE?</span>
-                <h2>A Chennai-Based EPC Turnkey Civil, Interior and MEP Contractor</h2>
-                <ul className="ip-list">
-                  {WHY_CHOOSE.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                <p style={{ marginTop: '1rem' }}>
-                  Our completed KM Palace project demonstrates experience in delivering a large-capacity event facility
-                  with coordinated civil, structural, roofing and MEP works.
-                </p>
-                <h3 style={{ marginTop: '1.5rem' }}>
-                  Convention Centre Construction Across Chennai and Tamil Nadu
-                </h3>
-                <p>
-                  <strong>Chennai and surrounding areas:</strong> Kundrathur, Guindy, Tambaram, Porur, OMR, ECR,
-                  Chromepet, Pallavaram, Chengalpattu and Kanchipuram.
-                </p>
-                <p style={{ marginBottom: 0 }}>
-                  <strong>Tamil Nadu:</strong> Coimbatore, Madurai, Tiruchirappalli, Salem, Vellore, Tirunelveli,
-                  Thoothukudi and other project locations.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <span className="ip-eyebrow">FREQUENTLY ASKED QUESTIONS</span>
-              <h2>Convention Centre Construction FAQs</h2>
-            </div>
-            <div className="ip-faq-list">
-              {FAQS.map((item, idx) => (
-                <details key={item.question} className="ip-faq-item" open={idx === 0}>
-                  <summary>{item.question}</summary>
-                  <p>{item.answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <span className="ip-eyebrow">EXPLORE RELATED SERVICES</span>
-              <h2>Related Institutional &amp; Large-Span Construction Services</h2>
-            </div>
-            <div className="ip-links-grid">
-              <Link href="/academic-block-auditorium-construction-chennai/" className="ip-link-pill">
-                Academic Block &amp; Auditorium Construction
-              </Link>
-              <Link href="/institutional-epc-contractors-chennai/" className="ip-link-pill">
-                Institutional EPC Contractors in Chennai
-              </Link>
-              <Link href="/administrative-building-construction-chennai/" className="ip-link-pill">
-                Administrative Building Construction
-              </Link>
-              <Link href="/projects/" className="ip-link-pill">
-                Completed Projects
-              </Link>
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import AuditoriumForm from '@/components/institutional-pages/AuditoriumForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -276,183 +278,18 @@ export default function AuditoriumView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Auditorium Construction Contractors in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">AUDITORIUMS | LARGE-SPAN ROOFING | STAGE &amp; MEP</p>
-            <h1>Auditorium Construction Contractors in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Building performance-ready auditoriums through integrated civil, structural, interior and MEP
-              construction.
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure provides auditorium construction and project execution solutions for schools,
-              colleges, universities, corporate organisations, institutions and public facilities in Chennai and across
-              Tamil Nadu. From auditorium building structures and large-span roofing to stage infrastructure, interior
-              finishes, seating layouts and building services, we coordinate construction packages around approved
-              architectural designs and technical specifications.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Discuss Your Auditorium Project
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                WhatsApp Our Team
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/auditorium-construction-contractors-chennai.webp"
-                  alt="auditorium-construction-contractors-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">TYPES OF AUDITORIUMS WE SUPPORT</p>
-              <h2>Educational, Corporate, Public &amp; Multipurpose Auditoriums</h2>
-            </div>
-            <div className="ip-grid-2">
-              {AUDITORIUM_TYPES.map((item) => (
-                <div key={item.code} className="ip-card">
-                  <h3>
-                    {item.code}. {item.title}
-                  </h3>
-                  <p style={{ marginBottom: 0 }}>{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR AUDITORIUM CONSTRUCTION SERVICES</p>
-              <h2>Civil, Structural, Stage, Acoustic, MEP &amp; Turnkey Packages</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.code} className="ip-card">
-                  <h3>
-                    {service.code} {service.title}
-                  </h3>
-                  <ul className="ip-list">
-                    {service.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR AUDITORIUM CONSTRUCTION PROCESS</p>
-              <h2>From Project Consultation to Handover</h2>
-            </div>
-            <div className="ip-grid-3">
-              {PROCESS_STEPS.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">CRITICAL PLANNING CONSIDERATIONS</p>
-                <h2>Critical Planning Considerations for Auditorium Construction</h2>
-                <ul className="ip-list">
-                  {CONSIDERATIONS.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}:</strong> {item.description}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">OPPORTUNITIES IN CHENNAI</p>
-                <h2>Auditorium Construction Across Chennai &amp; Tamil Nadu</h2>
-                <p>
-                  Chennai and its surrounding districts have an active educational, institutional, corporate and public
-                  infrastructure ecosystem. Relevant development locations include:
-                </p>
-                <ul className="ip-list">
-                  <li>
-                    <strong>Guindy:</strong> Educational, institutional and government facilities.
-                  </li>
-                  <li>
-                    <strong>Adyar:</strong> Academic and institutional infrastructure.
-                  </li>
-                  <li>
-                    <strong>Taramani:</strong> University, research and technology campuses.
-                  </li>
-                  <li>
-                    <strong>OMR and Perungudi:</strong> Corporate and institutional developments.
-                  </li>
-                  <li>
-                    <strong>Tambaram:</strong> Educational and institutional infrastructure.
-                  </li>
-                  <li>
-                    <strong>Porur:</strong> Educational, healthcare and commercial facilities.
-                  </li>
-                  <li>
-                    <strong>Sriperumbudur:</strong> Industrial and institutional developments.
-                  </li>
-                  <li>
-                    <strong>Chengalpattu:</strong> Educational and public infrastructure.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RELATED CONSTRUCTION SERVICES</p>
-              <h2>Explore Related Institutional &amp; Event-Infrastructure Services</h2>
-            </div>
-            <div className="ip-links-grid">
-              {RELATED_SERVICES.map((service) => (
-                <Link key={service.href} href={service.href} className="ip-link-pill">
-                  {service.label}
-                </Link>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

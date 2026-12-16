@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import LaboratoryBuildingForm from '@/components/institutional-pages/LaboratoryBuildingForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -263,239 +265,18 @@ export default function LaboratoryBuildingView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Laboratory Building Contractors in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">LABORATORY &amp; RESEARCH INFRASTRUCTURE</p>
-            <h1>Laboratory Building Contractors in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Construction solutions for educational laboratories, research facilities, engineering labs and industrial
-              testing environments.
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure provides civil construction, structural works, interior fit-outs and integrated MEP
-              execution for laboratory buildings across Chennai and Tamil Nadu. From academic science laboratories and
-              engineering workshops to industrial testing facilities and research buildings, we coordinate construction
-              and building infrastructure according to project specifications and operational requirements.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Request a Laboratory Construction Quotation
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                Discuss Your Project on WhatsApp
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/laboratory-building-contractors-chennai.webp"
-                  alt="laboratory-building-contractors-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">ABOUT LABORATORY BUILDING CONSTRUCTION</p>
-              <h2>Purpose-Built Infrastructure for Research, Testing and Technical Education</h2>
-            </div>
-            <div className="ip-card">
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
               <p>
-                Laboratory buildings require careful planning and coordination of civil, structural, electrical,
-                plumbing, ventilation and interior requirements. Their infrastructure must support the specific
-                activities, equipment, utilities and operational procedures of each laboratory.
-              </p>
-              <p>AARAA Infrastructure undertakes construction and project execution requirements for:</p>
-              <ul className="ip-list">
-                <li>School and college science laboratories</li>
-                <li>Polytechnic and engineering laboratories</li>
-                <li>University research laboratories</li>
-                <li>Industrial testing and quality-control laboratories</li>
-                <li>Material testing laboratories</li>
-                <li>Chemical and process laboratories</li>
-                <li>Pharmaceutical and biotechnology laboratory buildings</li>
-                <li>Healthcare and diagnostic laboratory facilities</li>
-                <li>Computer and electronics laboratories</li>
-                <li>Research and development facilities</li>
-                <li>Industrial calibration and testing facilities</li>
-              </ul>
-              <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-                The construction scope is developed around the intended laboratory use, equipment requirements, approved
-                drawings and applicable technical specifications.
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
               </p>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">LABORATORY BUILDING CONSTRUCTION SERVICES</p>
-              <h2>Complete Civil, Structural, Interior and MEP Solutions</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.number} className="ip-card">
-                  <h3>
-                    {service.number}. {service.title}
-                  </h3>
-                  <p style={{ marginBottom: 0 }}>{service.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">TYPES OF LABORATORIES WE CATER TO</p>
-              <h2>Laboratory Infrastructure Across Multiple Sectors</h2>
-            </div>
-            <div className="ip-grid-3">
-              {LAB_SECTORS.map((sector) => (
-                <div key={sector.title} className="ip-card">
-                  <h3>{sector.title}</h3>
-                  <ul className="ip-list">
-                    {sector.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">CRITICAL CONSTRUCTION CONSIDERATIONS</p>
-                <h2>What Makes a Laboratory Building Functional?</h2>
-                <ul className="ip-list">
-                  {CONSIDERATIONS.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}:</strong> {item.description}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">LABORATORY CONSTRUCTION AND MEP EXECUTION</p>
-                <h2>Integrated Building Services for Technical Facilities</h2>
-                <p>
-                  Laboratory buildings often require more detailed building-services coordination than conventional
-                  institutional spaces. AARAA Infrastructure can coordinate the following execution packages within the
-                  agreed scope:
-                </p>
-                <ul className="ip-list">
-                  {WORK_PACKAGES.map((wp) => (
-                    <li key={wp.pkg}>
-                      <strong>{wp.pkg}:</strong> {wp.scope}
-                    </li>
-                  ))}
-                </ul>
-                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-                  Specialised laboratory systems such as fume extraction, cleanroom controls, gas distribution,
-                  specialist exhaust, effluent treatment and laboratory-grade environmental controls require
-                  project-specific design and coordination with qualified specialists.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR PROJECT EXECUTION APPROACH</p>
-              <h2>From Technical Assessment to Project Handover</h2>
-            </div>
-            <div className="ip-grid-3">
-              {APPROACH_STEPS.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">SERVICE LOCATIONS</p>
-                <h2>Laboratory Building Contractors Across Chennai and Tamil Nadu</h2>
-                <p>
-                  AARAA Infrastructure is based in Chennai and evaluates laboratory construction enquiries across:
-                </p>
-                <ul className="ip-list">
-                  <li>Guindy and surrounding institutional areas</li>
-                  <li>Ambattur Industrial Estate</li>
-                  <li>Sriperumbudur manufacturing corridor</li>
-                  <li>Oragadam industrial belt</li>
-                  <li>Maraimalai Nagar</li>
-                  <li>OMR and technology corridors</li>
-                  <li>Educational and research locations across Chennai</li>
-                  <li>Industrial and institutional locations throughout Tamil Nadu</li>
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">WHY CHOOSE AARAA INFRASTRUCTURE?</p>
-                <h2>One Coordinated Partner for Laboratory Infrastructure</h2>
-                <ul className="ip-list">
-                  <li>Established construction and EPC contractor since 2012.</li>
-                  <li>Civil, structural, interior and MEP execution capabilities.</li>
-                  <li>Experience across industrial and institutional construction environments.</li>
-                  <li>Integrated construction coordination based on defined project scope.</li>
-                  <li>Support for new construction, renovation and expansion.</li>
-                  <li>Site execution, procurement and project coordination.</li>
-                  <li>Chennai-based operations with project reach across multiple Indian states.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RELATED AARAA SERVICE PAGES</p>
-              <h2>Explore Related Institutional &amp; Industrial Services</h2>
-            </div>
-            <div className="ip-links-grid">
-              {RELATED_SERVICES.map((service) => (
-                <Link key={service.href} href={service.href} className="ip-link-pill">
-                  {service.label}
-                </Link>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

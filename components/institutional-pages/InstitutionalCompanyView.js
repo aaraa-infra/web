@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import InstitutionalCompanyForm from '@/components/institutional-pages/InstitutionalCompanyForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -276,211 +278,18 @@ export default function InstitutionalCompanyView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Institutional Construction Company in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">INSTITUTIONAL CONSTRUCTION | TURNKEY EPC | CIVIL | INTERIORS | MEP</p>
-            <h1>Institutional Construction Company in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Integrated Civil, Interior and MEP Construction Solutions for Institutional Infrastructure
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure is a Chennai-based institutional construction company delivering civil construction,
-              interior fit-outs, MEP services, renovation and turnkey project execution for educational institutions,
-              healthcare facilities, government buildings and commercial institutional developments.
-            </p>
-            <p className="ip-hero-lead">
-              From academic buildings and healthcare infrastructure to administrative facilities, hostels, auditoriums
-              and large institutional campuses, we support projects through coordinated construction and engineering
-              execution.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Discuss Your Institutional Project
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                WhatsApp Our Team
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/institutional-construction-company-chennai.webp"
-                  alt="institutional-construction-company-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">ABOUT AARAA INFRASTRUCTURE</p>
-              <h2>Chennai-Based EPC Turnkey Civil, Interior &amp; MEP Contractor</h2>
-            </div>
-            <div className="ip-card">
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
               <p>
-                AARAA Infrastructure Pvt Ltd is an EPC turnkey civil, interior and MEP contractor headquartered in
-                Chennai, Tamil Nadu. Established in 2012, the company provides integrated construction solutions for
-                institutional, commercial and infrastructure developments across Tamil Nadu and other Indian markets.
-              </p>
-              <p style={{ marginBottom: 0 }}>
-                Institutional infrastructure requires coordination between building functionality, structural
-                requirements, occupant movement, building services, safety provisions and long-term operational needs.
-                Our integrated execution approach brings together civil construction, interior development and MEP
-                coordination to support institutions through different stages of project development.
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
               </p>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">INSTITUTIONAL CONSTRUCTION SERVICES</p>
-              <h2>Multi-Sector Institutional Building Capabilities</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SECTORS.map((sector) => (
-                <div key={sector.code} className="ip-card">
-                  <h3>
-                    {sector.code}. {sector.title}
-                  </h3>
-                  <p>{sector.description}</p>
-                  <ul className="ip-list">
-                    {sector.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">INTEGRATED EPC AND CONSTRUCTION CAPABILITIES</p>
-              <h2>Coordinated Construction and Engineering Packages</h2>
-            </div>
-            <div className="ip-grid-2">
-              {CAPABILITIES.map((cap) => (
-                <div key={cap.title} className="ip-card">
-                  <h3>{cap.title}</h3>
-                  <ul className="ip-list">
-                    {cap.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">INSTITUTIONAL PROJECT EXECUTION METHODOLOGY</p>
-              <h2>Structured Delivery from Assessment to Handover</h2>
-            </div>
-            <div className="ip-grid-3">
-              {METHODOLOGY.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">SERVICE LOCATIONS</p>
-                <h2>Institutional Construction Across Chennai and Tamil Nadu</h2>
-                <p>
-                  Chennai and its surrounding regions have a growing institutional infrastructure ecosystem, supported by
-                  educational campuses, hospitals, research facilities, industrial development and public
-                  infrastructure. AARAA Infrastructure considers institutional project enquiries across:
-                </p>
-                <ul className="ip-list">
-                  <li>Guindy and central Chennai</li>
-                  <li>OMR and Sholinganallur</li>
-                  <li>Perungudi and Thoraipakkam</li>
-                  <li>Tambaram and Chromepet</li>
-                  <li>Ambattur and Avadi</li>
-                  <li>Sriperumbudur and Oragadam</li>
-                  <li>Chengalpattu and surrounding districts</li>
-                </ul>
-                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-                  We also consider institutional construction opportunities across other Tamil Nadu locations, subject
-                  to project scope and execution feasibility.
-                </p>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">WHY CHOOSE AARAA INFRASTRUCTURE?</p>
-                <h2>Built on Coordinated Execution</h2>
-                <ul className="ip-list">
-                  <li>Chennai-based EPC construction company</li>
-                  <li>Established in 2012</li>
-                  <li>Civil, interior and MEP capabilities</li>
-                  <li>Integrated construction execution approach</li>
-                  <li>Institutional and commercial project solutions</li>
-                  <li>Renovation, expansion and new-build capabilities</li>
-                  <li>Project-specific planning and coordination</li>
-                </ul>
-                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-                  Our objective is to deliver institutional facilities that align with approved designs, functional
-                  requirements, project specifications and client expectations.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">EXPLORE OUR INSTITUTIONAL CONSTRUCTION SERVICES</p>
-              <h2>Dedicated Institutional &amp; Specialist Landing Pages</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICE_GROUPS.map((group) => (
-                <div key={group.heading} className="ip-card">
-                  <h3>{group.heading}</h3>
-                  <div className="ip-links-grid" style={{ marginTop: '0.75rem' }}>
-                    {group.links.map((link) => (
-                      <Link key={link.href} href={link.href} className="ip-link-pill">
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 

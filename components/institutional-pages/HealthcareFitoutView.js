@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import HealthcareFitoutForm from '@/components/institutional-pages/HealthcareFitoutForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -273,167 +275,18 @@ export default function HealthcareFitoutView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-hero">
+        <section className="ip-section ip-section--soft">
           <div className="ip-wrap">
-            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span>Healthcare Facility Fit-Out Contractors in Chennai</span>
-            </nav>
-
-            
-            <div className="ip-hero-grid">
-              <div>
-<p className="ip-eyebrow">HEALTHCARE INTERIORS &amp; FACILITY FIT-OUT</p>
-            <h1>Healthcare Facility Fit-Out Contractors in Chennai</h1>
-            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
-              Functional, Hygienic and Efficient Healthcare Spaces with Integrated Civil, Interior &amp; MEP Execution
-            </p>
-            <p className="ip-hero-lead">
-              AARAA Infrastructure undertakes healthcare facility fit-out and renovation packages for hospitals,
-              clinics, diagnostic centres, medical laboratories, day-care facilities and specialty healthcare
-              environments. From reception and patient areas to clinical rooms, treatment spaces, laboratory interiors,
-              electrical infrastructure, plumbing, HVAC coordination and finishing works, we provide coordinated fit-out
-              execution based on project requirements.
-            </p>
-
-            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
-              <a href="#enquiry" className="ip-btn ip-btn--primary">
-                Discuss Your Healthcare Fit-Out Project
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ip-btn ip-btn--secondary"
-              >
-                Request a Project Quotation
-              </a>
-            </div>              </div>
-              <div style={{ alignSelf: 'center' }}>
-                <img
-                  src="/image/blog/AARAA_Institutional_Images_16x9/healthcare-facility-fitout-chennai.webp"
-                  alt="healthcare-facility-fitout-chennai"
-                  width={1200}
-                  height={675}
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
-                />
-              </div>
+            <div className="ip-sec-header">
+              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
+              <h2>Explore Related Stories</h2>
+              <p>
+                School construction and renovation stories, college and university infrastructure
+                projects, polytechnic collaborations, and academic partnerships from AARAA
+                Infrastructure.
+              </p>
             </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">TYPES OF HEALTHCARE FIT-OUT PROJECTS</p>
-              <h2>Fit-Out Solutions for Different Healthcare Facilities</h2>
-            </div>
-            <div className="ip-grid-2">
-              {FITOUT_TYPES.map((item) => (
-                <div key={item.number} className="ip-card">
-                  <h3>
-                    {item.number}. {item.title}
-                  </h3>
-                  <p style={{ marginBottom: 0 }}>{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR HEALTHCARE FIT-OUT SERVICES</p>
-              <h2>Integrated Interior, Civil and MEP Execution</h2>
-            </div>
-            <div className="ip-grid-2">
-              {SERVICES.map((service) => (
-                <div key={service.code} className="ip-card">
-                  <h3>
-                    {service.code}. {service.title}
-                  </h3>
-                  <ul className="ip-list">
-                    {service.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">OUR PROJECT EXECUTION PROCESS</p>
-              <h2>From Site Assessment to Healthcare Fit-Out Handover</h2>
-            </div>
-            <div className="ip-grid-3">
-              {PROCESS_STEPS.map((step) => (
-                <div key={step.number} className="ip-card">
-                  <span className="ip-step-num">{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section ip-section--alt">
-          <div className="ip-wrap">
-            <div className="ip-grid-2">
-              <div className="ip-card">
-                <p className="ip-eyebrow">KEY CONSIDERATIONS</p>
-                <h2>What Makes Healthcare Facility Fit-Out Different?</h2>
-                <ul className="ip-list">
-                  {CONSIDERATIONS.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}:</strong> {item.description}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="ip-card">
-                <p className="ip-eyebrow">HEALTHCARE FIT-OUT MARKET IN CHENNAI</p>
-                <h2>Relevant Project Locations</h2>
-                <p>
-                  AARAA welcomes enquiries from hospital management teams, clinic owners, diagnostic service
-                  providers, healthcare developers, architects, interior consultants and project procurement teams
-                  across:
-                </p>
-                <ul className="ip-list">
-                  <li>Guindy and Ekkattuthangal</li>
-                  <li>Anna Nagar and Kilpauk</li>
-                  <li>T. Nagar and Vadapalani</li>
-                  <li>Adyar and Mylapore</li>
-                  <li>Porur and Manapakkam</li>
-                  <li>OMR and Perungudi</li>
-                  <li>Sholinganallur and Tambaram</li>
-                  <li>Chromepet and Chengalpattu</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="ip-section">
-          <div className="ip-wrap">
-            <div className="ip-section-head">
-              <p className="ip-eyebrow">RELATED CONSTRUCTION SERVICES</p>
-              <h2>Explore AARAA&apos;s Healthcare Construction Capabilities</h2>
-            </div>
-            <div className="ip-links-grid">
-              {RELATED_SERVICES.map((service) => (
-                <Link key={service.href} href={service.href} className="ip-link-pill">
-                  {service.label}
-                </Link>
-              ))}
-            </div>
+            <RelatedStoriesCarousel stories={getEducationalStories()} />
           </div>
         </section>
 
