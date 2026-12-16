@@ -48,10 +48,10 @@ async function generateVendorSubmissionId() {
   const prefix = `AAVN${dateStr}-`;
 
   const localDir = path.join(process.cwd(), 'public', 'local_submissions');
-  await fs.mkdir(localDir, { recursive: true });
 
   let maxSeq = 0;
   try {
+    await fs.mkdir(localDir, { recursive: true });
     const files = await fs.readdir(localDir);
     for (const f of files) {
       if (f.startsWith(`vendor_${prefix}`)) {
@@ -63,7 +63,8 @@ async function generateVendorSubmissionId() {
       }
     }
   } catch (err) {
-    console.error("Error reading local_submissions directory:", err);
+    console.warn("Unable to read/create local_submissions directory (read-only fs?):", err.code || err.message);
+    return `${prefix}${String(Date.now()).slice(-3)}`;
   }
 
   const nextSeq = String(maxSeq + 1).padStart(3, '0');
@@ -147,14 +148,18 @@ export async function POST(request) {
         }
       }
 
-      const uploadDir = path.join(process.cwd(), 'public', 'local_uploads');
-      await fs.mkdir(uploadDir, { recursive: true });
+      try {
+        const uploadDir = path.join(process.cwd(), 'public', 'local_uploads');
+        await fs.mkdir(uploadDir, { recursive: true });
 
-      for (const up of uploads) {
-        const sanitizedFilename = up.originalname.replace(/\s+/g, "_");
-        const localFilePath = path.join(uploadDir, `${submissionId}_${sanitizedFilename}`);
-        await fs.writeFile(localFilePath, up.buffer);
-        fileUrls[up.fieldname] = `/local_uploads/${submissionId}_${sanitizedFilename}`;
+        for (const up of uploads) {
+          const sanitizedFilename = up.originalname.replace(/\s+/g, "_");
+          const localFilePath = path.join(uploadDir, `${submissionId}_${sanitizedFilename}`);
+          await fs.writeFile(localFilePath, up.buffer);
+          fileUrls[up.fieldname] = `/local_uploads/${submissionId}_${sanitizedFilename}`;
+        }
+      } catch (err) {
+        console.warn("Unable to save uploaded files locally (read-only fs?):", err.code || err.message);
       }
     }
 
@@ -199,11 +204,15 @@ export async function POST(request) {
       metadata: submissionMetadata
     };
 
-    // Save submission locally
-    const localDir = path.join(process.cwd(), 'public', 'local_submissions');
-    await fs.mkdir(localDir, { recursive: true });
-    const submissionPath = path.join(localDir, `vendor_${submissionId}.json`);
-    await fs.writeFile(submissionPath, JSON.stringify(record, null, 2), 'utf8');
+    // Save submission locally (best-effort; skipped on read-only filesystems like Vercel)
+    try {
+      const localDir = path.join(process.cwd(), 'public', 'local_submissions');
+      await fs.mkdir(localDir, { recursive: true });
+      const submissionPath = path.join(localDir, `vendor_${submissionId}.json`);
+      await fs.writeFile(submissionPath, JSON.stringify(record, null, 2), 'utf8');
+    } catch (err) {
+      console.warn("Unable to save vendor submission locally (read-only fs?):", err.code || err.message);
+    }
 
     // 1. Direct SMTP Email Dispatch to aaraainfrastructure@gmail.com
     try {
