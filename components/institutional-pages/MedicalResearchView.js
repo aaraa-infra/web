@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
-import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import MedicalResearchForm from '@/components/institutional-pages/MedicalResearchForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -295,18 +293,165 @@ export default function MedicalResearchView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-section ip-section--soft">
+        <section className="ip-hero">
           <div className="ip-wrap">
-            <div className="ip-sec-header">
-              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
-              <h2>Explore Related Stories</h2>
-              <p>
-                School construction and renovation stories, college and university infrastructure
-                projects, polytechnic collaborations, and academic partnerships from AARAA
-                Infrastructure.
-              </p>
+            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span>Medical Research Centre Construction Company in Chennai</span>
+            </nav>
+
+            
+            <div className="ip-hero-grid">
+              <div>
+<p className="ip-eyebrow">MEDICAL &amp; BIOMEDICAL RESEARCH INFRASTRUCTURE</p>
+            <h1>Medical Research Centre Construction Company in Chennai</h1>
+            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
+              Building Advanced Medical Research Infrastructure with Integrated Civil, Interiors &amp; MEP Execution
+            </p>
+            <p className="ip-hero-lead">
+              AARAA Infrastructure undertakes construction and infrastructure execution packages for medical research
+              centres, biomedical research facilities, clinical research buildings, specialised laboratories and
+              healthcare research campuses. From research building construction and laboratory fit-outs to electrical
+              infrastructure, HVAC coordination, utilities, interiors and specialist equipment provisions, we support
+              medical research infrastructure projects through coordinated execution.
+            </p>
+
+            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
+              <a href="#enquiry" className="ip-btn ip-btn--primary">
+                Discuss Your Medical Research Project
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ip-btn ip-btn--secondary"
+              >
+                Request a Construction Quotation
+              </a>
+            </div>              </div>
+              <div style={{ alignSelf: 'center' }}>
+                <img
+                  src="/image/blog/AARAA_Institutional_Images_16x9/medical-research-centre-construction-chennai.webp"
+                  alt="medical-research-centre-construction-chennai"
+                  width={1200}
+                  height={675}
+                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
+                />
+              </div>
             </div>
-            <RelatedStoriesCarousel stories={getEducationalStories()} />
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">TYPES OF MEDICAL RESEARCH FACILITIES</p>
+              <h2>Construction Solutions for Medical and Biomedical Research Institutions</h2>
+            </div>
+            <div className="ip-grid-2">
+              {FACILITY_TYPES.map((item) => (
+                <div key={item.number} className="ip-card">
+                  <h3>
+                    {item.number}. {item.title}
+                  </h3>
+                  <p style={{ marginBottom: 0 }}>{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">OUR MEDICAL RESEARCH CENTRE CONSTRUCTION SERVICES</p>
+              <h2>Integrated Civil, Interior and MEP Execution</h2>
+            </div>
+            <div className="ip-grid-2">
+              {SERVICES.map((service) => (
+                <div key={service.code} className="ip-card">
+                  <h3>
+                    {service.code}. {service.title}
+                  </h3>
+                  <ul className="ip-list">
+                    {service.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">OUR PROJECT EXECUTION PROCESS</p>
+              <h2>From Research Facility Planning to Construction Handover</h2>
+            </div>
+            <div className="ip-grid-3">
+              {PROCESS_STEPS.map((step) => (
+                <div key={step.number} className="ip-card">
+                  <span className="ip-step-num">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-grid-2">
+              <div className="ip-card">
+                <p className="ip-eyebrow">KEY DESIGN AND CONSTRUCTION CONSIDERATIONS</p>
+                <h2>What Makes Medical Research Centre Construction Different?</h2>
+                <ul className="ip-list">
+                  {CONSIDERATIONS.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}:</strong> {item.description}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="ip-card">
+                <p className="ip-eyebrow">MEDICAL RESEARCH INFRASTRUCTURE IN CHENNAI</p>
+                <h2>Regional Research Development Corridors</h2>
+                <p>
+                  AARAA welcomes project enquiries from research institutions, medical colleges, healthcare groups,
+                  universities, research park developers, architects and project consultants across:
+                </p>
+                <ul className="ip-list">
+                  <li>Guindy and Taramani</li>
+                  <li>Adyar and Omandurar</li>
+                  <li>Porur and Manapakkam</li>
+                  <li>Potheri and Kattankulathur</li>
+                  <li>Sholinganallur and OMR</li>
+                  <li>Tambaram and Chengalpattu</li>
+                  <li>Other medical and academic research locations across Tamil Nadu</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">RELATED CONSTRUCTION SERVICES</p>
+              <h2>Explore AARAA&apos;s Healthcare, Laboratory and Research Capabilities</h2>
+            </div>
+            <div className="ip-links-grid">
+              {RELATED_SERVICES.map((service) => (
+                <Link key={service.href} href={service.href} className="ip-link-pill">
+                  {service.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

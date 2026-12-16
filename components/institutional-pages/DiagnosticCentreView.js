@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
-import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import DiagnosticCentreForm from '@/components/institutional-pages/DiagnosticCentreForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -291,18 +289,166 @@ export default function DiagnosticCentreView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-section ip-section--soft">
+        <section className="ip-hero">
           <div className="ip-wrap">
-            <div className="ip-sec-header">
-              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
-              <h2>Explore Related Stories</h2>
-              <p>
-                School construction and renovation stories, college and university infrastructure
-                projects, polytechnic collaborations, and academic partnerships from AARAA
-                Infrastructure.
-              </p>
+            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span>Diagnostic Centre Construction Company in Chennai</span>
+            </nav>
+
+            
+            <div className="ip-hero-grid">
+              <div>
+<p className="ip-eyebrow">DIAGNOSTIC &amp; MEDICAL IMAGING INFRASTRUCTURE</p>
+            <h1>Diagnostic Centre Construction Company in Chennai</h1>
+            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
+              Building Modern Diagnostic Facilities with Integrated Civil, Interiors &amp; MEP Execution
+            </p>
+            <p className="ip-hero-lead">
+              AARAA Infrastructure undertakes construction and infrastructure execution packages for diagnostic centres,
+              pathology laboratories, medical imaging facilities, radiology centres and integrated healthcare diagnostic
+              facilities. From building construction and laboratory fit-outs to electrical infrastructure, HVAC
+              coordination, plumbing, interiors and specialised equipment provisions, we support diagnostic facility
+              development with a coordinated project execution approach.
+            </p>
+
+            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
+              <a href="#enquiry" className="ip-btn ip-btn--primary">
+                Discuss Your Diagnostic Centre Project
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ip-btn ip-btn--secondary"
+              >
+                Request a Construction Quotation
+              </a>
+            </div>              </div>
+              <div style={{ alignSelf: 'center' }}>
+                <img
+                  src="/image/blog/AARAA_Institutional_Images_16x9/diagnostic-centre-construction-chennai.webp"
+                  alt="diagnostic-centre-construction-chennai"
+                  width={1200}
+                  height={675}
+                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
+                />
+              </div>
             </div>
-            <RelatedStoriesCarousel stories={getEducationalStories()} />
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">TYPES OF DIAGNOSTIC CENTRE PROJECTS</p>
+              <h2>Construction Solutions for Diagnostic and Medical Imaging Facilities</h2>
+            </div>
+            <div className="ip-grid-2">
+              {PROJECT_TYPES.map((item) => (
+                <div key={item.number} className="ip-card">
+                  <h3>
+                    {item.number}. {item.title}
+                  </h3>
+                  <p style={{ marginBottom: 0 }}>{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">OUR DIAGNOSTIC CENTRE CONSTRUCTION SERVICES</p>
+              <h2>Integrated Civil, Interior and MEP Execution</h2>
+            </div>
+            <div className="ip-grid-2">
+              {SERVICES.map((service) => (
+                <div key={service.code} className="ip-card">
+                  <h3>
+                    {service.code}. {service.title}
+                  </h3>
+                  <ul className="ip-list">
+                    {service.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">OUR PROJECT EXECUTION PROCESS</p>
+              <h2>From Diagnostic Facility Planning to Handover</h2>
+            </div>
+            <div className="ip-grid-3">
+              {PROCESS_STEPS.map((step) => (
+                <div key={step.number} className="ip-card">
+                  <span className="ip-step-num">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-grid-2">
+              <div className="ip-card">
+                <p className="ip-eyebrow">KEY DESIGN AND CONSTRUCTION CONSIDERATIONS</p>
+                <h2>What Does a Diagnostic Centre Require?</h2>
+                <ul className="ip-list">
+                  {CONSIDERATIONS.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}:</strong> {item.description}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="ip-card">
+                <p className="ip-eyebrow">DIAGNOSTIC INFRASTRUCTURE IN CHENNAI</p>
+                <h2>Relevant Development Locations</h2>
+                <p>
+                  AARAA welcomes enquiries from diagnostic service providers, healthcare developers, laboratory
+                  operators, imaging centre owners, hospital groups, architects and project consultants across:
+                </p>
+                <ul className="ip-list">
+                  <li>Guindy and Velachery</li>
+                  <li>Anna Nagar and Mogappair</li>
+                  <li>Vadapalani and Ashok Nagar</li>
+                  <li>Tambaram and Chromepet</li>
+                  <li>OMR and Sholinganallur</li>
+                  <li>Perungudi and Thoraipakkam</li>
+                  <li>Poonamallee and Avadi</li>
+                  <li>Chengalpattu and surrounding growth corridors</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">RELATED CONSTRUCTION SERVICES</p>
+              <h2>Explore AARAA&apos;s Healthcare and Laboratory Capabilities</h2>
+            </div>
+            <div className="ip-links-grid">
+              {RELATED_SERVICES.map((service) => (
+                <Link key={service.href} href={service.href} className="ip-link-pill">
+                  {service.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

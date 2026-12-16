@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
-import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import EducationalInfraForm from '@/components/institutional-pages/EducationalInfraForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -291,18 +289,204 @@ export default function EducationalInfraView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-section ip-section--soft">
+        <section className="ip-hero">
           <div className="ip-wrap">
-            <div className="ip-sec-header">
-              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
-              <h2>Explore Related Stories</h2>
+            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span>Educational Infrastructure Contractors in Chennai</span>
+            </nav>
+
+            
+            <div className="ip-hero-grid">
+              <div>
+<p className="ip-eyebrow">EDUCATIONAL INFRASTRUCTURE | SCHOOLS | COLLEGES | UNIVERSITIES</p>
+            <h1>Educational Infrastructure Contractors in Chennai</h1>
+            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
+              Integrated Construction Solutions for Schools, Colleges, Universities and Educational Campuses
+            </p>
+            <p className="ip-hero-lead">
+              AARAA Infrastructure provides educational infrastructure construction and project execution solutions for
+              schools, colleges, universities, polytechnic institutions and educational organisations across Chennai
+              and Tamil Nadu.
+            </p>
+            <p className="ip-hero-lead">
+              From academic buildings and laboratories to hostels, auditoriums, dining halls, libraries and campus
+              facilities, we support educational developments through coordinated civil construction, interior fit-outs
+              and MEP services.
+            </p>
+
+            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
+              <a href="#enquiry" className="ip-btn ip-btn--primary">
+                Discuss Your Educational Project
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ip-btn ip-btn--secondary"
+              >
+                WhatsApp Our Team
+              </a>
+            </div>              </div>
+              <div style={{ alignSelf: 'center' }}>
+                <img
+                  src="/image/blog/AARAA_Institutional_Images_16x9/educational-infrastructure-contractors-chennai.webp"
+                  alt="educational-infrastructure-contractors-chennai"
+                  width={1200}
+                  height={675}
+                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">ABOUT AARAA INFRASTRUCTURE</p>
+              <h2>Chennai-Based EPC Turnkey Civil, Interior &amp; MEP Contractor</h2>
+            </div>
+            <div className="ip-card">
               <p>
-                School construction and renovation stories, college and university infrastructure
-                projects, polytechnic collaborations, and academic partnerships from AARAA
-                Infrastructure.
+                AARAA Infrastructure Pvt Ltd is a Chennai-based EPC turnkey civil, interior and MEP contractor
+                established in 2012. Educational infrastructure development involves more than constructing individual
+                buildings. It requires coordinated planning and execution of academic spaces, student facilities,
+                administrative areas, technical infrastructure and essential building services.
+              </p>
+              <p style={{ marginBottom: 0 }}>
+                Our integrated construction capabilities support institutions planning new facilities, campus expansion,
+                building upgrades and renovation projects. We consider project requirements across Chennai&apos;s
+                educational corridors and surrounding locations, including Tambaram, OMR, Guindy, Chengalpattu,
+                Sriperumbudur and other institutional development zones.
               </p>
             </div>
-            <RelatedStoriesCarousel stories={getEducationalStories()} />
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">EDUCATIONAL INFRASTRUCTURE CONSTRUCTION SERVICES</p>
+              <h2>Complete Construction Solutions Across Educational Sectors</h2>
+            </div>
+            <div className="ip-grid-2">
+              {SERVICES.map((service) => (
+                <div key={service.code} className="ip-card">
+                  <h3>
+                    {service.code}. {service.title}
+                  </h3>
+                  <p>{service.description}</p>
+                  <ul className="ip-list">
+                    {service.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">INTEGRATED CONSTRUCTION AND MEP CAPABILITIES</p>
+              <h2>Coordinated Execution Across Major Building Components</h2>
+            </div>
+            <div className="ip-grid-2">
+              {CAPABILITIES.map((cap) => (
+                <div key={cap.title} className="ip-card">
+                  <h3>{cap.title}</h3>
+                  <ul className="ip-list">
+                    {cap.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p style={{ marginTop: '1.25rem', color: '#555962' }}>
+              Specialist systems and statutory requirements are coordinated with qualified consultants and relevant
+              vendors based on approved project specifications.
+            </p>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">OUR PROJECT EXECUTION PROCESS</p>
+              <h2>Structured Delivery from Assessment to Handover</h2>
+            </div>
+            <div className="ip-grid-3">
+              {PROCESS_STEPS.map((step) => (
+                <div key={step.number} className="ip-card">
+                  <span className="ip-step-num">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-grid-2">
+              <div className="ip-card">
+                <p className="ip-eyebrow">PROJECT REQUIREMENTS</p>
+                <h2>Educational Infrastructure Project Requirements</h2>
+                <p>Every educational institution has different operational and infrastructure requirements. Our project assessment considers:</p>
+                <ul className="ip-list">
+                  {REQUIREMENTS.map((req) => (
+                    <li key={req}>{req}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="ip-card">
+                <p className="ip-eyebrow">WHY CHOOSE AARAA INFRASTRUCTURE?</p>
+                <h2>Educational &amp; Institutional Infrastructure Partner</h2>
+                <ul className="ip-list">
+                  <li>Chennai-based construction and EPC contractor</li>
+                  <li>Established in 2012</li>
+                  <li>Civil, interior and MEP capabilities</li>
+                  <li>Integrated construction execution approach</li>
+                  <li>Educational and institutional infrastructure focus</li>
+                  <li>New construction, renovation and expansion capabilities</li>
+                  <li>Project-specific engineering and execution coordination</li>
+                </ul>
+                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
+                  We work towards delivering functional educational facilities aligned with institutional requirements,
+                  approved specifications and project objectives.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">RELATED EDUCATIONAL AND INSTITUTIONAL CONSTRUCTION PAGES</p>
+              <h2>Explore Dedicated Educational &amp; Campus Pages</h2>
+            </div>
+            <div className="ip-grid-3">
+              {RELATED_GROUPS.map((group) => (
+                <div key={group.heading} className="ip-card">
+                  <h3>{group.heading}</h3>
+                  <div className="ip-links-grid" style={{ marginTop: '0.75rem' }}>
+                    {group.links.map((link) => (
+                      <Link key={link.href} href={link.href} className="ip-link-pill">
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

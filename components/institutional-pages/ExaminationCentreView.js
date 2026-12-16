@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
-import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import ExaminationCentreForm from '@/components/institutional-pages/ExaminationCentreForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -239,18 +237,214 @@ export default function ExaminationCentreView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-section ip-section--soft">
+        <section className="ip-hero">
           <div className="ip-wrap">
-            <div className="ip-sec-header">
-              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
-              <h2>Explore Related Stories</h2>
+            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span>Examination Centre Construction Company in Chennai</span>
+            </nav>
+
+            
+            <div className="ip-hero-grid">
+              <div>
+<p className="ip-eyebrow">EXAMINATION &amp; ASSESSMENT INFRASTRUCTURE</p>
+            <h1>Examination Centre Construction Company in Chennai</h1>
+            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
+              Building modern examination facilities for educational institutions, universities, recruitment agencies and
+              assessment organisations.
+            </p>
+            <p className="ip-hero-lead">
+              AARAA Infrastructure provides civil construction, structural works, interior fit-outs and integrated MEP
+              solutions for examination centres and assessment facilities. From conventional examination halls to
+              computer-based testing centres, we coordinate construction requirements to create organised, functional
+              and technology-ready examination environments.
+            </p>
+
+            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
+              <a href="#enquiry" className="ip-btn ip-btn--primary">
+                Request a Project Consultation
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ip-btn ip-btn--secondary"
+              >
+                Discuss Your Examination Centre Project on WhatsApp
+              </a>
+            </div>              </div>
+              <div style={{ alignSelf: 'center' }}>
+                <img
+                  src="/image/blog/AARAA_Institutional_Images_16x9/examination-centre-construction-chennai.webp"
+                  alt="examination-centre-construction-chennai"
+                  width={1200}
+                  height={675}
+                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">ABOUT EXAMINATION CENTRE CONSTRUCTION</p>
+              <h2>Purpose-Built Infrastructure for Examination and Assessment Facilities</h2>
+            </div>
+            <div className="ip-card">
               <p>
-                School construction and renovation stories, college and university infrastructure
-                projects, polytechnic collaborations, and academic partnerships from AARAA
-                Infrastructure.
+                Examination centres require carefully planned infrastructure to accommodate candidates, examination
+                administrators, invigilators and technical support teams. Unlike conventional institutional buildings,
+                examination facilities must consider candidate circulation, seating arrangements, controlled access,
+                lighting, ventilation, electrical distribution, networking infrastructure and supporting administrative
+                spaces.
+              </p>
+              <p>AARAA Infrastructure undertakes construction and project execution requirements for:</p>
+              <ul className="ip-list">
+                <li>University and college examination centres</li>
+                <li>School examination halls</li>
+                <li>Government examination facilities</li>
+                <li>Competitive examination centres</li>
+                <li>Recruitment and assessment centres</li>
+                <li>Computer-based testing (CBT) centres</li>
+                <li>Online examination facilities</li>
+                <li>Professional certification examination centres</li>
+                <li>Institutional examination buildings</li>
+                <li>Examination facility renovation and expansion</li>
+              </ul>
+              <p style={{ marginTop: '1rem', marginBottom: 0 }}>
+                Our scope can include civil and structural works, interiors, electrical systems, plumbing, HVAC and
+                associated building infrastructure.
               </p>
             </div>
-            <RelatedStoriesCarousel stories={getEducationalStories()} />
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">EXAMINATION CENTRE CONSTRUCTION SERVICES</p>
+              <h2>Complete Construction and Infrastructure Solutions</h2>
+            </div>
+            <div className="ip-grid-2">
+              {SERVICES.map((service) => (
+                <div key={service.number} className="ip-card">
+                  <h3>
+                    {service.number}. {service.title}
+                  </h3>
+                  <p style={{ marginBottom: 0 }}>{service.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-grid-2">
+              <div className="ip-card">
+                <p className="ip-eyebrow">KEY FACILITIES WE BUILD</p>
+                <h2>Integrated Spaces for Examination Operations</h2>
+                <p>An examination centre may require multiple functional areas:</p>
+                <ul className="ip-list">
+                  {KEY_FACILITIES.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
+                  Space planning should be coordinated with the examination operator&apos;s candidate capacity, equipment
+                  requirements, operational procedures and approved building design.
+                </p>
+              </div>
+
+              <div className="ip-card">
+                <p className="ip-eyebrow">CRITICAL CONSTRUCTION CONSIDERATIONS</p>
+                <h2>What Should an Examination Centre Include?</h2>
+                <ul className="ip-list">
+                  {CONSIDERATIONS.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}:</strong> {item.description}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">OUR PROJECT EXECUTION APPROACH</p>
+              <h2>From Project Planning to Handover</h2>
+            </div>
+            <div className="ip-grid-3">
+              {APPROACH_STEPS.map((step) => (
+                <div key={step.number} className="ip-card">
+                  <span className="ip-step-num">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-grid-2">
+              <div className="ip-card">
+                <p className="ip-eyebrow">SERVICE LOCATIONS</p>
+                <h2>Examination Centre Construction Across Chennai and Tamil Nadu</h2>
+                <p>
+                  Chennai is an important location for educational institutions, universities, government administration
+                  and professional assessment activities. AARAA Infrastructure is based in Chennai and evaluates
+                  construction enquiries across the city and wider Tamil Nadu:
+                </p>
+                <ul className="ip-list">
+                  <li>Guindy and surrounding institutional areas</li>
+                  <li>Anna Salai and central Chennai</li>
+                  <li>Tambaram and surrounding educational locations</li>
+                  <li>Ambattur and industrial areas</li>
+                  <li>OMR and technology corridors</li>
+                  <li>Sriperumbudur and nearby development areas</li>
+                  <li>Oragadam and surrounding locations</li>
+                  <li>Other educational and institutional locations across Tamil Nadu</li>
+                </ul>
+              </div>
+
+              <div className="ip-card">
+                <p className="ip-eyebrow">WHY CHOOSE AARAA INFRASTRUCTURE?</p>
+                <h2>A Coordinated Construction Partner for Examination Infrastructure</h2>
+                <ul className="ip-list">
+                  <li>Established construction and EPC contractor since 2012.</li>
+                  <li>Civil, structural, interior and MEP execution capabilities.</li>
+                  <li>Experience across industrial and institutional construction environments.</li>
+                  <li>Integrated project coordination based on agreed scope.</li>
+                  <li>Construction, renovation and expansion support.</li>
+                  <li>Project planning, procurement and site execution coordination.</li>
+                  <li>Chennai-based operations with project reach across multiple Indian states.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">RELATED AARAA SERVICE PAGES</p>
+              <h2>Explore Related Institutional &amp; Educational Services</h2>
+            </div>
+            <div className="ip-links-grid">
+              {RELATED_SERVICES.map((service) => (
+                <Link key={service.href} href={service.href} className="ip-link-pill">
+                  {service.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
-import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import InstitutionalHealthcareForm from '@/components/institutional-pages/InstitutionalHealthcareForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -266,18 +264,168 @@ export default function InstitutionalHealthcareView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-section ip-section--soft">
+        <section className="ip-hero">
           <div className="ip-wrap">
-            <div className="ip-sec-header">
-              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
-              <h2>Explore Related Stories</h2>
-              <p>
-                School construction and renovation stories, college and university infrastructure
-                projects, polytechnic collaborations, and academic partnerships from AARAA
-                Infrastructure.
-              </p>
+            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span>Institutional Healthcare Construction Company in Chennai</span>
+            </nav>
+
+            
+            <div className="ip-hero-grid">
+              <div>
+<p className="ip-eyebrow">INSTITUTIONAL INFRASTRUCTURE | HEALTHCARE EPC</p>
+            <h1>Institutional Healthcare Construction Company in Chennai</h1>
+            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
+              Integrated Civil, Interior and MEP Execution for Hospitals, Medical Colleges and Healthcare Campuses
+            </p>
+            <p className="ip-hero-lead">
+              AARAA Infrastructure provides construction and EPC execution services for institutional healthcare
+              infrastructure, including hospital buildings, medical college facilities, healthcare campuses, diagnostic
+              infrastructure, medical research facilities and associated institutional buildings. From new building
+              construction and structural works to interior fit-outs, engineering services, renovation and
+              infrastructure expansion, we support healthcare developers, institutional management teams, project
+              consultants and procurement organisations through coordinated project execution.
+            </p>
+
+            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
+              <a href="#enquiry" className="ip-btn ip-btn--primary">
+                Discuss Your Healthcare Project
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ip-btn ip-btn--secondary"
+              >
+                Request a Project Quotation
+              </a>
+            </div>              </div>
+              <div style={{ alignSelf: 'center' }}>
+                <img
+                  src="/image/blog/AARAA_Institutional_Images_16x9/institutional-healthcare-construction-chennai.webp"
+                  alt="institutional-healthcare-construction-chennai"
+                  width={1200}
+                  height={675}
+                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
+                />
+              </div>
             </div>
-            <RelatedStoriesCarousel stories={getEducationalStories()} />
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">INSTITUTIONAL HEALTHCARE PROJECT TYPES</p>
+              <h2>Construction Solutions for Healthcare Institutions</h2>
+            </div>
+            <div className="ip-grid-2">
+              {PROJECT_TYPES.map((item) => (
+                <div key={item.number} className="ip-card">
+                  <h3>
+                    {item.number}. {item.title}
+                  </h3>
+                  <p style={{ marginBottom: 0 }}>{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">OUR CONSTRUCTION AND EPC SERVICES</p>
+              <h2>Integrated Civil, Interior and MEP Project Execution</h2>
+            </div>
+            <div className="ip-grid-2">
+              {SERVICES.map((service) => (
+                <div key={service.code} className="ip-card">
+                  <h3>
+                    {service.code}. {service.title}
+                  </h3>
+                  <ul className="ip-list">
+                    {service.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">PROJECT DELIVERY APPROACH</p>
+              <h2>Coordinated Execution for Complex Healthcare Institutions</h2>
+            </div>
+            <div className="ip-grid-3">
+              {DELIVERY_APPROACH.map((step) => (
+                <div key={step.number} className="ip-card">
+                  <span className="ip-step-num">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-grid-2">
+              <div className="ip-card">
+                <p className="ip-eyebrow">HEALTHCARE INFRASTRUCTURE REQUIREMENTS</p>
+                <h2>Key Planning Considerations for Institutional Healthcare Projects</h2>
+                <ul className="ip-list">
+                  {REQUIREMENTS.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}:</strong> {item.description}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="ip-card">
+                <p className="ip-eyebrow">HEALTHCARE PROJECT LOCATIONS</p>
+                <h2>Chennai and Surrounding Regions</h2>
+                <p>
+                  AARAA welcomes project enquiries from healthcare developers, hospital management organisations,
+                  educational institutions, consultants and procurement teams operating across:
+                </p>
+                <ul className="ip-list">
+                  <li>Guindy and Ekkattuthangal</li>
+                  <li>Kilpauk and Poonamallee</li>
+                  <li>Anna Nagar and Mogappair</li>
+                  <li>Porur and Manapakkam</li>
+                  <li>Adyar and OMR</li>
+                  <li>Perungudi and Sholinganallur</li>
+                  <li>Tambaram and Chromepet</li>
+                  <li>Chengalpattu and surrounding districts</li>
+                  <li>Sriperumbudur and other Tamil Nadu project locations</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">RELATED AARAA CONSTRUCTION SERVICES</p>
+              <h2>Explore Our Institutional and Healthcare Construction Capabilities</h2>
+            </div>
+            <div className="ip-links-grid">
+              {RELATED_SERVICES.map((service) => (
+                <Link key={service.href} href={service.href} className="ip-link-pill">
+                  {service.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

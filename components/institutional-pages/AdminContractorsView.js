@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
-import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import AdminContractorsForm from '@/components/institutional-pages/AdminContractorsForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -257,18 +255,176 @@ export default function AdminContractorsView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-section ip-section--soft">
+        <section className="ip-hero">
           <div className="ip-wrap">
-            <div className="ip-sec-header">
-              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
-              <h2>Explore Related Stories</h2>
-              <p>
-                School construction and renovation stories, college and university infrastructure
-                projects, polytechnic collaborations, and academic partnerships from AARAA
-                Infrastructure.
-              </p>
+            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span>Administrative Building Contractors in Chennai</span>
+            </nav>
+
+            
+            <div className="ip-hero-grid">
+              <div>
+<p className="ip-eyebrow">ADMINISTRATIVE OFFICES | CORPORATE | INSTITUTIONAL</p>
+            <h1>Administrative Building Contractors in Chennai</h1>
+            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
+              Integrated construction solutions for government offices, corporate headquarters and institutional
+              administrative facilities.
+            </p>
+            <p className="ip-hero-lead">
+              AARAA Infrastructure provides civil construction, structural works, interior fit-outs and MEP services
+              for administrative buildings and office infrastructure in Chennai and across Tamil Nadu. From departmental
+              office buildings and institutional administration blocks to corporate office facilities and multi-storey
+              administrative complexes, we coordinate construction execution around project requirements, approved
+              drawings and technical specifications.
+            </p>
+
+            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
+              <a href="#enquiry" className="ip-btn ip-btn--primary">
+                Request a Project Consultation
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ip-btn ip-btn--secondary"
+              >
+                WhatsApp Our Team
+              </a>
+            </div>              </div>
+              <div style={{ alignSelf: 'center' }}>
+                <img
+                  src="/image/blog/AARAA_Institutional_Images_16x9/administrative-building-contractors-chennai.webp"
+                  alt="administrative-building-contractors-chennai"
+                  width={1200}
+                  height={675}
+                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
+                />
+              </div>
             </div>
-            <RelatedStoriesCarousel stories={getEducationalStories()} />
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">ADMINISTRATIVE BUILDING CONSTRUCTION SERVICES</p>
+              <h2>Types of Administrative Buildings We Construct</h2>
+            </div>
+            <div className="ip-grid-2">
+              {BUILDING_TYPES.map((item) => (
+                <div key={item.title} className="ip-card">
+                  <h3>{item.title}</h3>
+                  <p style={{ marginBottom: 0 }}>{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">OUR CONSTRUCTION &amp; EXECUTION CAPABILITIES</p>
+              <h2>Civil, Interior, MEP &amp; Renovation Packages</h2>
+            </div>
+            <div className="ip-grid-2">
+              {CAPABILITIES.map((cap) => (
+                <div key={cap.code} className="ip-card">
+                  <h3>
+                    {cap.code}. {cap.title}
+                  </h3>
+                  <ul className="ip-list">
+                    {cap.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">OUR ADMINISTRATIVE BUILDING EXECUTION PROCESS</p>
+              <h2>From Project Enquiry to Handover</h2>
+            </div>
+            <div className="ip-grid-3">
+              {EXECUTION_STEPS.map((step) => (
+                <div key={step.number} className="ip-card">
+                  <span className="ip-step-num">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-grid-2">
+              <div className="ip-card">
+                <p className="ip-eyebrow">KEY PLANNING CONSIDERATIONS</p>
+                <h2>Designing for Office &amp; Administrative Performance</h2>
+                <ul className="ip-list">
+                  {PLANNING_CONSIDERATIONS.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}:</strong> {item.description}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="ip-card">
+                <p className="ip-eyebrow">OPPORTUNITIES IN CHENNAI</p>
+                <h2>Administrative &amp; Institutional Corridors</h2>
+                <p>
+                  Chennai is an important administrative and institutional centre in Tamil Nadu. Relevant development
+                  locations include:
+                </p>
+                <ul className="ip-list">
+                  <li>
+                    <strong>Guindy:</strong> Government, institutional, research and corporate facilities.
+                  </li>
+                  <li>
+                    <strong>Chepauk:</strong> Government departmental and administrative infrastructure.
+                  </li>
+                  <li>
+                    <strong>Anna Salai:</strong> Corporate and institutional office developments.
+                  </li>
+                  <li>
+                    <strong>Taramani:</strong> Institutional, educational and technology-related facilities.
+                  </li>
+                  <li>
+                    <strong>Perungudi and OMR:</strong> Corporate and technology office infrastructure.
+                  </li>
+                  <li>
+                    <strong>Sriperumbudur and Oragadam:</strong> Industrial administration and corporate support
+                    facilities.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">RELATED CONSTRUCTION SERVICES</p>
+              <h2>Explore Related Institutional &amp; Government Services</h2>
+            </div>
+            <div className="ip-links-grid">
+              {RELATED_SERVICES.map((service) => (
+                <Link key={service.href} href={service.href} className="ip-link-pill">
+                  {service.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
-import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import SportsComplexForm from '@/components/institutional-pages/SportsComplexForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -208,18 +206,221 @@ export default function SportsComplexView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-section ip-section--soft">
+        <section className="ip-hero">
           <div className="ip-wrap">
-            <div className="ip-sec-header">
-              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
-              <h2>Explore Related Stories</h2>
-              <p>
-                School construction and renovation stories, college and university infrastructure
-                projects, polytechnic collaborations, and academic partnerships from AARAA
-                Infrastructure.
-              </p>
+            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span>Sports Complex Construction Contractors in Chennai</span>
+            </nav>
+
+            
+            <div className="ip-hero-grid">
+              <div>
+<p className="ip-eyebrow">SPORTS &amp; INSTITUTIONAL INFRASTRUCTURE</p>
+            <h1>Sports Complex Construction Contractors in Chennai</h1>
+            <p className="ip-hero-lead">
+              Building modern sports infrastructure requires coordinated civil engineering, structural systems,
+              functional layouts and reliable building services. AARAA Infrastructure delivers construction solutions
+              for sports complexes, indoor sports facilities, institutional playgrounds, training centres and
+              multi-purpose sports buildings in Chennai and across Tamil Nadu.
+            </p>
+            <p className="ip-hero-lead">
+              From structural construction and roofing to electrical, plumbing, MEP and interior works, we support
+              integrated project execution based on the facility requirements and approved project specifications.
+            </p>
+
+            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
+              <a href="#enquiry" className="ip-btn ip-btn--primary">
+                Request a Construction Consultation
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ip-btn ip-btn--secondary"
+              >
+                Discuss Your Project on WhatsApp
+              </a>
+            </div>              </div>
+              <div style={{ alignSelf: 'center' }}>
+                <img
+                  src="/image/blog/AARAA_Institutional_Images_16x9/sports-complex-construction-chennai.webp"
+                  alt="sports-complex-construction-chennai"
+                  width={1200}
+                  height={675}
+                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
+                />
+              </div>
             </div>
-            <RelatedStoriesCarousel stories={getEducationalStories()} />
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">SPORTS INFRASTRUCTURE SOLUTIONS</p>
+              <h2>Sports Complex Construction Solutions in Chennai</h2>
+            </div>
+            <div className="ip-card">
+              <p>
+                Sports infrastructure is an important part of educational campuses, residential developments, sports
+                academies, clubs and public recreation facilities. A well-planned sports complex must accommodate the
+                intended sporting activities, athlete movement, spectator requirements, safety provisions and supporting
+                facilities.
+              </p>
+              <p>
+                AARAA Infrastructure provides civil, structural, interior and MEP construction solutions for sports
+                infrastructure projects in Chennai. Our construction approach considers:
+              </p>
+              <ul className="ip-list">
+                <li>Functional space planning and coordination with the project design team.</li>
+                <li>Structural requirements for indoor halls and large-span spaces.</li>
+                <li>Flooring and surface requirements for different sporting activities.</li>
+                <li>Lighting, ventilation and electrical infrastructure.</li>
+                <li>Changing rooms, washrooms and supporting facilities.</li>
+                <li>Fire safety and other applicable building provisions.</li>
+                <li>Construction quality, coordination and project delivery.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">FACILITY CATEGORIES</p>
+              <h2>Types of Sports Facilities We Support</h2>
+            </div>
+            <div className="ip-grid-2">
+              {FACILITY_TYPES.map((item) => (
+                <div key={item.number} className="ip-card">
+                  <h3>
+                    {item.number}. {item.title}
+                  </h3>
+                  <p style={{ marginBottom: 0 }}>{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">WORK PACKAGES</p>
+              <h2>Sports Complex Construction Services</h2>
+              <p>AARAA Infrastructure offers coordinated construction packages across the following work categories.</p>
+            </div>
+            <div className="ip-grid-2">
+              {SERVICES.map((service) => (
+                <div key={service.title} className="ip-card">
+                  <h3>{service.title}</h3>
+                  <ul className="ip-list">
+                    {service.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p style={{ marginTop: '1.25rem', color: '#555962' }}>
+              Specialist sports flooring, acoustic treatment, competition-standard equipment, swimming-pool systems and
+              sport-specific installations should be designed, specified and executed with appropriately qualified
+              specialist agencies wherever required.
+            </p>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">EXECUTION PROCESS</p>
+              <h2>Our Sports Complex Construction Process</h2>
+            </div>
+            <div className="ip-grid-3">
+              {PROCESS_STEPS.map((step) => (
+                <div key={step.number} className="ip-card">
+                  <span className="ip-step-num">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-grid-2">
+              <div className="ip-card">
+                <p className="ip-eyebrow">WHY CHOOSE AARAA INFRASTRUCTURE?</p>
+                <h2>Integrated EPC Execution Since 2012</h2>
+                <p>
+                  AARAA Infrastructure is an EPC turnkey civil, interior and MEP contracting company established in
+                  2012, supporting construction and infrastructure projects across Tamil Nadu and other parts of India.
+                </p>
+                <ul className="ip-list">
+                  <li>
+                    <strong>Integrated construction scope:</strong> Civil, structural, interior and MEP coordination.
+                  </li>
+                  <li>
+                    <strong>Turnkey project approach:</strong> Construction packages aligned with approved drawings and
+                    specifications.
+                  </li>
+                  <li>
+                    <strong>Institutional project understanding:</strong> Solutions for educational and multi-purpose
+                    facilities.
+                  </li>
+                  <li>
+                    <strong>Construction coordination:</strong> Interface management between civil, structural and
+                    building-services works.
+                  </li>
+                  <li>
+                    <strong>Project-focused execution:</strong> Planning, site coordination, quality checks and progress
+                    monitoring.
+                  </li>
+                </ul>
+              </div>
+
+              <div className="ip-card">
+                <p className="ip-eyebrow">SERVICE LOCATIONS</p>
+                <h2>Sports Infrastructure Construction Across Chennai and Tamil Nadu</h2>
+                <p>
+                  AARAA Infrastructure considers project requirements across Chennai and surrounding development
+                  corridors, including:
+                </p>
+                <ul className="ip-list">
+                  <li>Guindy and the Chennai industrial and institutional belt.</li>
+                  <li>OMR and the IT corridor.</li>
+                  <li>Tambaram and the southern Chennai growth corridor.</li>
+                  <li>Ambattur and the western Chennai region.</li>
+                  <li>Sriperumbudur and surrounding development areas.</li>
+                  <li>Oragadam and the industrial growth corridor.</li>
+                  <li>Chengalpattu and nearby institutional developments.</li>
+                </ul>
+                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
+                  We also consider suitable construction opportunities across Tamil Nadu based on project location,
+                  scope and commercial requirements.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">EXPLORE RELATED CONSTRUCTION SERVICES</p>
+              <h2>Related Institutional &amp; Building Construction Services</h2>
+            </div>
+            <div className="ip-links-grid">
+              {RELATED_SERVICES.map((service) => (
+                <Link key={service.href} href={service.href} className="ip-link-pill">
+                  {service.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

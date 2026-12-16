@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
-import { getEducationalStories } from '@/lib/educational-stories';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import InstitutionalEpcForm from '@/components/institutional-pages/InstitutionalEpcForm';
 import { AARAA_CONTACT, SITE_URL } from '@/data/industrial-projects';
@@ -265,18 +263,211 @@ export default function InstitutionalEpcView() {
       <IndustrialHeader />
 
       <main>
-        <section className="ip-section ip-section--soft">
+        <section className="ip-hero">
           <div className="ip-wrap">
-            <div className="ip-sec-header">
-              <p className="ip-eyebrow">Education &amp; Institutional Stories</p>
-              <h2>Explore Related Stories</h2>
+            <nav className="ip-breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span>Institutional EPC Contractors in Chennai</span>
+            </nav>
+
+            
+            <div className="ip-hero-grid">
+              <div>
+<p className="ip-eyebrow">
+              INSTITUTIONAL INFRASTRUCTURE | TURNKEY EPC | CIVIL | INTERIORS | MEP
+            </p>
+            <h1>Institutional EPC Contractors in Chennai</h1>
+            <p className="ip-hero-lead" style={{ fontWeight: 600 }}>
+              Building the Infrastructure That Shapes Tomorrow.
+            </p>
+            <p className="ip-hero-lead">
+              AARAA Infrastructure delivers integrated institutional construction and turnkey EPC solutions for
+              educational campuses, healthcare facilities, government buildings, research centres and large-scale
+              institutional developments.
+            </p>
+            <p className="ip-hero-lead">
+              From civil and structural construction to interiors, electrical, plumbing and mechanical systems, we
+              coordinate critical project activities through an integrated execution approach. Build your next
+              institutional project with an experienced EPC execution partner.
+            </p>
+
+            <div className="ip-cta-row" style={{ marginTop: '24px', marginBottom: '20px', gap: '14px' }}>
+              <a href="#enquiry" className="ip-btn ip-btn--primary">
+                Request a Project Consultation
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ip-btn ip-btn--secondary"
+              >
+                Discuss Your Project on WhatsApp
+              </a>
+            </div>              </div>
+              <div style={{ alignSelf: 'center' }}>
+                <img
+                  src="/image/blog/AARAA_Institutional_Images_16x9/institutional-epc-contractors-chennai.webp"
+                  alt="institutional-epc-contractors-chennai"
+                  width={1200}
+                  height={675}
+                  style={{ width: '100%', height: 'auto', borderRadius: '14px', objectFit: 'cover', display: 'block', boxShadow: '0 14px 34px rgba(15, 23, 42, 0.12)' }}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <p className="ip-eyebrow">ABOUT AARAA INFRASTRUCTURE</p>
+              <h2>Integrated EPC Solutions for Institutional Infrastructure Development</h2>
+            </div>
+            <div className="ip-card">
               <p>
-                School construction and renovation stories, college and university infrastructure
-                projects, polytechnic collaborations, and academic partnerships from AARAA
-                Infrastructure.
+                Institutional projects require more than conventional building construction. They demand coordinated
+                planning, structural reliability, functional design, building services integration and disciplined
+                project execution.
+              </p>
+              <p>
+                AARAA Infrastructure provides integrated construction solutions for institutional developments across
+                Chennai and Tamil Nadu. Our capabilities cover civil construction, structural works, interior fit-outs,
+                electrical systems, plumbing, HVAC coordination, infrastructure development, renovation and expansion
+                works.
+              </p>
+              <p>
+                Whether the requirement is a new academic block, a multi-building campus, a healthcare facility or an
+                institutional expansion, our execution approach focuses on coordinating the complete construction scope
+                with project requirements.
+              </p>
+              <p style={{ marginBottom: 0, fontWeight: 600 }}>
+                Our objective: Deliver functional, well-coordinated institutional infrastructure that supports long-term
+                operations.
               </p>
             </div>
-            <RelatedStoriesCarousel stories={getEducationalStories()} />
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <span className="ip-eyebrow">OUR INSTITUTIONAL CONSTRUCTION CAPABILITIES</span>
+              <h2>Complete Construction and EPC Solutions Under One Execution Framework</h2>
+            </div>
+            <div className="ip-grid-2">
+              {CAPABILITIES.map((cap) => (
+                <div key={cap.number} className="ip-card">
+                  <h3>
+                    {cap.number}. {cap.title}
+                  </h3>
+                  <p>{cap.description}</p>
+                  <ul className="ip-list">
+                    {cap.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <span className="ip-eyebrow">OUR EPC EXECUTION APPROACH</span>
+              <h2>From Project Planning to Final Handover</h2>
+              <p>
+                AARAA Infrastructure follows a coordinated execution framework to manage institutional construction
+                requirements.
+              </p>
+            </div>
+            <div className="ip-grid-3">
+              {EPC_STEPS.map((step) => (
+                <div key={step.number} className="ip-card">
+                  <span className="ip-step-num">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <span className="ip-eyebrow">WHY CHOOSE AARAA INFRASTRUCTURE?</span>
+              <h2>A Coordinated Construction Partner for Institutional Projects</h2>
+              <p>
+                Institutional infrastructure requires multiple construction disciplines to work together. AARAA
+                Infrastructure brings civil, interior and MEP execution capabilities into a coordinated project delivery
+                approach.
+              </p>
+            </div>
+            <div className="ip-grid-3">
+              {WHY_CHOOSE.map((item) => (
+                <div key={item.title} className="ip-card">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section">
+          <div className="ip-wrap">
+            <div className="ip-grid-2">
+              <div className="ip-card">
+                <span className="ip-eyebrow">INSTITUTIONAL PROJECTS WE SUPPORT</span>
+                <h2>Infrastructure for Different Institutional Requirements</h2>
+                <ul className="ip-list">
+                  {SUPPORTED_PROJECTS.map((project) => (
+                    <li key={project}>{project}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="ip-card">
+                <span className="ip-eyebrow">PROJECT LOCATIONS</span>
+                <h2>Institutional Construction Across Chennai and Tamil Nadu</h2>
+                <p>
+                  AARAA Infrastructure supports institutional construction and EPC requirements across Chennai and key
+                  locations in Tamil Nadu. Our project assessment considers site accessibility, local construction
+                  requirements, project scale, logistics, material availability and execution schedules.
+                </p>
+                <p style={{ fontWeight: 600, marginBottom: '0.5rem' }}>Key service areas:</p>
+                <div className="ip-links-grid">
+                  {SERVICE_LOCATIONS.map((city) => (
+                    <span key={city} className="ip-pill">
+                      {city}
+                    </span>
+                  ))}
+                </div>
+                <p style={{ marginTop: '1rem', marginBottom: 0 }}>
+                  Contact our team to discuss project requirements outside these locations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ip-section ip-section--alt">
+          <div className="ip-wrap">
+            <div className="ip-section-head">
+              <span className="ip-eyebrow">EXPLORE OUR INSTITUTIONAL CONSTRUCTION SERVICES</span>
+              <h2>Looking for a specialised institutional construction partner?</h2>
+              <p>Explore our related services:</p>
+            </div>
+            <div className="ip-links-grid">
+              {RELATED_SERVICES.map((service) => (
+                <Link key={service.href} href={service.href} className="ip-link-pill">
+                  {service.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
