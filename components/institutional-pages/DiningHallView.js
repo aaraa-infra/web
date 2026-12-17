@@ -1,3 +1,5 @@
+import RelatedStoriesCarousel from '@/components/educational-construction/RelatedStoriesCarousel';
+import { getEducationalStories } from '@/lib/educational-stories';
 import Link from 'next/link';
 import IndustrialHeader from '@/components/industrial-projects/IndustrialHeader';
 import DiningHallForm from '@/components/institutional-pages/DiningHallForm';
