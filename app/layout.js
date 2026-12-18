@@ -48,17 +48,12 @@ export default function RootLayout({children}){
           }}
         />
         <link rel="stylesheet" href="/css/brand_marquee.css" />
+        {/* Zoho PageSense */}
+        <script src="https://cdn-in.pagesense.io/js/60100500297/ec3d185db7db4a35b9ebf580ce79473d.js" />
       </head>
       <body>
         {/* Google AdSense Script */}
         <AdSenseScript />
-
-        {/* Zoho PageSense */}
-        <Script
-          id="zoho-pagesense"
-          src="https://cdn-in.pagesense.io/js/60100500297/ec3d185db7db4a35b9ebf580ce79473d.js"
-          strategy="afterInteractive"
-        />
 
         {/* Unified Non-Blocking Analytics Architecture (GTM, GA4, FB Pixel, Clarity) */}
         <Script id="unified-deferred-analytics" strategy="afterInteractive">
