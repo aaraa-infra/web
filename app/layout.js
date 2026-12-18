@@ -49,12 +49,7 @@ export default function RootLayout({children}){
         />
         <link rel="stylesheet" href="/css/brand_marquee.css" />
         {/* Zoho PageSense */}
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,s){var e=document.createElement("script");e.type="text/javascript";e.async=true;e.src="https://cdn-in.pagesense.io/js/60100500297/ec3d185db7db4a35b9ebf580ce79473d.js";var x=document.getElementsByTagName("script")[0];x.parentNode.insertBefore(e,x);})(window,"script");`
-          }}
-        />
+        <script src="https://cdn-in.pagesense.io/js/60100500297/ec3d185db7db4a35b9ebf580ce79473d.js"></script>
       </head>
       <body>
         {/* Google AdSense Script */}
