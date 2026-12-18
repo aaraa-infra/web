@@ -25,6 +25,8 @@ export default function RootLayout({children}){
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Zoho PageSense */}
+        <script src="https://cdn-in.pagesense.io/js/60100500297/ec3d185db7db4a35b9ebf580ce79473d.js"></script>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image-watermarked/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image-watermarked/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -48,8 +50,6 @@ export default function RootLayout({children}){
           }}
         />
         <link rel="stylesheet" href="/css/brand_marquee.css" />
-        {/* Zoho PageSense */}
-        <script src="https://cdn-in.pagesense.io/js/60100500297/ec3d185db7db4a35b9ebf580ce79473d.js"></script>
       </head>
       <body>
         {/* Google AdSense Script */}
