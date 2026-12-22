@@ -55,6 +55,16 @@ export default function RootLayout({children}){
         {/* Google AdSense Script */}
         <AdSenseScript />
 
+        {/* Zoho SalesIQ */}
+        <Script id="zoho-salesiq-init" strategy="afterInteractive">
+          {`window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}`}
+        </Script>
+        <Script
+          id="zsiqscript"
+          src="https://salesiq.zohopublic.in/widget?wc=siq5bad704606f30633218813b75f3802be24bab227bc675eddd6832cf5caad0f42"
+          strategy="afterInteractive"
+        />
+
         {/* Unified Non-Blocking Analytics Architecture (GTM, GA4, FB Pixel, Clarity) */}
         <Script id="unified-deferred-analytics" strategy="afterInteractive">
           {`
