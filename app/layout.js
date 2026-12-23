@@ -43,6 +43,7 @@ export default function RootLayout({children}){
           id="google-fonts-css"
           href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Roboto+Condensed:wght@400;700&family=Montserrat:wght@400;600;700&family=Oswald:wght@500;700&display=swap"
           media="print"
+          suppressHydrationWarning
         />
         <script
           dangerouslySetInnerHTML={{
@@ -57,8 +58,24 @@ export default function RootLayout({children}){
 
         {/* Zoho SalesIQ */}
         <Script id="zoho-salesiq-init" strategy="afterInteractive">
-          {`window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}`}
+          {`window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}};`}
         </Script>
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              .zsiq_floatmain, .zsiq-float-btn, #zsiq_float {
+                background-image: url('/image/icon/aaraa-bot-icon.png') !important;
+                background-size: cover !important;
+                background-position: center !important;
+                background-color: transparent !important;
+                border-radius: 50% !important;
+              }
+              .zsiq_floatmain .zsiq_flt_rel, .zsiq_floatmain svg, .zsiq_floatmain em.siqico-chat {
+                opacity: 0 !important;
+              }
+            `,
+          }}
+        />
         <Script
           id="zsiqscript"
           src="https://salesiq.zohopublic.in/widget?wc=siq5bad704606f30633218813b75f3802be24bab227bc675eddd6832cf5caad0f42"

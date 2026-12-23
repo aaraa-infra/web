@@ -9,7 +9,7 @@
  * All submissions are emailed to: aaraainfrastructure@gmail.com
  */
 
-const FORMBOLD_URL = 'https://formbold.com/s/oYAAv';
+var FORMBOLD_URL = 'https://formbold.com/s/oYAAv';
 
 /* ============================================================
    Server-Side IP & Approximate Geolocation Enrichment
