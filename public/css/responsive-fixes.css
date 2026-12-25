@@ -329,14 +329,33 @@ input, textarea, select, button {
   }
 }
 
-/* Hero video banner mobile height fixes to reduce empty white space */
+/* Hero video banner mobile height & overlap fixes */
 @media (max-width: 768px) {
   .yt-hero,
   .page-title-home,
   .fullscreen-video-banner,
   .yt-hero__inner {
-    height: 70vh !important;
-    min-height: 70vh !important;
+    height: auto !important;
+    min-height: 70svh !important;
+  }
+
+  /* Hide YouTube iframe on mobile so its baked-in text and controls don't overlap the hero headline; show the dedicated mobile poster instead */
+  .yt-hero__wrap {
+    display: none !important;
+  }
+  .yt-hero__poster {
+    opacity: 1 !important;
+  }
+
+  .hero-overlay-content {
+    position: relative !important;
+    inset: auto !important;
+    padding: 96px 0 48px !important;
+    justify-content: center !important;
+  }
+
+  .hero-text-wrap {
+    margin-bottom: 0 !important;
   }
 }
 @media (max-width: 480px) {
@@ -344,8 +363,12 @@ input, textarea, select, button {
   .page-title-home,
   .fullscreen-video-banner,
   .yt-hero__inner {
-    height: 55vh !important;
-    min-height: 55vh !important;
+    height: auto !important;
+    min-height: 60svh !important;
+  }
+
+  .hero-overlay-content {
+    padding: 88px 0 40px !important;
   }
 }
 
