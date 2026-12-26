@@ -459,63 +459,129 @@ body.aaraa-redesign .rb-header {
   pointer-events: auto;
 }
 
-/* ---------- Below-Explore Tagline Block inside each Sector Panel ---------- */
+/* ---------- Below-Explore Tagline Block inside each Sector Panel (Hover Only) ---------- */
 .ar-panel__brand-copy {
-  margin-top: 22px;
-  max-width: 520px;
+  margin-top: 24px;
+  max-width: 720px;
+  font-family: 'Montserrat', sans-serif !important;
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 500ms var(--ar-ease) 100ms, transform 550ms var(--ar-ease) 100ms;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 450ms var(--ar-ease) 80ms, transform 500ms var(--ar-ease) 80ms, visibility 0s linear 450ms;
   pointer-events: none;
 }
 
 .ar-panels.has-active .ar-panel.is-active .ar-panel__brand-copy {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
+  pointer-events: auto;
+  transition: opacity 450ms var(--ar-ease) 80ms, transform 500ms var(--ar-ease) 80ms, visibility 0s linear 0s;
 }
 
 .ar-panel__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.72);
-  font-size: 11px;
-  font-weight: 700;
+  gap: 12px;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 14px;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ar-ink);
-  margin-bottom: 8px;
+  color: #14181F;
+  margin-bottom: 14px;
 }
 
 .ar-panel__eyebrow-bar {
   display: inline-block;
-  width: 24px;
-  height: 5px;
-  background: var(--ar-red);
+  width: 36px;
+  height: 8px;
+  background: #ed2f39;
   transform: skewX(-20deg);
 }
 
 .ar-panel__headline {
-  margin: 0 0 8px 0;
-  padding: 6px 12px;
-  background: rgba(255, 255, 255, 0.76);
-  font-size: clamp(20px, 2.2vw, 32px);
-  font-weight: 800;
-  line-height: 1.12;
-  color: #1F2630;
+  margin: 0 0 18px 0;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: clamp(32px, 3.6vw, 54px);
+  font-weight: 700;
+  line-height: 1.08;
   letter-spacing: -0.01em;
+  color: #14181F;
+}
+
+.ar-panel__headline span {
+  color: #ed2f39;
 }
 
 .ar-panel__subline {
   display: inline-block;
-  padding: 5px 12px;
-  border-left: 3.5px solid var(--ar-red);
-  background: rgba(255, 255, 255, 0.76);
-  font-size: clamp(14px, 1.2vw, 19px);
-  font-weight: 500;
-  color: #1F2630;
+  border-left: 4px solid #ed2f39;
+  padding-left: 14px;
+  margin-bottom: 18px;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: clamp(22px, 2.2vw, 34px);
+  font-weight: 400;
   line-height: 1.2;
+  color: #14181F;
+}
+
+.ar-panel__brand-desc {
+  margin: 0 0 22px 0;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  max-width: 580px;
+  color: #1F2630;
+}
+
+.ar-panel__brand-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.ar-panel__btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  background: #ed2f39;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 220ms ease;
+}
+
+.ar-panel__btn-primary:hover {
+  background: #c81e27;
+  color: #ffffff;
+}
+
+.ar-panel__btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #14181F;
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1.5px solid rgba(20, 24, 31, 0.45);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: border-color 220ms ease, color 220ms ease;
+}
+
+.ar-panel__btn-secondary:hover {
+  border-color: #ed2f39;
+  color: #ed2f39;
 }
 
 .ar-panel:focus-visible {
