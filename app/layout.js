@@ -63,7 +63,8 @@ export default function RootLayout({children}){
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              .zsiq_floatmain, .zsiq-float-btn, #zsiq_float {
+              .zsiq_floatmain, .zsiq-float-btn, #zsiq_float,
+              .zsiq_cookie, .zsiq_cookie_consent, .siq_cookie_banner, #zsiq_cookie, .zsiq_cnt_cookie, .zsiq_consent_banner {
                 display: none !important;
                 opacity: 0 !important;
                 visibility: hidden !important;
