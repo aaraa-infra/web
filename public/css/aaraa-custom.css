@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    AARAA Custom UI Styles (Extracted from Inline HTML)
    ========================================================================== */
 
@@ -474,7 +474,7 @@
 }
 
 
-/* Seamless Marquee — base layer (detailed rules in brand_marquee.css) */
+/* Seamless Marquee â€” base layer (detailed rules in brand_marquee.css) */
 .tf-marquee { padding: 40px 0; background: #fff; overflow: hidden; }
 .marquee-wrapper.seamless-marquee { display: flex; width: 100%; position: relative; overflow: hidden; }
 .marquee-track { display: flex; width: max-content; animation: scroll-marquee 50s linear infinite; }

@@ -193,6 +193,25 @@ body.aaraa-redesign .rb-header {
   height: 44px;
   width: auto;
   display: block;
+  transform-origin: 20% 20%;
+  animation: ar-logo-cap-bob 2.8s ease-in-out infinite;
+}
+
+@keyframes ar-logo-cap-bob {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-3deg) translateY(-2px); }
+  50% { transform: rotate(2deg) translateY(0); }
+  75% { transform: rotate(-1.5deg) translateY(-1px); }
+}
+
+.ar-hero__logo:hover img {
+  animation-duration: 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-hero__logo img {
+    animation: none;
+  }
 }
 
 .ar-hero__menu {
@@ -311,9 +330,9 @@ body.aaraa-redesign .rb-header {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 70%;
-  transition: transform 800ms var(--ar-ease), filter 600ms var(--ar-ease);
-  will-change: transform;
+  object-position: center center;
+  transform: none !important;
+  transition: filter 600ms var(--ar-ease);
 }
 
 /* Light architectural gradient at top so dark typography pops cleanly */
@@ -344,18 +363,15 @@ body.aaraa-redesign .rb-header {
 }
 
 .ar-panel__icon {
-  width: 44px;
-  height: 44px;
-  margin-bottom: 14px;
-  color: var(--ar-ink);
-  transition: color 400ms var(--ar-ease), transform 600ms var(--ar-ease);
+  display: none !important;
 }
 
 .ar-panel__title {
   margin: 0 0 10px 0;
-  font-size: clamp(22px, 2.05vw, 32px);
-  font-weight: 800;
-  line-height: 1.08;
+  font-family: Montserrat, sans-serif !important;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 65px;
   color: var(--ar-ink);
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -420,43 +436,80 @@ body.aaraa-redesign .rb-header {
   z-index: 6;
 }
 
+.ar-panels.has-active .ar-panel.is-active .ar-panel__inner {
+  left: -6%;
+  right: -6%;
+}
+
 .ar-panels.has-active .ar-panel.is-active .ar-panel__img {
-  transform: scale(1.07);
+  transform: none !important;
+  object-fit: cover;
+  object-position: center center;
 }
 
 .ar-panels.has-active .ar-panel.is-active .ar-panel__scrim {
   background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.90) 0%,
-    rgba(255, 255, 255, 0.58) 28%,
-    rgba(255, 255, 255, 0.05) 55%,
-    rgba(20, 24, 31, 0.16) 100%
+    90deg,
+    rgba(14, 18, 26, 0.78) 0%,
+    rgba(14, 18, 26, 0.56) 52%,
+    rgba(14, 18, 26, 0.16) 100%
   );
 }
 
 .ar-panels.has-active .ar-panel.is-active .ar-panel__content {
   opacity: 1;
   transform: scale(1);
-  padding: 58px 22% 0 22%;
+  padding: 58px 20% 0 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* On hover: move sector icon, title, desc, accent bar & Explore CTA to top-right corner */
+.ar-panels.has-active .ar-panel.is-active .ar-panel__icon,
+.ar-panels.has-active .ar-panel.is-active .ar-panel__title,
+.ar-panels.has-active .ar-panel.is-active .ar-panel__desc,
+.ar-panels.has-active .ar-panel.is-active .ar-panel__accent,
+.ar-panels.has-active .ar-panel.is-active .ar-panel__cta {
+  position: absolute;
+  right: 20%;
+  text-align: right;
 }
 
 .ar-panels.has-active .ar-panel.is-active .ar-panel__icon {
-  color: var(--ar-red);
-  transform: scale(1.08);
+  top: 44px;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.ar-panels.has-active .ar-panel.is-active .ar-panel__title {
+  top: 48px;
+  color: #ffffff;
 }
 
 .ar-panels.has-active .ar-panel.is-active .ar-panel__desc {
-  max-width: 420px;
+  top: 124px;
+  color: #ffffff;
+  max-width: 340px;
 }
 
 .ar-panels.has-active .ar-panel.is-active .ar-panel__accent {
-  width: 72px;
+  top: 164px;
+  width: 64px;
 }
 
+.ar-panel__cta,
 .ar-panels.has-active .ar-panel.is-active .ar-panel__cta {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
+  display: none !important;
+}
+
+/* Keep brand copy anchored cleanly on the left */
+.ar-panels.has-active .ar-panel.is-active .ar-panel__brand-copy {
+  margin-top: 0;
+  max-width: 860px;
 }
 
 /* ---------- Below-Explore Tagline Block inside each Sector Panel (Hover Only) ---------- */
@@ -483,12 +536,13 @@ body.aaraa-redesign .rb-header {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Montserrat', sans-serif !important;
+  font-family: Montserrat, sans-serif !important;
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  line-height: 26px;
+  letter-spacing: 1.96px;
   text-transform: uppercase;
-  color: #14181F;
+  color: #fff;
   margin-bottom: 14px;
 }
 
@@ -502,12 +556,13 @@ body.aaraa-redesign .rb-header {
 
 .ar-panel__headline {
   margin: 0 0 18px 0;
-  font-family: 'Montserrat', sans-serif !important;
-  font-size: clamp(32px, 3.6vw, 54px);
+  font-family: Montserrat, sans-serif !important;
+  font-size: 60px;
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  color: #14181F;
+  line-height: 65px;
+  letter-spacing: -0.6px;
+  color: #fff;
+  white-space: nowrap;
 }
 
 .ar-panel__headline span {
@@ -519,21 +574,21 @@ body.aaraa-redesign .rb-header {
   border-left: 4px solid #ed2f39;
   padding-left: 14px;
   margin-bottom: 18px;
-  font-family: 'Montserrat', sans-serif !important;
-  font-size: clamp(22px, 2.2vw, 34px);
+  font-family: Montserrat, sans-serif !important;
+  font-size: 36px;
   font-weight: 400;
-  line-height: 1.2;
-  color: #14181F;
+  line-height: 43px;
+  color: #fff;
 }
 
 .ar-panel__brand-desc {
   margin: 0 0 22px 0;
-  font-family: 'Montserrat', sans-serif !important;
+  font-family: Montserrat, sans-serif !important;
   font-size: 15px;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 23px;
   max-width: 580px;
-  color: #1F2630;
+  color: #ffffffe6;
 }
 
 .ar-panel__brand-actions {
@@ -711,7 +766,7 @@ body.aaraa-redesign .footer a:hover {
   color: var(--ar-red) !important;
 }
 
-/* ---------- 4. Responsive: Tablet & Mobile (Tap-to-Expand) ---------- */
+/* ---------- 4. Responsive: Tablet & Mobile (Horizontal Swipe Slider) ---------- */
 @media (max-width: 991px) {
   .ar-hero {
     height: auto;
@@ -719,82 +774,137 @@ body.aaraa-redesign .footer a:hover {
   }
 
   .ar-hero__topbar {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
     gap: 10px;
-    padding: 18px 20px 12px;
+    padding: 12px 16px;
+  }
+
+  .ar-hero__logo img {
+    height: 30px;
+  }
+
+  .ar-hero__menu {
+    gap: 10px;
+    padding-left: 10px;
+  }
+
+  .ar-hero__menu a,
+  .ar-hero__sep {
+    font-size: 11px;
+    letter-spacing: 0.08em;
   }
 
   .ar-hero__badge {
-    position: static;
-    transform: skewX(-10deg);
-  }
-
-  .ar-hero__badge span {
-    transform: skewX(10deg);
+    display: none;
   }
 
   .ar-panels {
-    flex-direction: column;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0;
     width: 100%;
     margin-left: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .ar-panels::-webkit-scrollbar {
+    display: none;
   }
 
   .ar-panel,
-  .ar-panel__inner {
+  .ar-panels.has-active .ar-panel,
+  .ar-panels.has-active .ar-panel.is-active {
+    flex: 0 0 70%;
+    min-width: 70%;
+    height: 360px;
+    margin: 0;
     transform: none;
+    border-right: 5px solid #FFFFFF;
+    border-bottom: none;
+    scroll-snap-align: start;
+    filter: none;
+  }
+
+  .ar-panel:last-child {
     border-right: none;
-    border-bottom: 3px solid #FFFFFF;
   }
 
   .ar-panel__inner {
     position: relative;
     left: 0;
     right: 0;
-    min-height: 112px;
+    height: 100%;
+    transform: none;
   }
 
-  .ar-panel {
-    flex: 1 1 auto;
-    height: 112px;
-    transition: height 600ms var(--ar-ease);
+  .ar-panel__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 18, 26, 0.25) 0%,
+      rgba(14, 18, 26, 0.55) 60%,
+      rgba(14, 18, 26, 0.78) 100%
+    );
   }
 
-  .ar-panel__content {
-    padding: 20px 24px !important;
+  .ar-panel__content,
+  .ar-panels.has-active .ar-panel .ar-panel__content,
+  .ar-panels.has-active .ar-panel.is-active .ar-panel__content {
+    position: relative;
+    height: 100%;
+    padding: 24px 20px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
-  .ar-panel__icon {
-    width: 30px;
-    height: 30px;
+  .ar-panel__title,
+  .ar-panels.has-active .ar-panel.is-active .ar-panel__title {
+    position: static !important;
+    font-size: 32px !important;
+    line-height: 1.1 !important;
+    color: #FFFFFF !important;
     margin-bottom: 6px;
   }
 
-  .ar-panel__title {
-    font-size: 20px !important;
-  }
-
-  .ar-panel__desc {
-    font-size: 13px !important;
+  .ar-panel__desc,
+  .ar-panels.has-active .ar-panel.is-active .ar-panel__desc {
+    position: static !important;
+    font-size: 14px !important;
+    color: rgba(255, 255, 255, 0.92) !important;
     max-width: 100% !important;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
-  .ar-panels.has-active .ar-panel {
-    flex: 1 1 auto;
-    height: 82px;
+  .ar-panel__accent,
+  .ar-panels.has-active .ar-panel.is-active .ar-panel__accent {
+    position: static !important;
+    width: 48px;
+    height: 3.5px;
+    background: #ed2f39;
   }
 
-  .ar-panels.has-active .ar-panel.is-active {
-    height: 320px;
+  .ar-panel__brand-copy {
+    display: none !important;
   }
 
-  .ar-panels.has-active .ar-panel.is-active .ar-panel__content {
-    padding: 28px 24px !important;
+  .ar-hero__footer {
+    padding: 12px 14px;
   }
 
   .ar-hero__slogan {
     letter-spacing: 0.14em;
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .ar-hero__slogan-line {
@@ -815,7 +925,64 @@ body.aaraa-redesign .footer a:hover {
   }
 }
 
-/* ---------- 6. Floating Bot Launcher Offset (above partners logo scroll) ---------- */
+/* ---------- 6. Diagonal Divider-Aligned Headings (Default Desktop State) ---------- */
+@media (min-width: 992px) {
+  .ar-panels:not(.has-active) .ar-panel .ar-panel__brand-copy {
+    display: none !important;
+  }
+
+  .ar-panels:not(.has-active) .ar-panel .ar-panel__content {
+    position: absolute;
+    left: 58%;
+    right: auto;
+    top: auto;
+    bottom: 42px;
+    width: auto;
+    padding: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transform-origin: bottom left;
+    transform: rotate(-79deg);
+    z-index: 8;
+  }
+
+  .ar-panels:not(.has-active) .ar-panel .ar-panel__title {
+    margin: 0 0 4px 0;
+    font-family: Montserrat, sans-serif !important;
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #14181F;
+    background: transparent !important;
+    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+  }
+
+  .ar-panels:not(.has-active) .ar-panel .ar-panel__desc {
+    margin: 0 0 8px 0;
+    font-family: Montserrat, sans-serif !important;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    max-width: 240px;
+    color: #1F2630;
+    background: transparent !important;
+    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.8);
+  }
+
+  .ar-panels:not(.has-active) .ar-panel .ar-panel__accent {
+    width: 44px;
+    height: 3.5px;
+    background: #ed2f39;
+  }
+}
+
+/* ---------- 7. Floating Bot Launcher Offset (above partners logo scroll) ---------- */
 body.aaraa-redesign .zsiq_floatmain,
 body.aaraa-redesign .zsiq-float-btn,
 body.aaraa-redesign #zsiq_float {

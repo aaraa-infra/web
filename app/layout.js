@@ -69,6 +69,9 @@ export default function RootLayout({children}){
                 background-position: center !important;
                 background-color: transparent !important;
                 border-radius: 50% !important;
+                transform: scale(1.44) !important;
+                transform-origin: bottom right !important;
+                transition: transform 0.4s ease !important;
               }
               .zsiq_floatmain .zsiq_flt_rel, .zsiq_floatmain svg, .zsiq_floatmain em.siqico-chat {
                 opacity: 0 !important;

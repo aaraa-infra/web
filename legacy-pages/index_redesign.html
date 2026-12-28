@@ -49,6 +49,39 @@
         -webkit-backdrop-filter: blur(12px);
         box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08) !important;
     }
+    .ar-hero__explore > a {
+        font-family: Montserrat, sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 26px;
+        letter-spacing: 2.24px;
+        color: #ed2f39;
+    }
+    .ar-hero__explore {
+        position: relative;
+    }
+    .ar-hero__explore > .rb-submenu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 220px;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .ar-hero__explore:hover > .rb-submenu,
+    .ar-hero__explore:focus-within > .rb-submenu {
+        opacity: 1;
+        visibility: visible;
+    }
+    .ar-hero__explore .rb-submenu a,
+    .ar-hero__explore .rb-submenu-2 a,
+    .ar-hero__explore .rb-submenu a:hover,
+    .ar-hero__explore .rb-submenu-2 a:hover {
+        color: #ffffff !important;
+    }
 </style>
 <link href="favicon.ico" rel="shortcut icon"/>
 <link href="favicon.ico" rel="apple-touch-icon-precomposed"/>
@@ -466,6 +499,25 @@
     </a>
     <nav aria-label="Primary">
       <ul class="ar-hero__menu">
+        <li class="has-sub ar-hero__explore">
+          <a href="javascript:void(0)" role="button" aria-haspopup="true" aria-expanded="false">Explore AARAA</a>
+          <ul class="rb-submenu">
+            <li><a href="/about">Behind the Build</a></li>
+            <li><a href="/history">Our History</a></li>
+            <li><a href="/blog">Our Blog</a></li>
+            <li class="has-sub-2">
+              <a class="item-link-2" href="javascript:void(0)" role="button" aria-haspopup="true" aria-expanded="false">Services</a>
+              <ul class="rb-submenu-2">
+                <li><a href="/civil-and-pre-engineered-buildings">Civil &amp; PEB Contracts</a></li>
+                <li><a href="/interior-fitout-contracts">Interior Contracts</a></li>
+                <li><a href="/mep-hvac-services">MEP &amp; HVAC</a></li>
+                <li><a href="/general-contracting-services">General Contracting</a></li>
+              </ul>
+            </li>
+            <li><a href="/gallery">Gallery</a></li>
+          </ul>
+        </li>
+        <li class="ar-hero__sep" aria-hidden="true">|</li>
         <li><a href="/services">Design</a></li>
         <li class="ar-hero__sep" aria-hidden="true">|</li>
         <li><a href="/completed-projects">Build</a></li>
@@ -480,20 +532,16 @@
 
   <!-- Five-Panel Diagonal Interactive Slider -->
   <div class="ar-panels" id="arPanels" role="region" aria-label="Business Verticals">
-    <!-- 1. PEB -->
-    <a class="ar-panel" href="/construction/peb-company-chennai" role="button" aria-expanded="false" aria-label="PEB — Pre-Engineered Buildings">
+    <!-- 1. Commercial -->
+    <a class="ar-panel" href="https://www.aaraainfrastructure.com/commercial" role="button" aria-expanded="false" aria-label="Commercial — Offices, Retail and Business Spaces">
       <div class="ar-panel__inner">
-        <img class="ar-panel__img" src="/image/section/img-section-gendral.jpg" alt="PEB — Pre-Engineered Buildings" loading="eager" decoding="async"/>
+        <img class="ar-panel__img" src="/image/redesign/hero-commercial.webp" alt="Commercial — Offices, Retail and Business Spaces" loading="eager" decoding="async"/>
         <div class="ar-panel__scrim" aria-hidden="true"></div>
         <div class="ar-panel__content">
-          <svg class="ar-panel__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 20L24 10l18 10v20H6V20z"/>
-            <path d="M6 20h36M14 20v20M24 10v30M34 20v20M6 28h36M6 34h36"/>
-          </svg>
-          <h2 class="ar-panel__title">PEB</h2>
-          <p class="ar-panel__desc">Pre-Engineered Buildings</p>
+          <h2 class="ar-panel__title">Commercial</h2>
+          <p class="ar-panel__desc">Offices, Retail &amp; Business Spaces</p>
           <span class="ar-panel__accent" aria-hidden="true"></span>
-          <span class="ar-panel__cta">Explore PEB <i class="fas fa-arrow-right"></i></span>
+          <span class="ar-panel__cta">Explore Commercial <i class="fas fa-arrow-right"></i></span>
           <div class="ar-panel__brand-copy">
             <div class="ar-panel__eyebrow"><span class="ar-panel__eyebrow-bar" aria-hidden="true"></span>ONE PARTNER. ONE CONTRACT.</div>
             <p class="ar-panel__headline">All Your <span>Construction &amp;<br/>Infrastructure</span> Needs.</p>
@@ -509,9 +557,9 @@
     </a>
 
     <!-- 2. Industrial -->
-    <a class="ar-panel" href="/construction/industrial-construction-chennai" role="button" aria-expanded="false" aria-label="Industrial — Manufacturing and Process Facilities">
+    <a class="ar-panel" href="https://www.aaraainfrastructure.com/industrial" role="button" aria-expanded="false" aria-label="Industrial — Manufacturing and Process Facilities">
       <div class="ar-panel__inner">
-        <img class="ar-panel__img" src="/image/section/img-section-industry.jpg" alt="Industrial — Manufacturing and Process Facilities" loading="eager" decoding="async"/>
+        <img class="ar-panel__img" src="/image/redesign/hero-industrial.jpg" alt="Industrial — Manufacturing and Process Facilities" loading="eager" decoding="async"/>
         <div class="ar-panel__scrim" aria-hidden="true"></div>
         <div class="ar-panel__content">
           <svg class="ar-panel__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -537,9 +585,9 @@
     </a>
 
     <!-- 3. Institutional -->
-    <a class="ar-panel" href="/construction/institutional-construction-chennai" role="button" aria-expanded="false" aria-label="Institutional — Educational, Healthcare and Public Facilities">
+    <a class="ar-panel" href="https://www.aaraainfrastructure.com/institutional" role="button" aria-expanded="false" aria-label="Institutional — Educational, Healthcare and Public Facilities">
       <div class="ar-panel__inner">
-        <img class="ar-panel__img" src="/image/section/img-section-college.jpg" alt="Institutional — Educational, Healthcare and Public Facilities" loading="eager" decoding="async"/>
+        <img class="ar-panel__img" src="/image/redesign/hero-institutional.webp" alt="Institutional — Educational, Healthcare and Public Facilities" loading="eager" decoding="async"/>
         <div class="ar-panel__scrim" aria-hidden="true"></div>
         <div class="ar-panel__content">
           <svg class="ar-panel__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -566,9 +614,9 @@
     </a>
 
     <!-- 4. Infrastructure -->
-    <a class="ar-panel" href="/construction/infrastructure-construction-chennai" role="button" aria-expanded="false" aria-label="Infrastructure — Civil and Urban Development">
+    <a class="ar-panel" href="https://www.aaraainfrastructure.com/infrastructure" role="button" aria-expanded="false" aria-label="Infrastructure — Civil and Urban Development">
       <div class="ar-panel__inner">
-        <img class="ar-panel__img" src="/image/redesign/hero-infrastructure.jpg" alt="Infrastructure — Civil and Urban Development" loading="eager" decoding="async"/>
+        <img class="ar-panel__img" src="/image/redesign/hero-infrastructure.webp" alt="Infrastructure — Civil and Urban Development" loading="eager" decoding="async"/>
         <div class="ar-panel__scrim" aria-hidden="true"></div>
         <div class="ar-panel__content">
           <svg class="ar-panel__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -595,10 +643,10 @@
       </div>
     </a>
 
-    <!-- 5. Renewable Energy -->
-    <a class="ar-panel" href="/construction/renewable-energy-contractor-chennai" role="button" aria-expanded="false" aria-label="Renewable Energy — Solar, Wind, Hybrid and BESS">
+    <!-- 5. Renewables -->
+    <a class="ar-panel" href="https://www.aaraainfrastructure.com/renewables" role="button" aria-expanded="false" aria-label="Renewables — Solar, Wind, Hybrid and BESS">
       <div class="ar-panel__inner">
-        <img class="ar-panel__img" src="/image/section/img-section-energy.jpg" alt="Renewable Energy — Solar, Wind, Hybrid and BESS" loading="eager" decoding="async"/>
+        <img class="ar-panel__img" src="/image/redesign/hero-renewable.webp" alt="Renewables — Solar, Wind, Hybrid and BESS" loading="eager" decoding="async"/>
         <div class="ar-panel__scrim" aria-hidden="true"></div>
         <div class="ar-panel__content">
           <svg class="ar-panel__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -607,7 +655,7 @@
             <path d="M19 30c0-8 5-13 13-13-1 8-6 13-13 13z"/>
             <path d="M19 30l7-7"/>
           </svg>
-          <h2 class="ar-panel__title">Renewable<br/>Energy</h2>
+          <h2 class="ar-panel__title">Renewables</h2>
           <p class="ar-panel__desc">Solar | Wind | Hybrid &amp; BESS</p>
           <span class="ar-panel__accent" aria-hidden="true"></span>
           <span class="ar-panel__cta">Explore Energy <i class="fas fa-arrow-right"></i></span>
