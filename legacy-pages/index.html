@@ -41,12 +41,46 @@
 <link href="css/brand_marquee.css" rel="stylesheet" type="text/css"/>
 <link href="css/sectors-3d-scroll.css" rel="stylesheet" type="text/css"/>
 <link href="css/map-presence.css" rel="stylesheet" type="text/css"/>
+<link href="css/index-redesign.css" rel="stylesheet" type="text/css"/>
 <style id="aaraa-fixes">
     .rb-header.scrolled {
         background: rgba(255, 255, 255, 0.95) !important;
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08) !important;
+    }
+    .ar-hero__explore > a {
+        font-family: Montserrat, sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 26px;
+        letter-spacing: 2.24px;
+        color: #ed2f39;
+    }
+    .ar-hero__explore {
+        position: relative;
+    }
+    .ar-hero__explore > .rb-submenu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 220px;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .ar-hero__explore:hover > .rb-submenu,
+    .ar-hero__explore:focus-within > .rb-submenu {
+        opacity: 1;
+        visibility: visible;
+    }
+    .ar-hero__explore .rb-submenu a,
+    .ar-hero__explore .rb-submenu-2 a,
+    .ar-hero__explore .rb-submenu a:hover,
+    .ar-hero__explore .rb-submenu-2 a:hover {
+        color: #ffffff !important;
     }
 </style>
 <link href="favicon.ico" rel="shortcut icon"/>
@@ -207,7 +241,7 @@
   </script>
 <meta content="Turnkey Construction &amp; Solar EPC Company - Premier engineering, construction, and infrastructure management services by AARAA Infrastructure Pvt. Ltd." name="description"/>
 </head>
-<body class="counter-scroll">
+<body class="counter-scroll aaraa-redesign">
 <noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-THL6P3ZB" style="display:none;visibility:hidden" width="0"></iframe></noscript>
 <div aria-hidden="true" class="ai-preloader" id="ai-preloader">
 <video autoplay="" class="ai-preloader__video" muted="" playsinline="" preload="auto" src="assets/video/loader.mp4"></video>
@@ -240,6 +274,7 @@
 </ul>
 </li>
 <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
 </ul>
 </li>
 </ul>
@@ -414,38 +449,198 @@
 </nav>
 </div>
 </header>
-<section aria-label="Hero Video Section" class="page-title-home fullscreen-video-banner yt-hero">
-<div class="yt-hero__inner">
-<div aria-hidden="true" class="yt-hero__poster">
-  <picture class="yt-hero__poster-picture">
-    <source media="(max-width: 768px)" srcset="/image/section/section-about-h2-mobile.webp" type="image/webp"/>
-    <img src="/image/section/section-about-h2.jpg" alt="AARAA Infrastructure Engineering and Construction" width="1920" height="1080" fetchpriority="high" decoding="async" class="yt-hero__poster-img" loading="eager"/>
-  </picture>
-</div>
-<div class="yt-hero__wrap">
-<iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="" class="yt-hero__iframe" frameborder="0" id="ytHero" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" data-src="https://www.youtube-nocookie.com/embed/zPSnAosLNzw?autoplay=1&amp;mute=1&amp;controls=0&amp;showinfo=0&amp;rel=0&amp;playsinline=1&amp;loop=1&amp;playlist=zPSnAosLNzw&amp;modestbranding=1&amp;iv_load_policy=3&amp;disablekb=1&amp;fs=0&amp;enablejsapi=1" title="AARAA Hero Video"></iframe>
-</div>
-<!-- Hero Text Overlay -->
-<div class="hero-overlay-content">
-<div class="tf-container w-1650">
-<div class="hero-text-wrap" style="text-align:left;max-width:780px;font-family:'Montserrat',sans-serif !important;">
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-<span style="display:inline-block;width:36px;height:8px;background:#ed2f39;transform:skewX(-20deg);"></span>
-<span style="font-family:'Montserrat',sans-serif !important;font-size:14px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#ffffff;">ONE PARTNER. ONE CONTRACT.</span>
-</div>
-<h1 class="hero-title" style="font-family:'Montserrat',sans-serif !important;font-size:clamp(38px,4.2vw,60px) !important;font-weight:700 !important;line-height:1.08 !important;letter-spacing:-0.01em;margin-bottom:18px;color:#ffffff;">All Your <span style="color:#ed2f39;">Construction &amp;<br/>Infrastructure</span> Needs.</h1>
-<div style="border-left:4px solid #ed2f39;padding-left:14px;margin-bottom:20px;">
-<span style="font-family:'Montserrat',sans-serif !important;font-size:clamp(24px,2.5vw,36px) !important;font-weight:400 !important;color:#ffffff;line-height:1.2;">Handled by One Team.</span>
-</div>
-<p class="hero-desc" style="font-family:'Montserrat',sans-serif !important;font-size:15px !important;font-weight:400 !important;line-height:1.55 !important;max-width:580px;margin-bottom:26px;color:rgba(255,255,255,0.92);">Civil Works, Pre-Engineered Buildings, Solar EPC and Institutional Buildings — delivered under a single contract with complete accountability from design to handover.</p>
-<div class="hero-actions" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start;">
-<a aria-label="Request a Quote" href="javascript:void(0);" onclick="if(window.$zoho&amp;&amp;$zoho.salesiq&amp;&amp;$zoho.salesiq.floatwindow){$zoho.salesiq.floatwindow.visible('show');}return false;" role="button" style="display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;background:#ed2f39;color:#ffffff;font-family:'Montserrat',sans-serif !important;font-weight:600;font-size:15px;border-radius:8px;text-decoration:none;">Request a Quote</a>
-<a aria-label="View Our Projects" href="/completed-projects" style="display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;background:rgba(0,0,0,0.25);color:#ffffff;font-family:'Montserrat',sans-serif !important;font-weight:600;font-size:15px;border:1px solid rgba(255,255,255,0.65);border-radius:8px;text-decoration:none;">View Our Projects</a>
-</div>
-</div>
-</div>
-</div>
-</div>
+<section aria-label="AARAA Infrastructure Business Verticals Hero" class="ar-hero" id="arHero">
+  <!-- Single Integrated Top Bar inside Hero: Logo + Explore AARAA | Design | Build | Deliver Menu + EPC Badge -->
+  <div class="ar-hero__topbar">
+    <a class="ar-hero__logo" href="/index" aria-label="AARAA Infrastructure Home">
+      <img src="/image/logo/logo-black.png" alt="AARAA Infrastructure" width="160" height="44"/>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="ar-hero__menu">
+        <li class="has-sub ar-hero__explore">
+          <a href="javascript:void(0)" role="button" aria-haspopup="true" aria-expanded="false">Explore AARAA</a>
+          <ul class="rb-submenu">
+            <li><a href="/about">Behind the Build</a></li>
+            <li><a href="/history">Our History</a></li>
+            <li><a href="/blog">Our Blog</a></li>
+            <li class="has-sub-2">
+              <a class="item-link-2" href="javascript:void(0)" role="button" aria-haspopup="true" aria-expanded="false">Services</a>
+              <ul class="rb-submenu-2">
+                <li><a href="/civil-and-pre-engineered-buildings">Civil &amp; PEB Contracts</a></li>
+                <li><a href="/interior-fitout-contracts">Interior Contracts</a></li>
+                <li><a href="/mep-hvac-services">MEP &amp; HVAC</a></li>
+                <li><a href="/general-contracting-services">General Contracting</a></li>
+              </ul>
+            </li>
+            <li><a href="/gallery">Gallery</a></li>
+          </ul>
+        </li>
+        <li class="ar-hero__sep" aria-hidden="true">|</li>
+        <li><a href="/services">Design</a></li>
+        <li class="ar-hero__sep" aria-hidden="true">|</li>
+        <li><a href="/completed-projects">Build</a></li>
+        <li class="ar-hero__sep" aria-hidden="true">|</li>
+        <li><a href="/contact-us">Deliver</a></li>
+      </ul>
+    </nav>
+    <a class="ar-hero__badge" href="/services">
+      <span>EPC Turnkey Solutions</span>
+    </a>
+  </div>
+
+  <!-- Five-Panel Diagonal Interactive Slider -->
+  <div class="ar-panels" id="arPanels" role="region" aria-label="Business Verticals">
+    <!-- 1. Commercial -->
+    <a class="ar-panel" href="https://www.aaraainfrastructure.com/commercial" role="button" aria-expanded="false" aria-label="Commercial — Offices, Retail and Business Spaces">
+      <div class="ar-panel__inner">
+        <img class="ar-panel__img" src="/image/redesign/hero-commercial.webp" alt="Commercial — Offices, Retail and Business Spaces" loading="eager" decoding="async"/>
+        <div class="ar-panel__scrim" aria-hidden="true"></div>
+        <div class="ar-panel__content">
+          <h2 class="ar-panel__title">Commercial</h2>
+          <p class="ar-panel__desc">Offices, Retail &amp; Business Spaces</p>
+          <span class="ar-panel__accent" aria-hidden="true"></span>
+          <span class="ar-panel__cta">Explore Commercial <i class="fas fa-arrow-right"></i></span>
+          <div class="ar-panel__brand-copy">
+            <div class="ar-panel__eyebrow"><span class="ar-panel__eyebrow-bar" aria-hidden="true"></span>ONE PARTNER. ONE CONTRACT.</div>
+            <p class="ar-panel__headline">All Your <span>Construction &amp;<br/>Infrastructure</span> Needs.</p>
+            <div class="ar-panel__subline">Handled by One Team.</div>
+            <p class="ar-panel__brand-desc">Civil Works, Pre-Engineered Buildings, Solar EPC and Institutional Buildings — delivered under a single contract with complete accountability from design to handover.</p>
+            <div class="ar-panel__brand-actions">
+              <span class="ar-panel__btn-primary" role="button" onclick="event.preventDefault();event.stopPropagation();if(window.$zoho&amp;&amp;$zoho.salesiq&amp;&amp;$zoho.salesiq.floatwindow){$zoho.salesiq.floatwindow.visible('show');}">Request a Quote</span>
+              <span class="ar-panel__btn-secondary" role="button" onclick="event.preventDefault();event.stopPropagation();window.location.href='/completed-projects';">View Our Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- 2. Industrial -->
+    <a class="ar-panel" href="https://www.aaraainfrastructure.com/industrial" role="button" aria-expanded="false" aria-label="Industrial — Manufacturing and Process Facilities">
+      <div class="ar-panel__inner">
+        <img class="ar-panel__img" src="/image/redesign/hero-industrial.jpg" alt="Industrial — Manufacturing and Process Facilities" loading="eager" decoding="async"/>
+        <div class="ar-panel__scrim" aria-hidden="true"></div>
+        <div class="ar-panel__content">
+          <svg class="ar-panel__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 40V22h8v18M20 40V16h8v24M32 40V10h8v30"/>
+            <path d="M4 40h40M10 28h4M22 22h4M34 16h4"/>
+          </svg>
+          <h2 class="ar-panel__title">Industrial</h2>
+          <p class="ar-panel__desc">Manufacturing &amp; Process Facilities</p>
+          <span class="ar-panel__accent" aria-hidden="true"></span>
+          <span class="ar-panel__cta">Explore Industrial <i class="fas fa-arrow-right"></i></span>
+          <div class="ar-panel__brand-copy">
+            <div class="ar-panel__eyebrow"><span class="ar-panel__eyebrow-bar" aria-hidden="true"></span>ONE PARTNER. ONE CONTRACT.</div>
+            <p class="ar-panel__headline">All Your <span>Construction &amp;<br/>Infrastructure</span> Needs.</p>
+            <div class="ar-panel__subline">Handled by One Team.</div>
+            <p class="ar-panel__brand-desc">Civil Works, Pre-Engineered Buildings, Solar EPC and Institutional Buildings — delivered under a single contract with complete accountability from design to handover.</p>
+            <div class="ar-panel__brand-actions">
+              <span class="ar-panel__btn-primary" role="button" onclick="event.preventDefault();event.stopPropagation();if(window.$zoho&amp;&amp;$zoho.salesiq&amp;&amp;$zoho.salesiq.floatwindow){$zoho.salesiq.floatwindow.visible('show');}">Request a Quote</span>
+              <span class="ar-panel__btn-secondary" role="button" onclick="event.preventDefault();event.stopPropagation();window.location.href='/completed-projects';">View Our Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- 3. Institutional -->
+    <a class="ar-panel" href="https://www.aaraainfrastructure.com/institutional" role="button" aria-expanded="false" aria-label="Institutional — Educational, Healthcare and Public Facilities">
+      <div class="ar-panel__inner">
+        <img class="ar-panel__img" src="/image/redesign/hero-institutional.webp" alt="Institutional — Educational, Healthcare and Public Facilities" loading="eager" decoding="async"/>
+        <div class="ar-panel__scrim" aria-hidden="true"></div>
+        <div class="ar-panel__content">
+          <svg class="ar-panel__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 10L6 19l18 9 18-9-18-9z"/>
+            <path d="M12 22v10c0 3 5.4 6 12 6s12-3 12-6V22"/>
+            <path d="M42 19v11"/>
+          </svg>
+          <h2 class="ar-panel__title">Institutional</h2>
+          <p class="ar-panel__desc">Educational, Healthcare &amp; Public Facilities</p>
+          <span class="ar-panel__accent" aria-hidden="true"></span>
+          <span class="ar-panel__cta">Explore Institutional <i class="fas fa-arrow-right"></i></span>
+          <div class="ar-panel__brand-copy">
+            <div class="ar-panel__eyebrow"><span class="ar-panel__eyebrow-bar" aria-hidden="true"></span>ONE PARTNER. ONE CONTRACT.</div>
+            <p class="ar-panel__headline">All Your <span>Construction &amp;<br/>Infrastructure</span> Needs.</p>
+            <div class="ar-panel__subline">Handled by One Team.</div>
+            <p class="ar-panel__brand-desc">Civil Works, Pre-Engineered Buildings, Solar EPC and Institutional Buildings — delivered under a single contract with complete accountability from design to handover.</p>
+            <div class="ar-panel__brand-actions">
+              <span class="ar-panel__btn-primary" role="button" onclick="event.preventDefault();event.stopPropagation();if(window.$zoho&amp;&amp;$zoho.salesiq&amp;&amp;$zoho.salesiq.floatwindow){$zoho.salesiq.floatwindow.visible('show');}">Request a Quote</span>
+              <span class="ar-panel__btn-secondary" role="button" onclick="event.preventDefault();event.stopPropagation();window.location.href='/completed-projects';">View Our Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- 4. Infrastructure -->
+    <a class="ar-panel" href="https://www.aaraainfrastructure.com/infrastructure" role="button" aria-expanded="false" aria-label="Infrastructure — Civil and Urban Development">
+      <div class="ar-panel__inner">
+        <img class="ar-panel__img" src="/image/redesign/hero-infrastructure.webp" alt="Infrastructure — Civil and Urban Development" loading="eager" decoding="async"/>
+        <div class="ar-panel__scrim" aria-hidden="true"></div>
+        <div class="ar-panel__content">
+          <svg class="ar-panel__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 32h40"/>
+            <path d="M12 32V16M36 32V16"/>
+            <path d="M6 26c6-8 12-10 18-10s12 2 18 10"/>
+            <path d="M24 16v16M18 22v10M30 22v10"/>
+          </svg>
+          <h2 class="ar-panel__title">Infrastructure</h2>
+          <p class="ar-panel__desc">Civil &amp; Urban Development</p>
+          <span class="ar-panel__accent" aria-hidden="true"></span>
+          <span class="ar-panel__cta">Explore Infrastructure <i class="fas fa-arrow-right"></i></span>
+          <div class="ar-panel__brand-copy">
+            <div class="ar-panel__eyebrow"><span class="ar-panel__eyebrow-bar" aria-hidden="true"></span>ONE PARTNER. ONE CONTRACT.</div>
+            <p class="ar-panel__headline">All Your <span>Construction &amp;<br/>Infrastructure</span> Needs.</p>
+            <div class="ar-panel__subline">Handled by One Team.</div>
+            <p class="ar-panel__brand-desc">Civil Works, Pre-Engineered Buildings, Solar EPC and Institutional Buildings — delivered under a single contract with complete accountability from design to handover.</p>
+            <div class="ar-panel__brand-actions">
+              <span class="ar-panel__btn-primary" role="button" onclick="event.preventDefault();event.stopPropagation();if(window.$zoho&amp;&amp;$zoho.salesiq&amp;&amp;$zoho.salesiq.floatwindow){$zoho.salesiq.floatwindow.visible('show');}">Request a Quote</span>
+              <span class="ar-panel__btn-secondary" role="button" onclick="event.preventDefault();event.stopPropagation();window.location.href='/completed-projects';">View Our Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- 5. Renewables -->
+    <a class="ar-panel" href="https://www.aaraainfrastructure.com/renewables" role="button" aria-expanded="false" aria-label="Renewables — Solar, Wind, Hybrid and BESS">
+      <div class="ar-panel__inner">
+        <img class="ar-panel__img" src="/image/redesign/hero-renewable.webp" alt="Renewables — Solar, Wind, Hybrid and BESS" loading="eager" decoding="async"/>
+        <div class="ar-panel__scrim" aria-hidden="true"></div>
+        <div class="ar-panel__content">
+          <svg class="ar-panel__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 8a16 16 0 1 1-11.3 4.7"/>
+            <path d="M12 8v6h6"/>
+            <path d="M19 30c0-8 5-13 13-13-1 8-6 13-13 13z"/>
+            <path d="M19 30l7-7"/>
+          </svg>
+          <h2 class="ar-panel__title">Renewables</h2>
+          <p class="ar-panel__desc">Solar | Wind | Hybrid &amp; BESS</p>
+          <span class="ar-panel__accent" aria-hidden="true"></span>
+          <span class="ar-panel__cta">Explore Energy <i class="fas fa-arrow-right"></i></span>
+          <div class="ar-panel__brand-copy">
+            <div class="ar-panel__eyebrow"><span class="ar-panel__eyebrow-bar" aria-hidden="true"></span>ONE PARTNER. ONE CONTRACT.</div>
+            <p class="ar-panel__headline">All Your <span>Construction &amp;<br/>Infrastructure</span> Needs.</p>
+            <div class="ar-panel__subline">Handled by One Team.</div>
+            <p class="ar-panel__brand-desc">Civil Works, Pre-Engineered Buildings, Solar EPC and Institutional Buildings — delivered under a single contract with complete accountability from design to handover.</p>
+            <div class="ar-panel__brand-actions">
+              <span class="ar-panel__btn-primary" role="button" onclick="event.preventDefault();event.stopPropagation();if(window.$zoho&amp;&amp;$zoho.salesiq&amp;&amp;$zoho.salesiq.floatwindow){$zoho.salesiq.floatwindow.visible('show');}">Request a Quote</span>
+              <span class="ar-panel__btn-secondary" role="button" onclick="event.preventDefault();event.stopPropagation();window.location.href='/completed-projects';">View Our Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Bottom Slogan Bar -->
+  <div class="ar-hero__footer">
+    <div class="ar-hero__slogan-row">
+      <span class="ar-hero__slogan-line" aria-hidden="true"></span>
+      <p class="ar-hero__slogan">EPC Solutions for a Sustainable Tomorrow</p>
+      <span class="ar-hero__slogan-line" aria-hidden="true"></span>
+    </div>
+    <span class="ar-hero__slogan-bar" aria-hidden="true"></span>
+  </div>
 </section>
 <!-- ISO CERTIFICATES SECTION DIRECTLY BELOW HERO BANNER -->
 <section aria-label="AARAA ISO Certifications" class="certificates-section" id="certificates">
