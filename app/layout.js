@@ -53,8 +53,8 @@ export default function RootLayout({children}){
         <link rel="stylesheet" href="/css/brand_marquee.css" />
       </head>
       <body>
-        {/* Google AdSense Script */}
-        <AdSenseScript />
+        {/* Google AdSense Script disabled to stop cookie collection */}
+        {/* <AdSenseScript /> */}
 
         {/* Zoho SalesIQ */}
         <Script id="zoho-salesiq-init" strategy="afterInteractive">
@@ -64,80 +64,56 @@ export default function RootLayout({children}){
           dangerouslySetInnerHTML={{
             __html: `
               .zsiq_floatmain, .zsiq-float-btn, #zsiq_float {
-                background-image: url('/image/icon/aaraa-bot-icon.png') !important;
-                background-size: cover !important;
-                background-position: center !important;
-                background-color: transparent !important;
-                border-radius: 50% !important;
-                transform: scale(1.44) !important;
-                transform-origin: bottom right !important;
-                transition: transform 0.4s ease !important;
-              }
-              .zsiq_floatmain .zsiq_flt_rel, .zsiq_floatmain svg, .zsiq_floatmain em.siqico-chat {
+                display: none !important;
                 opacity: 0 !important;
+                visibility: hidden !important;
+                pointer-events: none !important;
+              }
+              #aaraaCustomChatBtn {
+                position: fixed;
+                right: 20px;
+                bottom: 20px;
+                width: 86px;
+                height: 86px;
+                padding: 0;
+                border: none;
+                background: transparent url('/image/icon/aaraa-bot-icon.png') center / contain no-repeat;
+                cursor: pointer;
+                z-index: 2147483000;
+                transition: transform 0.3s ease;
+              }
+              #aaraaCustomChatBtn:hover {
+                transform: scale(1.08);
               }
             `,
           }}
         />
+        <button
+          id="aaraaCustomChatBtn"
+          type="button"
+          aria-label="Open AARAA Chat"
+          onClick={undefined}
+        />
+        <Script id="aaraa-custom-chat-trigger" strategy="afterInteractive">
+          {`
+            (function() {
+              var btn = document.getElementById('aaraaCustomChatBtn');
+              if (!btn) return;
+              btn.addEventListener('click', function() {
+                if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatwindow) {
+                  window.$zoho.salesiq.floatwindow.visible('show');
+                }
+              });
+            })();
+          `}
+        </Script>
         <Script
           id="zsiqscript"
           src="https://salesiq.zohopublic.in/widget?wc=siq5bad704606f30633218813b75f3802be24bab227bc675eddd6832cf5caad0f42"
           strategy="afterInteractive"
         />
 
-        {/* Unified Non-Blocking Analytics Architecture (GTM, GA4, FB Pixel, Clarity) */}
-        <Script id="unified-deferred-analytics" strategy="afterInteractive">
-          {`
-            (function() {
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){ window.dataLayer.push(arguments); }
-              window.gtag = gtag;
-              gtag('js', new Date());
-
-              window.fbq = window.fbq || function(){ (window.fbq.q = window.fbq.q || []).push(arguments); };
-              window.fbq.l = +new Date;
-
-              var initialized = false;
-              function initAllAnalytics() {
-                if (initialized) return;
-                initialized = true;
-
-                // 1. Google Analytics 4 & Tag Manager
-                var s1 = document.createElement('script');
-                s1.async = true;
-                s1.src = 'https://www.googletagmanager.com/gtag/js?id=G-B83YDF8ME5';
-                document.head.appendChild(s1);
-
-                gtag('config', 'G-B83YDF8ME5', { page_path: window.location.pathname });
-                gtag('config', 'G-DHGDK2T2VR', { page_path: window.location.pathname });
-                gtag('config', 'AW-1533096646', { page_path: window.location.pathname });
-
-                // 2. Facebook Pixel
-                var s2 = document.createElement('script');
-                s2.async = true;
-                s2.src = 'https://connect.facebook.net/en_US/fbevents.js';
-                document.head.appendChild(s2);
-                window.fbq('init', '1495102235345639');
-                window.fbq('track', 'PageView');
-
-                // 3. Microsoft Clarity
-                (function(c,l,a,r,i,t,y){
-                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-                })(window, document, "clarity", "script", "${process.env.NEXT_PUBLIC_CLARITY_ID || 'xxliejeihp'}");
-              }
-
-              // Fire on real user engagement
-              ['scroll', 'touchstart', 'click', 'keydown'].forEach(function(evt) {
-                window.addEventListener(evt, initAllAnalytics, { once: true, passive: true });
-              });
-
-              // Idle fallback: trigger after 20 seconds if user remains idle
-              setTimeout(initAllAnalytics, 20000);
-            })();
-          `}
-        </Script>
+        {/* Unified Deferred Analytics (GTM, GA4, FB Pixel, Clarity) disabled to stop cookie collection */}
 
         {/* Global Unhandled JS Error Guard for Microsoft Clarity Metrics */}
         <Script id="global-js-error-guard" strategy="beforeInteractive">
