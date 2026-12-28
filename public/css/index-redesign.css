@@ -765,6 +765,7 @@ body.aaraa-redesign .footer a:hover {
   .ar-hero {
     height: auto;
     min-height: 0;
+    overflow: visible;
   }
 
   .ar-hero__topbar {
@@ -774,6 +775,8 @@ body.aaraa-redesign .footer a:hover {
     align-items: center;
     gap: 10px;
     padding: 12px 16px;
+    overflow: visible;
+    z-index: 999;
   }
 
   .ar-hero__logo img {
