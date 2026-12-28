@@ -335,17 +335,11 @@ body.aaraa-redesign .rb-header {
   transition: filter 600ms var(--ar-ease);
 }
 
-/* Light architectural gradient at top so dark typography pops cleanly */
+/* 20% black overlay so white typography pops cleanly */
 .ar-panel__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(241, 245, 250, 0.94) 0%,
-    rgba(241, 245, 250, 0.82) 34%,
-    rgba(241, 245, 250, 0.25) 56%,
-    rgba(20, 24, 31, 0.12) 100%
-  );
+  background: rgba(0, 0, 0, 0.2);
   transition: background 650ms var(--ar-ease);
   pointer-events: none;
 }
@@ -372,7 +366,7 @@ body.aaraa-redesign .rb-header {
   font-size: 60px;
   font-weight: 700;
   line-height: 65px;
-  color: var(--ar-ink);
+  color: #ffffff;
   letter-spacing: -0.02em;
   white-space: nowrap;
   transition: font-size 600ms var(--ar-ease), transform 600ms var(--ar-ease);
@@ -933,7 +927,7 @@ body.aaraa-redesign .footer a:hover {
 
   .ar-panels:not(.has-active) .ar-panel .ar-panel__content {
     position: absolute;
-    left: 58%;
+    left: 75%;
     right: auto;
     top: auto;
     bottom: 42px;
@@ -950,6 +944,10 @@ body.aaraa-redesign .footer a:hover {
     z-index: 8;
   }
 
+  .ar-panels:not(.has-active) .ar-panel:last-child .ar-panel__content {
+    left: 70%;
+  }
+
   .ar-panels:not(.has-active) .ar-panel .ar-panel__title {
     margin: 0 0 4px 0;
     font-family: Montserrat, sans-serif !important;
@@ -957,9 +955,9 @@ body.aaraa-redesign .footer a:hover {
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
-    color: #14181F;
+    color: #ffffff;
     background: transparent !important;
-    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     white-space: nowrap;
   }
 
@@ -969,10 +967,13 @@ body.aaraa-redesign .footer a:hover {
     font-size: 13px;
     font-weight: 500;
     line-height: 1.25;
-    max-width: 240px;
-    color: #1F2630;
-    background: transparent !important;
-    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.8);
+    max-width: none;
+    white-space: nowrap;
+    color: #ffffff;
+    background: rgba(20, 24, 31, 0.72) !important;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-shadow: none;
   }
 
   .ar-panels:not(.has-active) .ar-panel .ar-panel__accent {
