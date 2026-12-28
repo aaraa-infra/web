@@ -82,6 +82,48 @@
     .ar-hero__explore .rb-submenu-2 a:hover {
         color: #ffffff !important;
     }
+    @media (max-width: 991px) {
+        .ar-hero__topbar {
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            padding: 10px 12px !important;
+        }
+        .ar-hero__menu {
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+            gap: 6px !important;
+        }
+        .ar-hero__menu > li > a,
+        .ar-hero__explore > a {
+            font-size: 13px !important;
+            letter-spacing: 0.8px !important;
+            line-height: 22px !important;
+        }
+        .ar-hero__explore > .rb-submenu {
+            display: none !important;
+            position: absolute !important;
+            top: 100% !important;
+            left: 0 !important;
+            transform: none !important;
+            background: #ed2f39 !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            min-width: 210px !important;
+            z-index: 9999 !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+        }
+        .ar-hero__explore:hover > .rb-submenu,
+        .ar-hero__explore:focus-within > .rb-submenu {
+            display: block !important;
+        }
+        .ar-hero__explore .rb-submenu-2 {
+            background: #c81e27 !important;
+            position: static !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+    }
 </style>
 <link href="favicon.ico" rel="shortcut icon"/>
 <link href="favicon.ico" rel="apple-touch-icon-precomposed"/>
