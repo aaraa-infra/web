@@ -517,11 +517,12 @@
 <section aria-label="AARAA Infrastructure Business Verticals Hero" class="ar-hero" id="arHero">
   <!-- Single Integrated Top Bar inside Hero: Logo + Explore AARAA | Design | Build | Deliver Menu + EPC Badge -->
   <div class="ar-hero__topbar">
-    <a class="ar-hero__logo" href="/index" aria-label="AARAA Infrastructure Home">
-      <img src="/image/logo/logo-black.png" alt="AARAA Infrastructure" width="160" height="44"/>
-    </a>
-    <nav aria-label="Primary">
-      <ul class="ar-hero__menu">
+    <div style="display:flex;align-items:center;gap:18px;flex-shrink:0;">
+      <a class="ar-hero__logo" href="/index" aria-label="AARAA Infrastructure Home">
+        <img src="/image/logo/logo-black.png" alt="AARAA Infrastructure" width="160" height="44"/>
+      </a>
+      <span style="display:inline-block;width:2px;height:24px;background:#ed2f39;" aria-hidden="true"></span>
+      <ul class="ar-hero__menu" style="padding:0;margin:0;border:none;">
         <li class="has-sub ar-hero__explore">
           <a href="javascript:void(0)" role="button" aria-haspopup="true" aria-expanded="false">Explore AARAA</a>
           <ul class="rb-submenu">
@@ -538,14 +539,18 @@
               </ul>
             </li>
             <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
           </ul>
         </li>
+      </ul>
+    </div>
+    <nav aria-label="Primary">
+      <ul class="ar-hero__menu" style="border:none;padding:0;margin:0;">
+        <li><span style="font-family:Montserrat,sans-serif;font-size:16px;font-weight:500;line-height:26px;letter-spacing:2.24px;color:#14181f;">Design</span></li>
         <li class="ar-hero__sep" aria-hidden="true">|</li>
-        <li><a href="/services">Design</a></li>
+        <li><span style="font-family:Montserrat,sans-serif;font-size:16px;font-weight:500;line-height:26px;letter-spacing:2.24px;color:#14181f;">Build</span></li>
         <li class="ar-hero__sep" aria-hidden="true">|</li>
-        <li><a href="/completed-projects">Build</a></li>
-        <li class="ar-hero__sep" aria-hidden="true">|</li>
-        <li><a href="/contact-us">Deliver</a></li>
+        <li><span style="font-family:Montserrat,sans-serif;font-size:16px;font-weight:500;line-height:26px;letter-spacing:2.24px;color:#14181f;">Deliver</span></li>
       </ul>
     </nav>
     <a class="ar-hero__badge" href="/services">
