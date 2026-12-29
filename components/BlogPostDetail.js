@@ -889,7 +889,7 @@ export default function BlogPostDetail({ page }) {
           </div>
         </div>
         <div style={{ maxWidth: '1280px', margin: '40px auto 0', paddingTop: '20px', borderTop: '1px solid rgba(255,255,255,0.05)', fontSize: '13px', opacity: 0.5, textAlign: 'center' }}>
-          © {new Date().getFullYear()} AARAA Infrastructure Pvt. Ltd. All rights reserved.
+          © 2026 AARAA INFRASTRUCTURE PRIVATE LIMITED. All rights reserved.
         </div>
       </footer>
 

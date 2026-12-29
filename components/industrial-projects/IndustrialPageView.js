@@ -583,7 +583,7 @@ export default function IndustrialPageView({ page }) {
           </div>
 
           <div className="ip-footer-bottom">
-            <span>© 2026 AARAA Infrastructure Pvt Ltd. All rights reserved.</span>
+            <span>© 2026 AARAA INFRASTRUCTURE PRIVATE LIMITED. All rights reserved.</span>
             <div className="ip-footer-legal">
               <Link href="/aaraa-privacy-policy">Privacy Policy</Link>
               <Link href="/copyright-and-image-usage-policy">Copyright Policy</Link>
