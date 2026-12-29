@@ -333,6 +333,11 @@
     section.section-cta .heading-80-bold, section.section-cta .heading-80 { font-size:36px !important; max-width:60% !important; }
     body.aaraa-redesign section.section-about.p-testimonials .left.image { margin:0 !important; padding:0 !important; } body.aaraa-redesign section.section-about.p-testimonials .left.image img { display:block !important; width:100% !important; height:auto !important; }
     body.aaraa-redesign section.section-about.p-testimonials .left.image { position:relative !important; } body.aaraa-redesign section.section-about.p-testimonials .icon-section { position:absolute !important; top:16px !important; right:16px !important; left:auto !important; }
+    /* Mobile scroll overlap fix */
+    .pin-spacer { position:static !important; height:auto !important; padding:0 !important; }
+    section, .section-blog, .section-faq-list, .section-contact-home, footer, .footer-bottom { position:relative !important; transform:none !important; }
+    [class*="tf-animate"] { opacity:1 !important; transform:none !important; visibility:visible !important; }
+    .wg-brand, .brand-marquee, .partners-strip { position:static !important; }
     /* Blue heading fit strong */
     html body.aaraa-redesign section.section-about.p-testimonials .section-about-inner .right .heading-75,
     html body.aaraa-redesign section.section-about.p-testimonials .section-about-inner .right .heading-80-bold { font-size:36px !important; line-height:1.2 !important; word-break:normal !important; overflow-wrap:normal !important; }
@@ -3057,5 +3062,6 @@ document.addEventListener("DOMContentLoaded", () => {
 <script>
 document.addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.blog-slider-container');var p=document.getElementById('blogPrevBtn');var n=document.getElementById('blogNextBtn');if(!c)return;function step(d){var card=c.querySelector('.blog-slide-card');var w=card?card.offsetWidth+30:360;c.scrollBy({left:d*w,behavior:'smooth'});}if(p)p.addEventListener('click',function(){step(-1);});if(n)n.addEventListener('click',function(){step(1);});});
 </script>
+<script>if(window.innerWidth<992&&window.ScrollTrigger){ScrollTrigger.getAll().forEach(function(t){if(t.pin)t.disable();});}</script>
 </body>
 </html>
