@@ -301,12 +301,13 @@
             display: block !important;
         }
     }
+    .ar-hero__linkedin { display:none; }
 </style>
 <style id="aaraa-mobile-hero-fix">
 @media (max-width: 991px) {
     .ar-hero-stage { overflow-x: hidden !important; }
     .ar-hero-stage .ar-static-hero { padding: 30px 18px 26px !important; box-sizing: border-box !important; }
-    .ar-static-hero h1 { white-space: normal !important; font-size: clamp(20px, 6vw, 28px) !important; line-height: 1.28 !important; margin-bottom: 22px !important; }
+    .ar-static-hero h1 { white-space: nowrap !important; font-size: clamp(13px, 3.9vw, 17px) !important; letter-spacing: -0.01em !important; line-height: 1.28 !important; margin-bottom: 22px !important; }
     .ar-static-hero [style*="grid-template-columns:1.35fr 0.65fr"] { grid-template-columns: 1fr !important; gap: 26px !important; margin-bottom: 30px !important; }
     .ar-static-hero p[style*="clamp(24px"] { white-space: normal !important; font-size: clamp(25px, 7.2vw, 34px) !important; line-height: 1.18 !important; }
     .ar-static-hero [style*="letter-spacing:0.14em"] { font-size: 11px !important; letter-spacing: 0.08em !important; }
@@ -318,6 +319,38 @@
     .ar-static-hero [style*="minmax(160px,1fr)"] [style*="font-size:19px"] { font-size: clamp(7.5px, 2.05vw, 12px) !important; line-height: 1.2 !important; white-space: nowrap !important; letter-spacing: -0.03em !important; }
     .ar-static-hero [style*="minmax(160px,1fr)"] [style*="font-size:13px"] { font-size: clamp(8px, 2.2vw, 11px) !important; line-height: 1.35 !important; }
     .ar-static-hero [style*="minmax(160px,1fr)"] [style*="width:30px;height:30px"] { width: 22px !important; height: 22px !important; font-size: 10px !important; }
+    /* Contact icons: 3 in single line on mobile */
+    .list-contact-home-item { display: flex !important; flex-wrap: nowrap !important; gap: 6px !important; justify-content: space-between !important; }
+    .list-contact-home-item .contact-home-item { flex: 1 1 0 !important; min-width: 0 !important; text-align: center !important; }
+    .list-contact-home-item .icon-contact { width: 72px !important; height: 72px !important; margin: 0 auto !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 30px !important; border: none !important; }
+    .list-contact-home-item .icon-contact::before { width: 72px !important; height: 72px !important; }
+    .list-contact-home-item .name-contact { font-size: 13px !important; white-space: nowrap !important; margin-top: 10px !important; }
+    /* Footer links: single line on mobile */
+    .footer-bottom ul { display: flex !important; flex-wrap: nowrap !important; gap: 10px !important; justify-content: center !important; padding: 0 !important; margin: 8px 0 0 !important; }
+    .footer-bottom ul li { white-space: nowrap !important; }
+    .footer-bottom ul li a { font-size: 11.5px !important; white-space: nowrap !important; }
+    /* Let's Build Together CTA: fit on mobile */
+    .section-cta.p-faq { padding: 36px 0 !important; background-color:#fff !important; background-image: linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.90) 42%, rgba(255,255,255,0) 72%), url('image/section/bg-section-faq-p-faq.jpg') !important; background-size: auto, 185% auto !important; background-position: center, right center !important; background-repeat: no-repeat !important; }
+    .section-cta .heading-80-bold, .section-cta .heading-80 { font-size: 44px !important; line-height: 1.12 !important; }
+    .section-cta .tf-btn { width: auto !important; max-width: 100% !important; }
+    /* 3D sector scroll: fill mobile screen, no white space below image */
+    .sectors-3d-pin { height: 56.25vw !important; max-height: 100svh !important; }
+    .sectors-3d-caption { bottom: 8% !important; }
+    .sectors-3d-dots { bottom: 8% !important; }
+    /* About gap + blue section heading fit on mobile */
+    .section-about.h-2 { padding-bottom: 28px !important; }
+    .section-about.p-testimonials { padding-top: 0 !important; }
+    .section-about.p-testimonials .heading-75, .section-about.p-testimonials .heading-80-bold { font-size: 38px !important; line-height: 1.18 !important; word-break: normal !important; overflow-wrap: normal !important; }
+    .section-about.p-testimonials .right { padding: 28px 22px 36px !important; }
+    /* Header L&T style split: navy logo block + white menu (mobile) */
+    .ar-hero__topbar { padding: 0 !important; background: #ffffff !important; min-height: 60px !important; }
+    .ar-hero__topbar > div { width: 100% !important; justify-content: space-between !important; gap: 0 !important; }
+    .ar-hero__logo { margin-left: 18px !important; margin-right: auto !important; }
+    .ar-hero__logo img { filter: none !important; height: 20px !important; width: auto !important; }
+    .ar-hero__topbar > div > span { display: none !important; }
+    .ar-hero__explore { margin-right: 18px !important; }
+    .ar-hero__explore > a { color: #0f1219 !important; font-size: 0 !important; } .ar-hero__explore > a::after { content: '☰'; font-size: 22px !important; }
+    .ar-hero__linkedin { display: inline-flex !important; margin-right: 14px !important; } .ar-hero__linkedin a { background:#0a66c2 !important; color:#fff !important; width:32px !important; height:32px !important; display:flex !important; align-items:center !important; justify-content:center !important; border-radius:6px !important; font-size:16px !important; }
 }
 </style>
 <link href="favicon.ico" rel="shortcut icon"/>
@@ -714,6 +747,7 @@
             <li><a href="/contact-us">Contact Us</a></li>
           </ul>
         </li>
+        <li class="ar-hero__linkedin"><a aria-label="LinkedIn" href="https://www.linkedin.com/company/aaraa-infrastructure/" rel="noopener" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
       </ul>
     </div>
     <nav aria-label="Primary">
