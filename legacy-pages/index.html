@@ -333,11 +333,16 @@
     section.section-cta .heading-80-bold, section.section-cta .heading-80 { font-size:36px !important; max-width:60% !important; }
     body.aaraa-redesign section.section-about.p-testimonials .left.image { margin:0 !important; padding:0 !important; } body.aaraa-redesign section.section-about.p-testimonials .left.image img { display:block !important; width:100% !important; height:auto !important; }
     body.aaraa-redesign section.section-about.p-testimonials .left.image { position:relative !important; } body.aaraa-redesign section.section-about.p-testimonials .icon-section { position:absolute !important; top:16px !important; right:16px !important; left:auto !important; }
+    /* Mobile overlap strong fix */
+    html,body { overflow-x:hidden !important; }
+    .pin-spacer { display:block !important; position:static !important; width:auto !important; height:auto !important; padding:0 !important; margin:0 !important; }
+    section, footer, .section-about, .section-services, .section-faq-list, .section-blog, .section-contact-home { position:relative !important; top:auto !important; left:auto !important; transform:none !important; opacity:1 !important; visibility:visible !important; }
+    [class*="tf-animate"], .wow, .animated { animation:none !important; transition:none !important; transform:none !important; opacity:1 !important; visibility:visible !important; }
     /* Mobile scroll overlap fix */
     .pin-spacer { position:static !important; height:auto !important; padding:0 !important; }
     section, .section-blog, .section-faq-list, .section-contact-home, footer, .footer-bottom { position:relative !important; transform:none !important; }
     [class*="tf-animate"] { opacity:1 !important; transform:none !important; visibility:visible !important; }
-    .wg-brand, .brand-marquee, .partners-strip { position:static !important; }
+    .tf-marquee.wg-brand { position:relative !important; top:auto !important; bottom:auto !important; left:auto !important; transform:none !important; z-index:1 !important; }
     /* Blue heading fit strong */
     html body.aaraa-redesign section.section-about.p-testimonials .section-about-inner .right .heading-75,
     html body.aaraa-redesign section.section-about.p-testimonials .section-about-inner .right .heading-80-bold { font-size:36px !important; line-height:1.2 !important; word-break:normal !important; overflow-wrap:normal !important; }
@@ -1367,8 +1372,8 @@ Self-performance is at the core of our identity, enabling us to create lasting v
 <div class="right">
 <div class="heading-section style-color-white">
 <div class="font-roboto text-large-white">
-<div aria-level="2" class="heading-75 font-roboto" role="heading">A Trusted,<br/>Collaborative Partner</div>
-<div class="heading-80-bold font-roboto">Focused on Your<br/>Goals</div>
+<div aria-level="2" class="heading-75 font-roboto" role="heading">A Trusted, Collaborative Partner</div>
+<div class="heading-80-bold font-roboto">Focused on Your Goals</div>
 </div>
 <div class="text lsp-0 lh28 mb-42 tf-animate-2">
 <p class="text-large-white font-montserrat">
@@ -3062,6 +3067,6 @@ document.addEventListener("DOMContentLoaded", () => {
 <script>
 document.addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.blog-slider-container');var p=document.getElementById('blogPrevBtn');var n=document.getElementById('blogNextBtn');if(!c)return;function step(d){var card=c.querySelector('.blog-slide-card');var w=card?card.offsetWidth+30:360;c.scrollBy({left:d*w,behavior:'smooth'});}if(p)p.addEventListener('click',function(){step(-1);});if(n)n.addEventListener('click',function(){step(1);});});
 </script>
-<script>if(window.innerWidth<992&&window.ScrollTrigger){ScrollTrigger.getAll().forEach(function(t){if(t.pin)t.disable();});}</script>
+<script>if(window.innerWidth<992&&window.ScrollTrigger){ScrollTrigger.getAll().forEach(function(t){t.disable();}); if(window.gsap){gsap.set('section,footer',{clearProps:'transform,opacity'});}}</script>
 </body>
 </html>
