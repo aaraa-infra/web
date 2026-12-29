@@ -99,12 +99,38 @@ export default function RootLayout({children}){
           {`
             (function() {
               var btn = document.getElementById('aaraaCustomChatBtn');
-              if (!btn) return;
-              btn.addEventListener('click', function() {
-                if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatwindow) {
-                  window.$zoho.salesiq.floatwindow.visible('show');
+              if (btn) {
+                btn.addEventListener('click', function() {
+                  if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatwindow) {
+                    window.$zoho.salesiq.floatwindow.visible('show');
+                  }
+                });
+              }
+
+              // Ensure cookie banner Accept / Deny buttons dismiss and persist choice
+              function findCookieBanner(el) {
+                var cur = el;
+                while (cur && cur !== document.body) {
+                  if (cur.textContent && cur.textContent.toLowerCase().indexOf('uses cookies to give you the best') !== -1) {
+                    return cur;
+                  }
+                  cur = cur.parentElement;
                 }
-              });
+                return null;
+              }
+              document.addEventListener('click', function(e) {
+                var target = e.target;
+                if (!target) return;
+                var label = (target.textContent || '').trim().toLowerCase();
+                if (label === 'accept' || label === 'deny') {
+                  var banner = findCookieBanner(target);
+                  if (banner) {
+                    try { localStorage.setItem('aaraa_cookie_choice', label); } catch (_) {}
+                    banner.style.setProperty('display', 'none', 'important');
+                    banner.style.setProperty('visibility', 'hidden', 'important');
+                  }
+                }
+              }, true);
             })();
           `}
         </Script>
