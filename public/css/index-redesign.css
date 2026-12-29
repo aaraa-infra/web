@@ -160,10 +160,10 @@ body.aaraa-redesign .rb-header {
 .ar-hero {
   position: relative;
   width: 100%;
-  min-height: 82vh;
-  height: clamp(580px, 84vh, 860px);
+  min-height: 0;
+  height: auto;
   background: linear-gradient(180deg, #E8EEF5 0%, #F4F7FA 55%, #FFFFFF 100%);
-  overflow: hidden;
+  overflow: visible;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -441,19 +441,21 @@ body.aaraa-redesign .rb-header {
   object-position: center center;
 }
 
+.ar-panels.has-active .ar-panel.is-active .ar-panel__brand-copy {
+  max-width: 58%;
+}
+.ar-panels.has-active .ar-panel.is-active .ar-panel__desc {
+  white-space: nowrap;
+  max-width: none;
+}
 .ar-panels.has-active .ar-panel.is-active .ar-panel__scrim {
-  background: linear-gradient(
-    90deg,
-    rgba(14, 18, 26, 0.78) 0%,
-    rgba(14, 18, 26, 0.56) 52%,
-    rgba(14, 18, 26, 0.16) 100%
-  );
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.12) 100%) !important;
 }
 
 .ar-panels.has-active .ar-panel.is-active .ar-panel__content {
   opacity: 1;
   transform: scale(1);
-  padding: 58px 20% 0 20%;
+  padding: 58px 10% 0 10%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -469,7 +471,7 @@ body.aaraa-redesign .rb-header {
 .ar-panels.has-active .ar-panel.is-active .ar-panel__accent,
 .ar-panels.has-active .ar-panel.is-active .ar-panel__cta {
   position: absolute;
-  right: 20%;
+  right: 10%;
   text-align: right;
 }
 

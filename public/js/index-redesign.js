@@ -10,7 +10,7 @@
 
     function setActive(panel) {
       if (!panel) {
-        track.classList.remove('has-active');
+        track.classList.remove('has-active', 'is-locked');
         panels.forEach((p) => {
           p.classList.remove('is-active');
           p.setAttribute('aria-expanded', 'false');
@@ -26,12 +26,14 @@
     }
 
     panels.forEach((panel) => {
-      // Desktop & mobile hover / pointerenter
+      // Desktop & mobile hover / pointerenter (ignored while locked by A-E click)
       panel.addEventListener('mouseenter', () => {
+        if (track.classList.contains('is-locked')) return;
         setActive(panel);
       });
 
       panel.addEventListener('pointerenter', () => {
+        if (track.classList.contains('is-locked')) return;
         setActive(panel);
       });
 
