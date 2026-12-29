@@ -308,14 +308,16 @@
     .ar-hero-stage .ar-static-hero { padding: 30px 18px 26px !important; box-sizing: border-box !important; }
     .ar-static-hero h1 { white-space: normal !important; font-size: clamp(20px, 6vw, 28px) !important; line-height: 1.28 !important; margin-bottom: 22px !important; }
     .ar-static-hero [style*="grid-template-columns:1.35fr 0.65fr"] { grid-template-columns: 1fr !important; gap: 26px !important; margin-bottom: 30px !important; }
-    .ar-static-hero [style*="white-space:nowrap"] { white-space: normal !important; font-size: clamp(25px, 7.2vw, 34px) !important; line-height: 1.18 !important; }
+    .ar-static-hero p[style*="clamp(24px"] { white-space: normal !important; font-size: clamp(25px, 7.2vw, 34px) !important; line-height: 1.18 !important; }
     .ar-static-hero [style*="letter-spacing:0.14em"] { font-size: 12px !important; letter-spacing: 0.1em !important; }
     .ar-static-hero [style*="clamp(22px"] { font-size: 20px !important; }
     .ar-static-hero [style*="translateX(-20%)"] { transform: none !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
-    .ar-static-hero [style*="minmax(160px,1fr)"] { grid-template-columns: repeat(2, 1fr) !important; gap: 22px 16px !important; }
-}
-@media (max-width: 480px) {
-    .ar-static-hero [style*="minmax(160px,1fr)"] > a:last-child { grid-column: span 2 !important; }
+    .ar-static-hero [style*="grid-template-columns:1.35fr 0.65fr"] > div { min-width: 0 !important; max-width: 100% !important; }
+    .ar-static-hero [style*="minmax(160px,1fr)"] { grid-template-columns: repeat(5, 1fr) !important; gap: 8px !important; }
+    .ar-static-hero [style*="minmax(160px,1fr)"] > a { min-width: 0 !important; }
+    .ar-static-hero [style*="minmax(160px,1fr)"] [style*="font-size:19px"] { font-size: clamp(9px, 2.7vw, 13px) !important; line-height: 1.2 !important; overflow-wrap: break-word !important; }
+    .ar-static-hero [style*="minmax(160px,1fr)"] [style*="font-size:13px"] { font-size: clamp(8px, 2.2vw, 11px) !important; line-height: 1.35 !important; }
+    .ar-static-hero [style*="minmax(160px,1fr)"] [style*="width:30px;height:30px"] { width: 22px !important; height: 22px !important; font-size: 10px !important; }
 }
 </style>
 <link href="favicon.ico" rel="shortcut icon"/>
@@ -742,7 +744,7 @@
             <span style="display:inline-block;width:36px;height:8px;background:#ed2f39;transform:skewX(-20deg);"></span>
             <span style="font-size:14px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#ffffff;">ONE PARTNER. ONE CONTRACT.</span>
           </div>
-          <p style="font-family:Montserrat,sans-serif;font-size:clamp(24px,2.9vw,50px);font-weight:700;line-height:1.08;letter-spacing:-0.01em;margin:0 0 18px 0;color:#ffffff;white-space:nowrap;">All Your <span style="color:#ed2f39;">Construction &amp;<br/>Infrastructure</span> Needs.</p>
+          <p style="font-family:Montserrat,sans-serif;font-size:clamp(24px,2.9vw,50px);font-weight:700;line-height:1.08;letter-spacing:-0.01em;margin:0 0 18px 0;color:#ffffff;white-space:normal;">All Your <span style="color:#ed2f39;">Construction &amp;<br/>Infrastructure</span> Needs.</p>
           <div style="border-left:4px solid #ed2f39;padding-left:14px;margin-bottom:20px;">
             <span style="font-family:Montserrat,sans-serif;font-size:clamp(22px,2.2vw,32px);font-weight:400;color:#ffffff;line-height:1.2;">Handled by One Team.</span>
           </div>
@@ -762,7 +764,7 @@
             <span style="display:block;width:2px;height:14px;background:#ed2f39;"></span>
           </div>
           <div style="font-size:19px;font-weight:700;margin-bottom:4px;">Commercial</div>
-          <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,0.75);">Offices, Retail &amp;<br/>Business Spaces</div>
+          <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,0.75);">Offices, Retail &amp; <br/>Business Spaces</div>
         </a>
         <a href="https://www.aaraainfrastructure.com/industrial" style="position:relative;z-index:1;text-decoration:none;color:#ffffff;">
           <div style="display:flex;flex-direction:column;align-items:center;width:30px;margin-bottom:8px;">
@@ -770,7 +772,7 @@
             <span style="display:block;width:2px;height:14px;background:#ed2f39;"></span>
           </div>
           <div style="font-size:19px;font-weight:700;margin-bottom:4px;">Industrial</div>
-          <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,0.75);">Manufacturing &amp;<br/>Process Facilities</div>
+          <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,0.75);">Manufacturing &amp; <br/>Process Facilities</div>
         </a>
         <a href="https://www.aaraainfrastructure.com/institutional" style="position:relative;z-index:1;text-decoration:none;color:#ffffff;">
           <div style="display:flex;flex-direction:column;align-items:center;width:30px;margin-bottom:8px;">
@@ -778,7 +780,7 @@
             <span style="display:block;width:2px;height:14px;background:#ed2f39;"></span>
           </div>
           <div style="font-size:19px;font-weight:700;margin-bottom:4px;">Institutional</div>
-          <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,0.75);">Education, Healthcare<br/>&amp; Public Facilities</div>
+          <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,0.75);">Education, Healthcare <br/>&amp; Public Facilities</div>
         </a>
         <a href="https://www.aaraainfrastructure.com/infrastructure" style="position:relative;z-index:1;text-decoration:none;color:#ffffff;">
           <div style="display:flex;flex-direction:column;align-items:center;width:30px;margin-bottom:8px;">
@@ -786,7 +788,7 @@
             <span style="display:block;width:2px;height:14px;background:#ed2f39;"></span>
           </div>
           <div style="font-size:19px;font-weight:700;margin-bottom:4px;">Infrastructure</div>
-          <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,0.75);">Civil &amp; Urban<br/>Development</div>
+          <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,0.75);">Civil &amp; Urban <br/>Development</div>
         </a>
         <a href="https://www.aaraainfrastructure.com/renewables" style="position:relative;z-index:1;text-decoration:none;color:#ffffff;">
           <div style="display:flex;flex-direction:column;align-items:center;width:30px;margin-bottom:8px;">
@@ -794,7 +796,7 @@
             <span style="display:block;width:2px;height:14px;background:#ed2f39;"></span>
           </div>
           <div style="font-size:19px;font-weight:700;margin-bottom:4px;">Renewables</div>
-          <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,0.75);">Solar, Wind,<br/>Hybrid &amp; BESS</div>
+          <div style="font-size:13px;line-height:1.4;color:rgba(255,255,255,0.75);">Solar, Wind, <br/>Hybrid &amp; BESS</div>
         </a>
       </div>
     </div>
