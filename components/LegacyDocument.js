@@ -155,8 +155,14 @@ export default function LegacyDocument({page}){
         if (item.async) s.async = true;
         if (item.defer) s.defer = true;
         if (!item.src) s.text = item.code;
-        document.body.appendChild(s);
-        mounted.push(s);
+        if (!document.body) break;
+        try {
+          document.body.appendChild(s);
+          mounted.push(s);
+        } catch (err) {
+          console.warn('[LegacyScript Guard] Skipped script error:', err);
+          continue;
+        }
         if (item.src && !item.async && !item.defer && item.type !== 'module') {
           await new Promise(r => { s.onload = r; s.onerror = r; });
         }
