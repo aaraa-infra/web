@@ -182,8 +182,9 @@ fbq('track', 'PageView');
                         </a>
                     </div>
                     <nav style="font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 15px; color: #000;" class="main-menu" role="navigation">
-                        <ul class="menu-primary-menu" style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 500; line-height: 26px; letter-spacing: 2.24px; justify-content: center; align-items: center;">
-                            <li class="menu-item menu-item-has-children position-relative">
+                        <ul class="menu-primary-menu" style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 500; line-height: 26px; letter-spacing: 2.24px; justify-content: flex-start; align-items: center; gap: 18px; width: 100%; display: flex;">
+                            <li class="menu-item" aria-hidden="true" style="display:inline-block;width:2px;height:24px;background:#ed2f39;padding:0;margin:0;flex-shrink:0;"></li>
+                            <li class="menu-item menu-item-has-children position-relative" style="flex-shrink:0;">
                                 <a href="javascript:void(0)" class="item-link" style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 500; line-height: 26px; letter-spacing: 2.24px; color: #ed2f39;">Explore AARAA</a>
                                 <ul class="sub-menu">
                                     <li class="sub-menu-item"><a href="/about" class="item-link-2">Behind the Build</a></li>
@@ -203,12 +204,16 @@ fbq('track', 'PageView');
                                     <li class="sub-menu-item"><a href="/contact-us" class="item-link-2">Contact Us</a></li>
                                 </ul>
                             </li>
-                            <li class="menu-item" aria-hidden="true" style="color:#999;">|</li>
-                            <li class="menu-item"><span class="item-link" style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 500; line-height: 26px; letter-spacing: 2.24px;">Design</span></li>
-                            <li class="menu-item" aria-hidden="true" style="color:#999;">|</li>
-                            <li class="menu-item"><span class="item-link" style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 500; line-height: 26px; letter-spacing: 2.24px;">Build</span></li>
-                            <li class="menu-item" aria-hidden="true" style="color:#999;">|</li>
-                            <li class="menu-item"><span class="item-link" style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 500; line-height: 26px; letter-spacing: 2.24px;">Deliver</span></li>
+                            <li class="menu-item" style="margin:0 auto;display:flex;align-items:center;gap:14px;">
+                                <span style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 500; line-height: 26px; letter-spacing: 2.24px; color: #14181f;">Design</span>
+                                <span aria-hidden="true" style="color:#999;">|</span>
+                                <span style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 500; line-height: 26px; letter-spacing: 2.24px; color: #14181f;">Build</span>
+                                <span aria-hidden="true" style="color:#999;">|</span>
+                                <span style="font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 500; line-height: 26px; letter-spacing: 2.24px; color: #14181f;">Deliver</span>
+                            </li>
+                            <li class="menu-item" style="margin-left:auto;flex-shrink:0;">
+                                <a class="ar-hero__badge" href="/services" style="display:inline-flex;align-items:center;padding:8px 18px;border:1px solid #d1d5db;border-left:4px solid #ed2f39;background:#fff;color:#14181f;font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;transform:skewX(-12deg);text-decoration:none;"><span style="transform:skewX(12deg);display:inline-block;">EPC Turnkey Solutions</span></a>
+                            </li>
                         </ul>
                     </nav>
                 </div>
