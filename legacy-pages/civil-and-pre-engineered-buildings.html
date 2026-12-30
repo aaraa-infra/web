@@ -304,7 +304,7 @@ fbq('track', 'PageView');
 
     }
 
-  </style>
+    
 
 
 
@@ -334,6 +334,230 @@ fbq('track', 'PageView');
 
   </script>
 
+<style id="civil-peb-polish">
+  /* ============================================
+     CIVIL & PEB — PROFESSIONAL REDESIGN THEME
+     (Preserves all content, links, images & JS)
+  ============================================ */
+  :root {
+    --peb-navy: #0f172a;
+    --peb-slate: #475569;
+    --peb-muted: #64748b;
+    --peb-surface: #f8fafc;
+    --peb-border: #e2e8f0;
+    --peb-red: #ed2f39;
+    --peb-radius: 16px;
+    --peb-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    --peb-shadow-hover: 0 18px 40px rgba(15, 23, 42, 0.12);
+  }
+
+  /* Hero section */
+  section[style*="height: 750px"] {
+    position: relative !important;
+    min-height: 540px !important;
+    height: clamp(500px, 68vh, 660px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-size: cover !important;
+    background-position: center !important;
+    overflow: hidden !important;
+  }
+  section[style*="height: 750px"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.62) 0%, rgba(15, 23, 42, 0.48) 50%, rgba(15, 23, 42, 0.72) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  section[style*="height: 750px"] > * {
+    position: relative;
+    z-index: 2;
+  }
+  section[style*="height: 750px"] h1 {
+    font-size: clamp(32px, 4.6vw, 56px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1.12 !important;
+    color: #ffffff !important;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* Headings & intro typography */
+  .heading-section {
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+  .heading-section .sub-title.style-2 {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    background: rgba(237, 47, 57, 0.08) !important;
+    color: var(--peb-red) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 16px !important;
+  }
+  .heading-section .title {
+    font-size: clamp(26px, 3.2vw, 40px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+    color: var(--peb-navy) !important;
+    line-height: 1.18 !important;
+    margin-bottom: 16px !important;
+  }
+  .heading-section .text {
+    font-size: 16px !important;
+    color: var(--peb-slate) !important;
+    line-height: 1.8 !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  /* Markets / What We Do detail section */
+  .section-markets.p-what-we-do-detail {
+    background: var(--peb-surface) !important;
+    padding: 72px 0 !important;
+    border-top: 1px solid var(--peb-border) !important;
+    border-bottom: 1px solid var(--peb-border) !important;
+  }
+  .section-markets.p-what-we-do-detail .title {
+    font-size: clamp(24px, 2.8vw, 34px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--peb-navy) !important;
+  }
+  .section-markets.p-what-we-do-detail p {
+    color: var(--peb-slate) !important;
+    font-size: 15.5px !important;
+    line-height: 1.8 !important;
+  }
+  .section-markets.p-what-we-do-detail img {
+    border-radius: var(--peb-radius) !important;
+    box-shadow: var(--peb-shadow) !important;
+  }
+
+  /* Why Choose Us — modern 4-card strip */
+  .features {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    max-width: 100% !important;
+    margin: 40px auto 0 !important;
+    padding: 0 24px !important;
+  }
+  .features .feature {
+    background: #ffffff !important;
+    border: 1px solid var(--peb-border) !important;
+    border-top: 3px solid var(--peb-red) !important;
+    border-radius: 14px !important;
+    padding: 28px 22px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    box-shadow: var(--peb-shadow) !important;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease !important;
+  }
+  .features .feature:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: var(--peb-shadow-hover) !important;
+    border-color: #cbd5e1 !important;
+  }
+  .features .feature .checkmark {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 46px !important;
+    height: 46px !important;
+    border-radius: 12px !important;
+    background: rgba(237, 47, 57, 0.08) !important;
+    color: var(--peb-red) !important;
+    font-style: normal !important;
+    flex-shrink: 0 !important;
+  }
+  .features .feature .feature-text {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: var(--peb-navy) !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+  }
+  @media (max-width: 1024px) {
+    .features { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 575px) {
+    .features { grid-template-columns: 1fr !important; }
+  }
+
+  /* PEB Portfolio Gallery */
+  .peb-scroll-gallery-section {
+    background: var(--peb-surface) !important;
+    padding: 80px 0 !important;
+    margin-top: 64px !important;
+    border-top: 1px solid var(--peb-border) !important;
+  }
+  .peb-gallery-title {
+    font-size: clamp(26px, 3vw, 38px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+    color: var(--peb-navy) !important;
+    margin-bottom: 28px !important;
+  }
+  .peb-scroll-gallery-section .peb-card,
+  .peb-scroll-gallery-section .gallery-card,
+  .peb-scroll-gallery-section .card {
+    background: #ffffff !important;
+    border: 1px solid var(--peb-border) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: var(--peb-shadow) !important;
+    transition: transform 0.28s ease, box-shadow 0.28s ease !important;
+  }
+  .peb-scroll-gallery-section .peb-card:hover,
+  .peb-scroll-gallery-section .gallery-card:hover,
+  .peb-scroll-gallery-section .card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: var(--peb-shadow-hover) !important;
+  }
+  .peb-scroll-gallery-section img {
+    border-radius: 12px !important;
+    transition: transform 0.4s ease !important;
+  }
+
+  /* Contact / CTA Section */
+  .section-5.h-2 {
+    padding: 80px 0 !important;
+  }
+  .section-5.h-2 .title {
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--peb-navy) !important;
+  }
+  /* Align main content edges with header (Logo left edge -> EPC badge right edge) */
+  .heading-section,
+  .features,
+  .section-markets.p-what-we-do-detail > .tf-container,
+  .peb-scroll-gallery-section > .tf-container,
+  .peb-scroll-gallery-section .peb-gallery-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: clamp(20px, 4vw, 64px) !important;
+    padding-right: clamp(20px, 4vw, 64px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+</style>
 </head>
 
 
@@ -493,7 +717,7 @@ fbq('track', 'PageView');
 
 
 
-As one of the leading PEB companies in India, Aaraa Infrastructure focuses on precision, performance, and timely project delivery — making us a trusted partner for clients seeking reliable and scalable steel building construction. </p>
+As one of the leading PEB companies in India, Aaraa Infrastructure focuses on precision, performance, and timely project delivery &mdash; making us a trusted partner for clients seeking reliable and scalable steel building construction. </p>
 
                                 </div>
 
@@ -625,7 +849,7 @@ Our PEB buildings are engineered for maximum material efficiency, reducing overa
 
 <p><span style="font-weight: bold !important;">High-Strength, Low-Maintenance Structures : </span> 
 
-Built with premium-grade steel and corrosion-resistant materials, our PEB systems ensure long-lasting durability with minimal maintenance — ideal for warehouses, manufacturing plants, logistics hubs, and more.</p>
+Built with premium-grade steel and corrosion-resistant materials, our PEB systems ensure long-lasting durability with minimal maintenance &mdash; ideal for warehouses, manufacturing plants, logistics hubs, and more.</p>
 
 
 
@@ -751,7 +975,7 @@ Whether you need a large-span industrial shed or a multi-purpose commercial buil
 
     <div class="feature">
 
-      <i class="checkmark">?</i>
+      <i class="checkmark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></i>
 
       <span class="feature-text">Industry Expertise</span>
 
@@ -759,7 +983,7 @@ Whether you need a large-span industrial shed or a multi-purpose commercial buil
 
     <div class="feature">
 
-      <i class="checkmark">?</i>
+      <i class="checkmark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></i>
 
       <span class="feature-text">Client-Centric Approach</span>
 
@@ -767,7 +991,7 @@ Whether you need a large-span industrial shed or a multi-purpose commercial buil
 
     <div class="feature">
 
-      <i class="checkmark">?</i>
+      <i class="checkmark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i>
 
       <span class="feature-text">Quality Assurance</span>
 
@@ -775,7 +999,7 @@ Whether you need a large-span industrial shed or a multi-purpose commercial buil
 
     <div class="feature">
 
-      <i class="checkmark">?</i>
+      <i class="checkmark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></i>
 
       <span class="feature-text">On-Time Delivery</span>
 
@@ -890,7 +1114,6 @@ Whether you need a large-span industrial shed or a multi-purpose commercial buil
   font-weight: 600;
 
 }
-
 </style>
 
 
@@ -911,9 +1134,9 @@ Whether you need a large-span industrial shed or a multi-purpose commercial buil
 
     <div class="scroll-controls">
 
-      <button id="peb-scroll-left" class="scroll-btn" aria-label="Scroll Left">‹</button>
+      <button id="peb-scroll-left" class="scroll-btn" aria-label="Scroll Left">&mdash;</button>
 
-      <button id="peb-scroll-right" class="scroll-btn" aria-label="Scroll Right">›</button>
+      <button id="peb-scroll-right" class="scroll-btn" aria-label="Scroll Right">&mdash;</button>
 
     </div>
 
@@ -983,7 +1206,7 @@ Whether you need a large-span industrial shed or a multi-purpose commercial buil
 
           <span class="red-bar"></span>
 
-          <span class="label-text">PEB STRUCTURE – RAILWAY PROJECT</span>
+          <span class="label-text">PEB STRUCTURE &mdash; RAILWAY PROJECT</span>
 
         </div>
 
@@ -1137,7 +1360,7 @@ Whether you need a large-span industrial shed or a multi-purpose commercial buil
 
           <span class="red-bar"></span>
 
-          <span class="label-text">PEB STRUCTURE – INDUSTRIAL SHED</span>
+          <span class="label-text">PEB STRUCTURE &mdash; INDUSTRIAL SHED</span>
 
         </div>
 
@@ -1534,7 +1757,6 @@ Whether you need a large-span industrial shed or a multi-purpose commercial buil
   }
 
 }
-
 </style>
 
 
@@ -2713,7 +2935,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   <span>
 
-    © 2026 AARAA INFRASTRUCTURE PRIVATE LIMITED. All rights reserved.
+    &mdash; 2026 AARAA INFRASTRUCTURE PRIVATE LIMITED. All rights reserved.
 
   </span>
 
@@ -2853,7 +3075,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	
 
-	<!-- PHP form handlers removed — all forms now handled by firebase-submit.js -->
+	<!-- PHP form handlers removed &mdash; all forms now handled by firebase-submit.js -->
 
 	<!-- Submissions ? Firebase Cloud Function ? aaraainfrastructure@gmail.com + Firestore -->
 
@@ -3032,7 +3254,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
     }
-
 </style>
 
 
@@ -3261,7 +3482,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </script>
 
-<!-- PHP form handlers removed — all forms handled by firebase-submit.js
+<!-- PHP form handlers removed &mdash; all forms handled by firebase-submit.js
 
      Submissions ? Firebase Cloud Function ? aaraainfrastructure@gmail.com + Firestore -->
 

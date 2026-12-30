@@ -149,7 +149,10 @@ main p, article p, section:not(.ar-hero):not(.footer) p {
 [aria-labelledby="partners-heading"],
 section:has(#partners-heading),
 section:has(#marquee-track-partners),
-section:has(.tf-marquee.wg-brand) {
+section:has(.tf-marquee.wg-brand),
+div.tf-container:has(> .tf-marquee.wg-brand),
+div.tf-container:has(.tf-marquee.wg-brand),
+.tf-marquee.wg-brand {
   display: none !important;
 }
 
