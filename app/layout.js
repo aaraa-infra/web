@@ -86,6 +86,32 @@ export default function RootLayout({children}){
               #aaraaCustomChatBtn:hover {
                 transform: scale(1.08);
               }
+              #aaraaChatCloseBtn {
+                position: fixed;
+                right: 32px;
+                top: 108px;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                border: 2px solid #ffffff;
+                background: #ed2f39;
+                color: #ffffff;
+                font-size: 20px;
+                font-weight: 700;
+                line-height: 1;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                z-index: 2147483647;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+              }
+              #aaraaChatCloseBtn.is-visible {
+                display: flex;
+              }
+              #aaraaChatCloseBtn:hover {
+                background: #c81e27;
+              }
             `,
           }}
         />
@@ -95,17 +121,77 @@ export default function RootLayout({children}){
           aria-label="Open AARAA Chat"
           onClick={undefined}
         />
+        <button
+          id="aaraaChatCloseBtn"
+          type="button"
+          aria-label="Close AARAA Chat"
+          title="Close chat"
+        >
+          ×
+        </button>
         <Script id="aaraa-custom-chat-trigger" strategy="afterInteractive">
           {`
             (function() {
               var btn = document.getElementById('aaraaCustomChatBtn');
+              var closeBtn = document.getElementById('aaraaChatCloseBtn');
+              var isChatOpen = false;
+
+              function setChatOpenState(open) {
+                isChatOpen = open;
+                if (btn) btn.setAttribute('aria-label', open ? 'Close AARAA Chat' : 'Open AARAA Chat');
+                if (closeBtn) closeBtn.classList.toggle('is-visible', open);
+              }
+
+              function hideChat() {
+                if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatwindow) {
+                  window.$zoho.salesiq.floatwindow.visible('hide');
+                }
+                setChatOpenState(false);
+              }
+
+              function showChat() {
+                if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatwindow) {
+                  window.$zoho.salesiq.floatwindow.visible('show');
+                }
+                setChatOpenState(true);
+              }
+
               if (btn) {
                 btn.addEventListener('click', function() {
-                  if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatwindow) {
-                    window.$zoho.salesiq.floatwindow.visible('show');
+                  if (isChatOpen) {
+                    hideChat();
+                  } else {
+                    showChat();
                   }
                 });
               }
+
+              if (closeBtn) {
+                closeBtn.addEventListener('click', function(e) {
+                  e.stopPropagation();
+                  hideChat();
+                });
+              }
+
+              // Keep toggle state in sync if the user minimizes/closes from inside Zoho UI
+              window.$zoho = window.$zoho || {};
+              window.$zoho.salesiq = window.$zoho.salesiq || {};
+              var prevReady = window.$zoho.salesiq.ready;
+              window.$zoho.salesiq.ready = function() {
+                if (typeof prevReady === 'function') prevReady();
+                if (window.$zoho.salesiq.floatwindow) {
+                  if (typeof window.$zoho.salesiq.floatwindow.open === 'function') {
+                    window.$zoho.salesiq.floatwindow.open(function() {
+                      setChatOpenState(true);
+                    });
+                  }
+                  if (typeof window.$zoho.salesiq.floatwindow.close === 'function') {
+                    window.$zoho.salesiq.floatwindow.close(function() {
+                      setChatOpenState(false);
+                    });
+                  }
+                }
+              };
 
               // Keep chatbot icon exactly 2px above the fixed bottom brand marquee on all devices
               function positionChatBtn() {

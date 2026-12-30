@@ -140,3 +140,57 @@ main p, article p, section:not(.ar-hero):not(.footer) p {
   border-top-right-radius: 14px !important;
   overflow: hidden !important;
 }
+
+/* ================================
+   HIDE IN-PAGE "OUR TRUSTED PARTNERS" SECTION
+   (Leaves fixed bottom .aaraa-fixed-brand-bar visible)
+================================ */
+.partners-section,
+[aria-labelledby="partners-heading"],
+section:has(#partners-heading),
+section:has(#marquee-track-partners),
+section:has(.tf-marquee.wg-brand) {
+  display: none !important;
+}
+
+/* ================================
+   FOOTER COPYRIGHT CLEARANCE ABOVE FIXED BRAND BAR
+   Matches home page across all pages
+================================ */
+.footer-bottom {
+  padding-bottom: calc(var(--aaraa-brand-bar-h) + 18px) !important;
+}
+
+/* ================================
+   HIDE GO-TO-TOP ICON ON ALL PAGES
+================================ */
+.progress-wrap,
+.go-top,
+#scroll-top,
+.back-to-top {
+  display: none !important;
+}
+
+/* ================================
+   UNIFIED HEADER LOGO SIZE ACROSS ALL PAGES
+   Desktop: 59px tall | Mobile: 29px tall
+================================ */
+header .logo img,
+header .rb-logo img,
+header .ip-logo-link img,
+.ar-hero__logo img {
+  height: 59px !important;
+  width: auto !important;
+  max-height: 59px !important;
+}
+
+@media (max-width: 767px) {
+  header .logo img,
+  header .rb-logo img,
+  header .ip-logo-link img,
+  .ar-hero__logo img {
+    height: 29px !important;
+    width: auto !important;
+    max-height: 29px !important;
+  }
+}

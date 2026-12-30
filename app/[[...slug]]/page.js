@@ -338,7 +338,7 @@ export default async function Page({params}){
           as={l.as}
           type={l.type}
           media={l.media}
-          crossOrigin={l.crossOrigin === '' ? true : l.crossOrigin}
+          crossOrigin={l.crossOrigin === '' ? 'anonymous' : l.crossOrigin}
           fetchPriority={l.fetchPriority}
         />
       ))}
