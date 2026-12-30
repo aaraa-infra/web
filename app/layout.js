@@ -73,7 +73,7 @@ export default function RootLayout({children}){
               #aaraaCustomChatBtn {
                 position: fixed;
                 right: 20px;
-                bottom: 20px;
+                bottom: 66px;
                 width: 86px;
                 height: 86px;
                 padding: 0;
@@ -106,6 +106,23 @@ export default function RootLayout({children}){
                   }
                 });
               }
+
+              // Keep chatbot icon exactly 2px above the fixed bottom brand marquee on all devices
+              function positionChatBtn() {
+                if (!btn) return;
+                var bar = document.querySelector('.aaraa-brand-marquee, .brand-marquee-bar, .fixed-marquee, .marquee-bar');
+                if (bar) {
+                  var rect = bar.getBoundingClientRect();
+                  if (rect.height > 0 && rect.height < 200) {
+                    btn.style.bottom = (Math.round(rect.height) + 2) + 'px';
+                    return;
+                  }
+                }
+                btn.style.bottom = '66px';
+              }
+              positionChatBtn();
+              window.addEventListener('load', positionChatBtn);
+              window.addEventListener('resize', positionChatBtn);
 
               // Ensure cookie banner Accept / Deny buttons dismiss and persist choice
               function findCookieBanner(el) {
