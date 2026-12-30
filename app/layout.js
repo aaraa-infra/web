@@ -110,7 +110,7 @@ export default function RootLayout({children}){
               // Keep chatbot icon exactly 2px above the fixed bottom brand marquee on all devices
               function positionChatBtn() {
                 if (!btn) return;
-                var bar = document.querySelector('.aaraa-brand-marquee, .brand-marquee-bar, .fixed-marquee, .marquee-bar');
+                var bar = document.querySelector('.aaraa-fixed-brand-bar, .aaraa-brand-marquee, .brand-marquee-bar, .fixed-marquee, .marquee-bar');
                 if (bar) {
                   var rect = bar.getBoundingClientRect();
                   if (rect.height > 0 && rect.height < 200) {
