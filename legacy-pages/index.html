@@ -2602,13 +2602,11 @@ AARAA is a trusted construction partner known for solving complex challenges, no
         var el = document.getElementById("ai-preloader");
         if (el) el.remove();
       } else {
-        window.addEventListener("load", function () {
-          setTimeout(function() {
+        setTimeout(function() {
             var el = document.getElementById("ai-preloader");
             if (el) el.remove();
             try { sessionStorage.setItem("aaraa_loaded", "1"); } catch(e) {}
-          }, 2000);
-        });
+          }, 800);
       }
     } catch(e) {
       window.addEventListener("load", function () {
