@@ -2,6 +2,113 @@
 
 import React, { useState } from 'react';
 
+const DESIGNATION_GROUPS = [
+  {
+    label: 'Site & Civil Execution',
+    roles: [
+      'Site Engineer - Civil',
+      'Senior Site Engineer - Civil',
+      'Assistant Project Manager',
+      'Project Manager - Civil',
+      'Senior Project Manager',
+      'Construction Manager',
+      'Project Director',
+      'Site Supervisor / Foreman',
+      'General Foreman',
+      'Finishing Engineer',
+      'Facade Engineer',
+    ],
+  },
+  {
+    label: 'Structural & Pre-Engineered Buildings (PEB)',
+    roles: [
+      'Structural Design Engineer',
+      'PEB Design Engineer',
+      'PEB Erection Engineer',
+      'PEB Site Supervisor',
+      'Welding Inspector',
+      'Steel Detailing / Tekla Engineer',
+      'Bar Bending Schedule (BBS) Engineer',
+    ],
+  },
+  {
+    label: 'Planning, QS, Billing & Contracts',
+    roles: [
+      'Planning Engineer (Primavera / MS Project)',
+      'Quantity Surveyor (QS)',
+      'Senior Quantity Surveyor',
+      'Billing Engineer',
+      'Tendering & Estimation Engineer',
+      'Contracts Manager',
+      'Cost Control Engineer',
+    ],
+  },
+  {
+    label: 'QA/QC & HSE Safety',
+    roles: [
+      'QA/QC Engineer - Civil',
+      'QA/QC Manager',
+      'Material / Lab Testing Engineer',
+      'Safety Officer (HSE)',
+      'Senior Safety Engineer',
+      'EHS Manager',
+    ],
+  },
+  {
+    label: 'MEP & HVAC',
+    roles: [
+      'MEP Engineer',
+      'MEP Project Manager',
+      'Electrical Site Engineer',
+      'HVAC Engineer',
+      'Plumbing & Fire Fighting Engineer',
+      'ELV / Low Current Engineer',
+    ],
+  },
+  {
+    label: 'Architecture, BIM & Interior Fit-Out',
+    roles: [
+      'Architect',
+      'Senior Architect',
+      'AutoCAD Draftsman (Civil / Arch)',
+      'BIM Modeler / Revit Engineer',
+      'Interior Designer',
+      'Interior Fit-Out Engineer',
+      'Interior Site Supervisor',
+    ],
+  },
+  {
+    label: 'Survey, Plant & Machinery',
+    roles: [
+      'Land Surveyor / Total Station Operator',
+      'Plant & Machinery Engineer',
+      'Equipment Maintenance Supervisor',
+    ],
+  },
+  {
+    label: 'Procurement, Stores & Logistics',
+    roles: [
+      'Procurement / Purchase Executive',
+      'Purchase Manager',
+      'Store Keeper / Site Store Manager',
+      'Logistics & Dispatch Coordinator',
+    ],
+  },
+  {
+    label: 'Business Development, HR & Accounts',
+    roles: [
+      'Business Development Executive (Construction)',
+      'Business Development Manager',
+      'HR Executive / Site HR',
+      'Accountant / Site Accountant',
+      'Admin Executive',
+      'Document Controller',
+      'Graduate Engineer Trainee (GET)',
+      'Other / General Application',
+    ],
+  },
+];
+
 export default function ApplicationForm({ job, isOpen, onClose }) {
   const [formData, setFormData] = useState({
     name: '',
@@ -10,6 +117,7 @@ export default function ApplicationForm({ job, isOpen, onClose }) {
     location: '',
     qualification: '',
     experience: '',
+    designation: job?.title || '',
     current_company: '',
     message: '',
     consent: true
@@ -96,8 +204,9 @@ export default function ApplicationForm({ job, isOpen, onClose }) {
       data.append('company', formData.current_company);
       data.append('cover_message', formData.message);
       data.append('message', formData.message);
-      data.append('job_title', job ? job.title : 'General Application');
-      data.append('position', job ? job.title : 'General Application');
+      data.append('designation', formData.designation || (job ? job.title : 'General Application'));
+      data.append('job_title', formData.designation || (job ? job.title : 'General Application'));
+      data.append('position', formData.designation || (job ? job.title : 'General Application'));
       data.append('job_id', job ? job.job_code : 'N/A');
       data.append('jobCode', job ? job.job_code : 'N/A');
       data.append('consent', formData.consent ? 'true' : 'false');
@@ -300,6 +409,31 @@ export default function ApplicationForm({ job, isOpen, onClose }) {
                     style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #d1d5db', fontSize: '14px' }}
                   />
                 </div>
+              </div>
+
+              {/* Applying for Designation Dropdown */}
+              <div>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#374151', marginBottom: '6px' }}>
+                  Applying for Designation *
+                </label>
+                <select
+                  name="designation"
+                  required
+                  value={formData.designation}
+                  onChange={handleChange}
+                  style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #d1d5db', fontSize: '14px', backgroundColor: '#fff', color: formData.designation ? '#111827' : '#6b7280' }}
+                >
+                  <option value="">-- Select Designation --</option>
+                  {DESIGNATION_GROUPS.map((group) => (
+                    <optgroup key={group.label} label={group.label}>
+                      {group.roles.map((role) => (
+                        <option key={role} value={role}>
+                          {role}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
               </div>
 
               {/* Resume Upload Field with Dynamic State Machine */}
