@@ -802,7 +802,7 @@
 </nav>
 </div>
 </header>
-<section aria-label="AARAA Infrastructure Business Verticals Hero" class="ar-hero" id="arHero">
+<section aria-label="AARAA Infrastructure Business Verticals Hero" class="ar-hero ar-hero-light" id="arHero">
   <!-- Single Integrated Top Bar inside Hero: Logo + Explore AARAA | Design | Build | Deliver Menu + EPC Badge -->
   <div class="ar-hero__topbar">
     <div style="display:flex;align-items:center;gap:18px;flex-shrink:0;">
@@ -835,17 +835,90 @@
     </div>
     <nav aria-label="Primary">
       <ul class="ar-hero__menu" style="border:none;padding:0;margin:0;">
-        <li><span style="font-family:Montserrat,sans-serif;font-size:16px;font-weight:500;line-height:26px;letter-spacing:2.24px;color:#ffffff;">Design</span></li>
-        <li class="ar-hero__sep" aria-hidden="true">|</li>
-        <li><span style="font-family:Montserrat,sans-serif;font-size:16px;font-weight:500;line-height:26px;letter-spacing:2.24px;color:#ffffff;">Build</span></li>
-        <li class="ar-hero__sep" aria-hidden="true">|</li>
-        <li><span style="font-family:Montserrat,sans-serif;font-size:16px;font-weight:500;line-height:26px;letter-spacing:2.24px;color:#ffffff;">Deliver</span></li>
+        <li><span style="font-family:Montserrat,sans-serif;font-size:16px;font-weight:500;line-height:26px;letter-spacing:2.24px;color:#000000;">Design</span></li>
+        <li class="ar-hero__sep" aria-hidden="true" style="color:#000000;">|</li>
+        <li><span style="font-family:Montserrat,sans-serif;font-size:16px;font-weight:500;line-height:26px;letter-spacing:2.24px;color:#000000;">Build</span></li>
+        <li class="ar-hero__sep" aria-hidden="true" style="color:#000000;">|</li>
+        <li><span style="font-family:Montserrat,sans-serif;font-size:16px;font-weight:500;line-height:26px;letter-spacing:2.24px;color:#000000;">Deliver</span></li>
       </ul>
     </nav>
-    <a class="ar-hero__badge" href="/services">
-      <span>EPC Turnkey Solutions</span>
-    </a>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button type="button" id="arHeroThemeToggle" aria-label="Toggle hero banner theme" title="Switch hero banner dark/light theme" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(15,18,25,0.22);background:#ffffff;color:#0f1219;font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;cursor:pointer;line-height:1;">
+        <span id="arHeroThemeIcon" aria-hidden="true">&#9790;</span>
+        <span id="arHeroThemeLabel">Dark</span>
+      </button>
+      <a class="ar-hero__badge" href="/services">
+        <span>EPC Turnkey Solutions</span>
+      </a>
+    </div>
   </div>
+  <style>
+    #arHero.ar-hero-light,
+    #arHero.ar-hero-light .ar-hero-stage,
+    #arHero.ar-hero-light .ar-static-hero,
+    #arHero.ar-hero-light .ar-hero-stage .ar-panels {
+      background: var(--ar-hero-light-bg, #eef3f8) !important;
+      background-image: none !important;
+      color: #0f1219 !important;
+    }
+    #arHero.ar-hero-light .ar-hero-stage .ar-panels {
+      box-shadow: none !important;
+    }
+    #arHero.ar-hero-light .ar-static-hero h1,
+    #arHero.ar-hero-light .ar-static-hero h1 span,
+    #arHero.ar-hero-light .ar-static-hero p,
+    #arHero.ar-hero-light .ar-static-hero span:not([style*="background:#ed2f39"]):not([style*="color:#ed2f39"]),
+    #arHero.ar-hero-light .ar-static-hero a:not([style*="background:#ed2f39"]) {
+      color: #0f1219 !important;
+    }
+    #arHero.ar-hero-light .ar-static-hero a div[style*="color:rgba(255,255,255,0.75)"] {
+      color: rgba(15,18,25,0.75) !important;
+    }
+    #arHero.ar-hero-light .ar-static-hero div[style*="background:rgba(255,255,255,0.5)"] {
+      background: rgba(15,18,25,0.28) !important;
+    }
+    #arHero.ar-hero-light .ar-static-hero div[style*="background:#0f1219;border:2px solid #ed2f39"] {
+      background: var(--ar-hero-light-bg, #eef3f8) !important;
+      color: #0f1219 !important;
+    }
+    #arHero.ar-hero-light .ar-static-hero div[style*="border:2px solid rgba(255,255,255,0.85)"] {
+      border-color: rgba(15,18,25,0.2) !important;
+      box-shadow: 0 18px 40px rgba(15,18,25,0.16) !important;
+    }
+    .ar-static-hero {
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+  </style>
+  <script>
+    (function () {
+      var hero = document.getElementById('arHero');
+      if (hero) {
+        var topbar = hero.querySelector('.ar-hero__topbar');
+        if (topbar) {
+          var initBg = window.getComputedStyle(topbar).backgroundColor;
+          if (initBg && initBg !== 'rgba(0, 0, 0, 0)' && initBg !== 'transparent') {
+            hero.style.setProperty('--ar-hero-light-bg', initBg);
+          }
+        }
+      }
+      var btn = document.getElementById('arHeroThemeToggle');
+      if (!btn || !hero) return;
+      btn.addEventListener('click', function () {
+        var topbarEl = hero.querySelector('.ar-hero__topbar');
+        if (topbarEl) {
+          var bg = window.getComputedStyle(topbarEl).backgroundColor;
+          if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
+            hero.style.setProperty('--ar-hero-light-bg', bg);
+          }
+        }
+        var isLight = hero.classList.toggle('ar-hero-light');
+        var icon = document.getElementById('arHeroThemeIcon');
+        var label = document.getElementById('arHeroThemeLabel');
+        if (icon) icon.textContent = isLight ? '\u263E' : '\u2600';
+        if (label) label.textContent = isLight ? 'Dark' : 'Light';
+      });
+    })();
+  </script>
 
   <!-- Layered Stage: Static Dark Hero (base) + 5-Panel Diagonal Slider (right overlay, expands on hover) -->
   <div class="ar-hero-stage">
@@ -1959,6 +2032,22 @@ AARAA is a trusted construction partner known for solving complex challenges, no
 <!-- Scroll wrapper -->
 <div class="blog-slider-container" style="position: relative; width: 100%; overflow: hidden; padding: 10px 0;">
 <div class="blog-slider-track" id="blogSliderTrack" style="display: flex; gap: 30px; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); will-change: transform;">
+<!-- Featured Post Card: Annual Employee Appreciation at Hulikunte Site -->
+<div class="blog-slide-card">
+<a aria-label="Read story about Celebrating Dedication and Teamwork: Annual Employee Appreciation at Hulikunte Site" class="blog-card-img-wrap block" href="/blog/annual-employee-appreciation-hulikunte-site">
+<img alt="Annual Employee Appreciation at Hulikunte Project Site" loading="lazy" src="/image/blog/annual-employee-appreciation-hulikunte-site/01-hulikunte-employee-appreciation-banner.jpg" decoding="async">
+<span class="blog-card-badge">Corporate &amp; Culture</span>
+</a>
+<div class="blog-card-body">
+<div class="blog-card-meta"><time datetime="2026-12-31">December 31, 2026</time><span aria-hidden="true">•</span><span>3 min read</span></div>
+<h4 class="blog-card-title"><a href="/blog/annual-employee-appreciation-hulikunte-site">Celebrating Dedication and Teamwork: Annual Employee Appreciation at Hulikunte Site</a></h4>
+<p class="blog-card-excerpt">An Annual Employee Appreciation and Recognition gathering was organised at our Hulikunte Project Site, celebrating the dedication, commitment, and teamwork of our workforce.</p>
+<div class="blog-card-footer">
+<a aria-label="Read full story: Annual Employee Appreciation at Hulikunte Site" class="blog-card-link" href="/blog/annual-employee-appreciation-hulikunte-site">Read Story <i class="fas fa-arrow-right"></i></a>
+<span class="blog-card-tag">#WorkforceRecognition</span>
+</div>
+</div>
+</div>
 <!-- Featured Post Card: Greenvalley Kriyaalaya Grade 8 Architecture & Interior Design Internship -->
 <div class="blog-slide-card">
 <a aria-label="Read story about Meet Our Grade 8 Interns: A Two-Month Architecture and Interior Design Internship" class="blog-card-img-wrap block" href="/blog/greenvalley-kriyaalaya-grade-8-architecture-interior-design-internship-2026">
