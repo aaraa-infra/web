@@ -1608,7 +1608,7 @@ a:hover, a:focus {
   justify-content: space-between;
   margin-left: auto;
   margin-right: auto;
-  height: 50px; /* ⬅️ Gowri Top menu New line */
+  height: 30px; /* ⬅️ Gowri Top menu New line */
   background-color: rgba(255, 255, 255, 0.9) !important;
 }
 .header .header-content .header-left {
@@ -1618,7 +1618,7 @@ a:hover, a:focus {
   display: -webkit-flex;
   display: flex;
   align-items: center;
-  height: 70px; /* ⬅️ New line */
+  height: 50px; /* ⬅️ New line */
 
 }
 .header .header-content .header-right {
@@ -1628,7 +1628,7 @@ a:hover, a:focus {
   display: -webkit-flex;
   display: flex;
   align-items: center;
-  height: 70px; /* ⬅️ New line */
+  height: 50px; /* ⬅️ New line */
 
 }
 .header .header-content.bg-color-white { background-color: transparent !important;
