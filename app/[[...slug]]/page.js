@@ -220,7 +220,7 @@ export async function generateMetadata({params}){
   }
 
   const pathName = slug.join('/');
-  let ogImage = '/image-watermarked/project-item/project-item-12.jpg';
+  let ogImage = '/image/og/aaraa-infrastructure-og-preview.webp';
   
   if (p.sourcePath && isBlogPostPath(p.sourcePath)) {
     try {
