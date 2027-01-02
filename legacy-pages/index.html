@@ -305,7 +305,7 @@
             background-color: #ed2f39 !important;
             color: #ffffff !important;
         }
-        .ar-hero__menu > li:not(.ar-hero__explore):not(.ar-hero__linkedin) {
+        .ar-hero__menu > li:not(.ar-hero__explore):not(.ar-hero__linkedin):not(.ar-hero__theme-toggle) {
             display: none !important;
         }
         .ar-hero__explore > a::after {
@@ -438,7 +438,7 @@
     .ar-hero__explore { position: relative !important; }
     .ar-hero__explore > .rb-submenu { position: absolute !important; top: 48px !important; right: -18px !important; width: 260px !important; z-index: 9999 !important; }
     .ar-hero__logo img { height:59px !important; width:auto !important; filter:none !important; }
-    .ar-hero__linkedin { display: inline-flex !important; margin-right: 14px !important; order: 1 !important; } .ar-hero__explore { order: 2 !important; } .ar-hero__linkedin a { background:#0a66c2 !important; color:#fff !important; width:32px !important; height:32px !important; display:flex !important; align-items:center !important; justify-content:center !important; border-radius:6px !important; font-size:16px !important; }
+    .ar-hero__theme-toggle { display: inline-flex !important; align-items: center !important; margin-right: 10px !important; order: 0 !important; } .ar-hero__linkedin { display: inline-flex !important; margin-right: 14px !important; order: 1 !important; } .ar-hero__explore { order: 2 !important; } .ar-hero__linkedin a { background:#0a66c2 !important; color:#fff !important; width:32px !important; height:32px !important; display:flex !important; align-items:center !important; justify-content:center !important; border-radius:6px !important; font-size:16px !important; }
 }
 </style>
 <link href="favicon.ico" rel="shortcut icon"/>
@@ -832,6 +832,12 @@
             <li><a href="/contact-us">Contact Us</a></li>
           </ul>
         </li>
+        <li class="ar-hero__theme-toggle" style="display:inline-flex;align-items:center;">
+          <button type="button" id="arHeroThemeToggle" aria-label="Toggle hero banner theme" title="Switch hero banner dark/light theme" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(15,18,25,0.22);background:#ffffff;color:#0f1219;font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;cursor:pointer;line-height:1;">
+            <span id="arHeroThemeIcon" aria-hidden="true">&#9790;</span>
+            <span id="arHeroThemeLabel">Dark</span>
+          </button>
+        </li>
         <li class="ar-hero__linkedin"><a aria-label="LinkedIn" href="https://www.linkedin.com/company/aaraa-infrastructure/" rel="noopener" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
       </ul>
     </div>
@@ -845,10 +851,6 @@
       </ul>
     </nav>
     <div style="display:flex;align-items:center;gap:12px;">
-      <button type="button" id="arHeroThemeToggle" aria-label="Toggle hero banner theme" title="Switch hero banner dark/light theme" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(15,18,25,0.22);background:#ffffff;color:#0f1219;font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;cursor:pointer;line-height:1;">
-        <span id="arHeroThemeIcon" aria-hidden="true">&#9790;</span>
-        <span id="arHeroThemeLabel">Dark</span>
-      </button>
       <a class="ar-hero__badge" href="/services">
         <span>EPC Turnkey Solutions</span>
       </a>
